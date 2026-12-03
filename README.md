@@ -1,142 +1,94 @@
 # GERMAN-GPD TERMINAL
 
-**A cross-shell terminal environment by German-GPD.**
+**Красивое оформление и полезная информация прямо в твоём терминале.**
 
-A compact, Fastfetch-inspired startup dashboard and productivity layer for PowerShell, Command Prompt, Bash, Zsh and Fish. It displays live machine information, detects developer tools, adds Git shortcuts and keeps a consistent visual identity across shells.
+Проект добавляет при запуске терминала небольшую панель: сведения о компьютере, системе, памяти, дисках и инструментах для разработки. Есть версии для Windows и Linux/macOS.
 
-> Current release: **0.1.0 — initial cross-shell edition**  
-> Platform support varies by shell and operating system. See the compatibility table below.
+**Не нужно уметь программировать.** Выбери свой терминал, открой инструкцию и просто скопируй готовый текст.
 
-![GERMAN-GPD TERMINAL](https://img.shields.io/badge/GERMAN--GPD-TERMINAL-7CFF6B?style=for-the-badge&labelColor=080D0A)
+## Сначала открой сайт
 
-## Features
+### [ОТКРЫТЬ GERMAN-GPD TERMINAL](https://german-gpd.github.io/gpd-terminal/)
 
-- Live system summary: operating system, kernel, host, uptime, CPU, memory and storage where supported.
-- Developer environment detection: Git, Python, Node.js, npm, Java, .NET, Rust, Go, PHP and common editors.
-- Git status and quick commands.
-- Consistent green terminal identity with ANSI colors and a compact GPD banner.
-- Shell-native implementations: no Node.js, Python or third-party prompt framework required.
-- Startup dashboard on shell launch; remove the final dashboard call to disable it. Scripts do not install software.
+На сайте можно:
+1. Выбрать свой терминал.
+2. Нажать **COPY CONFIG** — готовые настройки скопируются.
+3. Открыть инструкцию **HOW TO INSTALL**.
+4. Выполнить шаги из инструкции.
 
-## Shell editions
+## Какой вариант выбрать?
 
-| Shell | File | Platforms | Status |
-|---|---|---|---|
-| PowerShell | `powershell/gpd-terminal.ps1` | Windows, PowerShell 7+ on Linux/macOS | Core edition |
-| Command Prompt | `cmd/gpd-terminal.cmd` | Windows CMD | Basic edition |
-| Bash | `bash/gpd-terminal.bash` | Linux, macOS, WSL, Git Bash (partial) | Core edition |
-| Zsh | `zsh/gpd-terminal.zsh` | Linux, macOS | Core edition |
-| Fish | `fish/gpd-terminal.fish` | Linux, macOS | Core edition |
+| Если ты открываешь... | Выбирай | Инструкция |
+|---|---|---|
+| Windows PowerShell | PowerShell | [powershell-gpd-terminal.mb](powershell-gpd-terminal.mb) |
+| Командную строку Windows | CMD | [cmd-gpd-terminal.mb](cmd-gpd-terminal.mb) |
+| Терминал Linux / WSL с Bash | Bash | [bash-gpd-terminal.mb](bash-gpd-terminal.mb) |
+| Терминал macOS / Linux с Zsh | Zsh | [zsh-gpd-terminal.mb](zsh-gpd-terminal.mb) |
+| Терминал Fish | Fish | [fish-gpd-terminal.mb](fish-gpd-terminal.mb) |
 
-Some hardware fields depend on platform utilities and permissions. Missing values are skipped rather than treated as errors.
+**Не знаешь, что у тебя?** Если ты пользуешься Windows и обычно вводишь команды в синем/чёрном окне Windows PowerShell или в терминале VS Code с PowerShell, выбирай PowerShell. Не вставляй конфиг от одной оболочки в другую.
 
-## Quick start
+## Самая простая установка: PowerShell
 
-### PowerShell
+1. Открой PowerShell.
+2. Введи команду и нажми Enter:
 
-Open your profile:
+   `notepad $PROFILE`
 
-```powershell
-if (!(Test-Path $PROFILE)) { New-Item -ItemType File -Path $PROFILE -Force | Out-Null }
-notepad $PROFILE
-```
+3. Если Блокнот спросит создать файл — согласись.
+4. В Блокноте нажми **Ctrl+A**, затем **Backspace**. Это удалит старое содержимое профиля.
+5. Вернись на [сайт проекта](https://german-gpd.github.io/gpd-terminal/), выбери **PowerShell** и нажми **COPY CONFIG**.
+6. Вернись в Блокнот и нажми **Ctrl+V**.
+7. Нажми **Ctrl+S**, закрой Блокнот.
+8. Закрой PowerShell и открой его заново.
 
-Add this line, adjusting the path to where you cloned the repository:
+Готово. При запуске появится GERMAN-GPD TERMINAL.
 
-```powershell
-. "$HOME\gpd-terminal\powershell\gpd-terminal.ps1"
-```
+> Важно: Ctrl+A и удаление старого текста заменяют весь PowerShell-профиль. Если там есть нужные тебе настройки, сначала сохрани их в отдельный файл. Если хочешь не заменять старые настройки, просто вставь конфиг в конец файла.
 
-Reload:
+Подробная версия: [инструкция PowerShell](powershell-gpd-terminal.mb).
 
-```powershell
-. $PROFILE
-```
+## Установка в других терминалах
 
-### CMD
+Для каждой оболочки есть отдельная инструкция. Открой только ту, которая соответствует твоему терминалу:
 
-Run the script directly:
+- [CMD — Windows Command Prompt](cmd-gpd-terminal.mb)
+- [Bash](bash-gpd-terminal.mb)
+- [Zsh](zsh-gpd-terminal.mb)
+- [Fish](fish-gpd-terminal.mb)
 
-```bat
-call path\to\gpd-terminal\cmd\gpd-terminal.cmd
-```
+Внутри каждой инструкции есть понятные шаги и ссылка на правильный конфиг. Для CMD предусмотрено сохранение в отдельный файл `.cmd`, потому что у CMD нет такого же профиля, как у PowerShell.
 
-To load it automatically, create a CMD AutoRun entry only if you want that behavior:
+## Что добавляет конфиг?
 
-```bat
-reg add "HKCU\Software\Microsoft\Command Processor" /v AutoRun /t REG_SZ /d "call path\to\gpd-terminal\cmd\gpd-terminal.cmd" /f
-```
+- Информацию о системе и компьютере.
+- Данные о процессоре, памяти и дисках там, где оболочка позволяет их получить.
+- Обнаружение установленных инструментов: Git, Python, Node.js и других.
+- Полезные короткие команды для работы с Git.
+- Единый зелёный стиль GERMAN-GPD.
 
-Remove the AutoRun entry with:
+Набор данных зависит от операционной системы и выбранного терминала. Например, версия CMD показывает меньше сведений, чем PowerShell.
 
-```bat
-reg delete "HKCU\Software\Microsoft\Command Processor" /v AutoRun /f
-```
+## Безопасность
 
-### Bash
+- Конфиг — обычный текстовый файл. Его можно открыть и прочитать до установки.
+- Проект не отправляет данные о компьютере, не использует телеметрию и не устанавливает программы.
+- Не требует запускать терминал от имени администратора.
+- Не вставляй конфиг от неизвестного источника. Используй файлы из этого репозитория.
 
-Add to `~/.bashrc`:
+## Файлы проекта
 
-```bash
-source "$HOME/gpd-terminal/bash/gpd-terminal.bash"
-```
+- [PowerShell](powershell/gpd-terminal.ps1)
+- [CMD](cmd/gpd-terminal.cmd)
+- [Bash](bash/gpd-terminal.bash)
+- [Zsh](zsh/gpd-terminal.zsh)
+- [Fish](fish/gpd-terminal.fish)
+- [Все инструкции](#установка-в-других-терминалах)
 
-### Zsh
+## Лицензия
 
-Add to `~/.zshrc`:
-
-```zsh
-source "$HOME/gpd-terminal/zsh/gpd-terminal.zsh"
-```
-
-### Fish
-
-Add to `~/.config/fish/config.fish`:
-
-```fish
-source "$HOME/gpd-terminal/fish/gpd-terminal.fish"
-```
-
-## Commands
-
-| Command | Description |
-|---|---|
-| `fetch` | Print the system dashboard again (PowerShell, Bash, Zsh, Fish) |
-| `fl` | List files (PowerShell, Bash, Zsh, Fish) |
-| `gstatus` | Show Git status (PowerShell, Bash, Zsh, Fish) |
-| `glog` | Show recent Git commits (PowerShell, Bash, Zsh, Fish) |
-| `..` | Move to the parent directory (PowerShell, Bash, Zsh, Fish) |
-
-PowerShell additionally provides `cpu`, `ram`, `gpu`, `disk`, `net`, `dev` and `proc` helper commands when the relevant system interfaces are available. CMD is a basic startup dashboard; it does not currently define persistent command aliases.
-
-## Configuration
-
-The scripts are intentionally readable. You can disable the startup dashboard by commenting out the final dashboard call in the script. Tool lists and output colors can be edited directly in each shell edition.
-
-The Bash/Zsh/Fish editions use ANSI color sequences. If your terminal does not support ANSI colors, disable color in the relevant script.
-
-## Design principles
-
-- **Live, not hard-coded:** hardware, OS, paths and versions are queried at runtime.
-- **Shell-native:** each edition uses the target shell's own syntax and common built-ins.
-- **Safe by default:** no administrator permissions, telemetry, network requests, package installation or destructive commands.
-- **Readable:** scripts are plain text and can be inspected before sourcing.
-
-## Documentation
-
-- [Installation guide](docs/INSTALLATION.md)
-- [Configuration](docs/CONFIGURATION.md)
-- [Command reference](docs/COMMANDS.md)
-- [Contributing](CONTRIBUTING.md)
-
-## Compatibility notes
-
-The PowerShell edition targets Windows PowerShell 5.1 first and also supports PowerShell 7 where practical. The CMD edition is deliberately lightweight because CMD has limited native system-inspection capabilities. Bash, Zsh and Fish use common Unix utilities and degrade gracefully when optional commands such as `uptime`, `free`, `lscpu`, `df` or `uname` are unavailable.
-
-## License
-
-Released under the **MIT License**. See [LICENSE](LICENSE).
+MIT. Подробнее — в файле [LICENSE](LICENSE).
 
 ---
 
-Made with care by **German-GPD**.
+**GERMAN-GPD TERMINAL** · Made by German-GPD
