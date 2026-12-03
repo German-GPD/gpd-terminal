@@ -16,7 +16,7 @@ A compact, Fastfetch-inspired startup dashboard and productivity layer for Power
 - Git status and quick commands.
 - Consistent green terminal identity with ANSI colors and a compact GPD banner.
 - Shell-native implementations: no Node.js, Python or third-party prompt framework required.
-- Optional startup banner; scripts do not change system settings or install software.
+- Startup dashboard on shell launch; remove the final dashboard call to disable it. Scripts do not install software.
 
 ## Shell editions
 
@@ -101,21 +101,17 @@ source "$HOME/gpd-terminal/fish/gpd-terminal.fish"
 
 | Command | Description |
 |---|---|
-| `fetch` | Print the system dashboard again |
-| `fl` | List files (shell-native alias/function) |
-| `gstatus` | Show Git status |
-| `glog` | Show recent Git commits |
-| `.. ` | Move to the parent directory (where supported) |
+| `fetch` | Print the system dashboard again (PowerShell, Bash, Zsh, Fish) |
+| `fl` | List files (PowerShell, Bash, Zsh, Fish) |
+| `gstatus` | Show Git status (PowerShell, Bash, Zsh, Fish) |
+| `glog` | Show recent Git commits (PowerShell, Bash, Zsh, Fish) |
+| `..` | Move to the parent directory (PowerShell, Bash, Zsh, Fish) |
 
-PowerShell additionally provides `cpu`, `ram`, `gpu`, `disk`, `net`, `dev`, `proc` and `hw` helper commands when the relevant system interfaces are available.
+PowerShell additionally provides `cpu`, `ram`, `gpu`, `disk`, `net`, `dev` and `proc` helper commands when the relevant system interfaces are available. CMD is a basic startup dashboard; it does not currently define persistent command aliases.
 
 ## Configuration
 
-The scripts are intentionally readable. Edit the small configuration section near the top of each file to change:
-- whether the startup dashboard is shown;
-- the accent color;
-- which developer tools are checked;
-- whether Git information is displayed.
+The scripts are intentionally readable. You can disable the startup dashboard by commenting out the final dashboard call in the script. Tool lists and output colors can be edited directly in each shell edition.
 
 The Bash/Zsh/Fish editions use ANSI color sequences. If your terminal does not support ANSI colors, disable color in the relevant script.
 
