@@ -1,0 +1,26 @@
+GERMAN-GPD TERMINAL — POWERShell
+Установка для Windows PowerShell 5.1 и PowerShell 7
+
+ЧТО ПОЛУЧИТСЯ
+При открытии PowerShell появится красивый экран с информацией о Windows, процессоре, видеокарте, памяти, дисках и установленных инструментах.
+
+СДЕЛАЙ ТАК
+1. Открой Windows PowerShell.
+2. Вставь команду и нажми Enter:
+
+notepad $PROFILE
+
+3. Если Windows спросит, создать ли файл, согласись.
+4. Откроется Блокнот. Нажми Ctrl+A, чтобы выделить старый текст, и удали его.
+5. Вернись на страницу GERMAN-GPD TERMINAL и нажми «COPY CONFIG» в разделе PowerShell.
+6. Вернись в Блокнот и нажми Ctrl+V.
+7. Нажми Ctrl+S и закрой Блокнот.
+8. Закрой PowerShell и открой его снова.
+
+ГОТОВО. Терминал должен показать панель GERMAN-GPD TERMINAL.
+
+ЕСЛИ НЕ ПОЛУЧИЛОСЬ
+Проверь, что скопировал именно PowerShell-конфиг, а не инструкцию. Для отмены открой профиль снова командой notepad $PROFILE и удали добавленный текст.
+
+ФАЙЛ КОНФИГА
+https://raw.githubusercontent.com/German-GPD/gpd-terminal/main/powershell/gpd-terminal.ps1
