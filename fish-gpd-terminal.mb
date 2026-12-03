@@ -1,0 +1,25 @@
+GERMAN-GPD TERMINAL — FISH
+Для пользователей оболочки Fish на Linux и macOS
+
+СДЕЛАЙ ТАК
+1. Открой Fish.
+2. Создай папку настроек, если её ещё нет:
+
+mkdir -p ~/.config/fish
+
+3. Открой файл настроек:
+
+nano ~/.config/fish/config.fish
+
+4. Если хочешь полностью заменить старые настройки, удали старый текст.
+5. На сайте выбери Fish и нажми «COPY CONFIG».
+6. Вставь конфиг: Ctrl+Shift+V (или Shift+Insert).
+7. Сохрани: Ctrl+O, Enter. Выйди: Ctrl+X.
+8. Примени настройки:
+
+source ~/.config/fish/config.fish
+
+ГОТОВО. Панель появится в текущем окне и при следующих запусках Fish.
+
+ФАЙЛ КОНФИГА
+https://raw.githubusercontent.com/German-GPD/gpd-terminal/main/fish/gpd-terminal.fish
