@@ -1,0 +1,21 @@
+GERMAN-GPD TERMINAL — BASH
+Для Linux, macOS, WSL и совместимых Bash-терминалов
+
+СДЕЛАЙ ТАК
+1. Открой Bash.
+2. Открой файл настроек командой:
+
+nano ~/.bashrc
+
+3. Удали старое содержимое файла, если хочешь полностью заменить настройки.
+4. На сайте выбери Bash и нажми «COPY CONFIG».
+5. Вставь конфиг в открытый редактор: Ctrl+Shift+V (или Shift+Insert).
+6. Сохрани: Ctrl+O, Enter. Выйди: Ctrl+X.
+7. Примени настройки командой:
+
+source ~/.bashrc
+
+ГОТОВО. Панель появится сразу и при следующих запусках Bash.
+
+ФАЙЛ КОНФИГА
+https://raw.githubusercontent.com/German-GPD/gpd-terminal/main/bash/gpd-terminal.bash
