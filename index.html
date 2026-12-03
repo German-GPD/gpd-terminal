@@ -1,38 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d0a"><meta name="description" content="GERMAN-GPD TERMINAL — cross-shell terminal environment for PowerShell, CMD, Bash, Zsh and Fish.">
-<title>GERMAN-GPD TERMINAL — System Environment</title>
+<meta name="theme-color" content="#070b08">
+<meta name="description" content="GERMAN-GPD TERMINAL — удобная настройка PowerShell, CMD, Bash, Zsh и Fish. Инструкции простым языком и копирование готового конфига.">
+<title>GERMAN-GPD TERMINAL — Interactive Shell</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="website/style.css">
 </head>
-<body><header class="topbar"><a class="brand" href="#"><span class="brand-mark">GPD</span><span>GERMAN-GPD <i>/</i> TERMINAL</span></a><nav><a href="#features">FEATURES</a><a href="#shells">SHELLS</a><a href="#docs">DOCS</a><a class="nav-github" href="https://github.com/German-GPD/gpd-terminal">GITHUB ↗</a></nav><button class="menu" aria-label="Toggle navigation">☰</button></header>
-<main>
-<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> CROSS-SHELL ENVIRONMENT <span class="version">BUILD 0.1.0</span></div><h1>YOUR TERMINAL.<br><em>YOUR SYSTEM.</em></h1><p class="lead">One identity. Five shells. A live overview of your machine and the tools you build with.</p><div class="hero-actions"><a class="button primary" href="https://github.com/German-GPD/gpd-terminal">GET THE CONFIG <span>↗</span></a><a class="button secondary" href="#shells">EXPLORE SHELLS <span>↓</span></a></div><div class="hero-meta"><span>POWERED BY YOUR SHELL</span><span>NO TELEMETRY</span><span>OPEN SOURCE</span></div></div>
-<div class="terminal-window"><div class="terminal-head"><div class="lights"><b></b><b></b><b></b></div><span>gpd-terminal — system overview</span><span class="live">● LIVE PREVIEW</span></div><div class="terminal-body"><div><span class="prompt">gpd@machine</span><span class="path"> ~/projects</span><span class="cursor">_</span></div><pre class="ascii">  GGGG   PPPP   DDDD
-  G      P   P  D   D
-  G GGG  PPPP   D   D
-  G  GG  P      D   D
-  GGGG   P      DDDD</pre><div class="term-title">GERMAN-GPD TERMINAL <small>v0.1.0</small></div><div class="term-rule"></div><div class="term-section">SYSTEM</div><div class="kv"><span>OS</span><b>Windows / Linux / macOS</b></div><div class="kv"><span>SHELL</span><b>PowerShell · CMD · Bash · Zsh · Fish</b></div><div class="kv"><span>HOST</span><b>your-machine</b></div><div class="term-section">TOOLCHAIN</div><div class="tool-row">◆ Git　◆ Python　◆ Node.js　◆ Rust</div><div class="term-section">STATUS</div><div class="kv"><span>PRIVACY</span><b class="ok">LOCAL ONLY ✓</b></div><div class="kv"><span>WORKTREE</span><b class="ok">READY</b></div><div class="term-rule"></div><div><span class="prompt">gpd@machine</span><span class="path"> ~/projects</span><span class="cursor blink">_</span></div></div></div></section>
-<div class="ticker"><div>LIVE SYSTEM DATA <b>✳</b> SHELL-NATIVE TOOLS <b>✳</b> GIT WORKFLOW <b>✳</b> DEVELOPER TOOLCHAIN <b>✳</b> LIVE SYSTEM DATA <b>✳</b> SHELL-NATIVE TOOLS <b>✳</b></div></div>
-<section class="section" id="features"><div class="section-head"><span class="index">01 / CAPABILITIES</span><h2>MORE THAN A PROMPT.</h2><p>A focused system snapshot and useful shortcuts, right where you work.</p></div><div class="feature-grid">
-<article class="feature"><span class="feature-no">[ 01 ]</span><div class="feature-icon">▦</div><h3>SYSTEM INTELLIGENCE</h3><p>OS, kernel, host, uptime, CPU, memory and storage — detected at runtime, not hard-coded.</p></article>
-<article class="feature"><span class="feature-no">[ 02 ]</span><div class="feature-icon">⌘</div><h3>DEV TOOLCHAIN</h3><p>Quick visibility into Git, Python, Node.js, Rust, Go, Java, .NET and more.</p></article>
-<article class="feature"><span class="feature-no">[ 03 ]</span><div class="feature-icon">⑂</div><h3>GIT AT A GLANCE</h3><p>Current branch and working-tree state, plus short commands for everyday Git work.</p></article>
-<article class="feature"><span class="feature-no">[ 04 ]</span><div class="feature-icon">◈</div><h3>SHELL-NATIVE</h3><p>Dedicated scripts for each shell. No framework dependency or extra runtime required.</p></article>
-<article class="feature"><span class="feature-no">[ 05 ]</span><div class="feature-icon">⛨</div><h3>LOCAL BY DESIGN</h3><p>No analytics, telemetry, network calls, package installs or background services.</p></article>
-<article class="feature"><span class="feature-no">[ 06 ]</span><div class="feature-icon">⌁</div><h3>YOUR WORKFLOW</h3><p>Readable scripts you can customize, extend and source from your shell profile.</p></article></div></section>
-<section class="section shells" id="shells"><div class="section-head"><span class="index">02 / EDITIONS</span><h2>FIVE SHELLS.<br><em>ONE LANGUAGE.</em></h2><p>Choose your environment and follow its installation guide.</p></div><div class="shell-list">
-<a href="https://github.com/German-GPD/gpd-terminal/blob/main/powershell/gpd-terminal.ps1"><span class="shell-symbol">PS</span><span class="shell-name">PowerShell</span><span class="shell-detail">Windows · PowerShell 5.1 / 7+</span><span class="shell-file">powershell/gpd-terminal.ps1</span><b>↗</b></a>
-<a href="https://github.com/German-GPD/gpd-terminal/blob/main/cmd/gpd-terminal.cmd"><span class="shell-symbol">C:\\</span><span class="shell-name">Command Prompt</span><span class="shell-detail">Windows CMD</span><span class="shell-file">cmd/gpd-terminal.cmd</span><b>↗</b></a>
-<a href="https://github.com/German-GPD/gpd-terminal/blob/main/bash/gpd-terminal.bash"><span class="shell-symbol">$</span><span class="shell-name">Bash</span><span class="shell-detail">Linux · macOS · WSL</span><span class="shell-file">bash/gpd-terminal.bash</span><b>↗</b></a>
-<a href="https://github.com/German-GPD/gpd-terminal/blob/main/zsh/gpd-terminal.zsh"><span class="shell-symbol">Z</span><span class="shell-name">Zsh</span><span class="shell-detail">Linux · macOS</span><span class="shell-file">zsh/gpd-terminal.zsh</span><b>↗</b></a>
-<a href="https://github.com/German-GPD/gpd-terminal/blob/main/fish/gpd-terminal.fish"><span class="shell-symbol">&gt;</span><span class="shell-name">Fish</span><span class="shell-detail">Linux · macOS</span><span class="shell-file">fish/gpd-terminal.fish</span><b>↗</b></a></div></section>
-<section class="install-band" id="docs"><div><span class="index">03 / GET STARTED</span><h2>BOOT YOUR<br><em>ENVIRONMENT.</em></h2><p>Clone the repository, source the script from your shell profile, and open a new terminal.</p><a class="button primary" href="https://github.com/German-GPD/gpd-terminal/blob/main/docs/INSTALLATION.md">READ INSTALLATION GUIDE ↗</a></div><div class="code-card"><div class="code-head"><span>QUICK START / BASH</span><button id="copy" type="button">COPY</button></div><pre><code>git clone https://github.com/German-GPD/gpd-terminal.git
-echo 'source "$HOME/gpd-terminal/bash/gpd-terminal.bash"' \\
-  >> ~/.bashrc
-source ~/.bashrc</code></pre><div class="code-foot"><span>3 COMMANDS</span><span>READY WHEN YOU ARE <b>●</b></span></div></div></section>
-<section class="section docs-grid"><div><span class="index">04 / DOCUMENTATION</span><h2>BUILT TO BE<br><em>UNDERSTOOD.</em></h2><p>Plain-text scripts. Clear instructions. No hidden setup.</p></div><div class="doc-links"><a href="README.md"><span>01</span> Project overview <b>↗</b></a><a href="docs/INSTALLATION.md"><span>02</span> Installation <b>↗</b></a><a href="docs/CONFIGURATION.md"><span>03</span> Configuration <b>↗</b></a><a href="docs/COMMANDS.md"><span>04</span> Command reference <b>↗</b></a><a href="LICENSE"><span>05</span> MIT License <b>↗</b></a></div></section></main>
-<footer><a class="brand" href="#"><span class="brand-mark">GPD</span><span>GERMAN-GPD <i>/</i> TERMINAL</span></a><span>ENGINEERED FOR THE COMMAND LINE.</span><a href="https://github.com/German-GPD/gpd-terminal">GITHUB ↗</a><span>© 2026 GERMAN-GPD</span></footer><script src="website/script.js"></script></body></html>
+<body>
+<div class="scanlines"></div>
+<header class="bar">
+ <a class="brand" href="#"><span class="brand-icon">GPD</span><span>GERMAN-GPD<span class="dim"> / TERMINAL</span></span></a>
+ <div class="bar-right"><span class="status"><i></i> SYSTEM ONLINE</span><a href="https://github.com/German-GPD/gpd-terminal" target="_blank" rel="noreferrer">SOURCE ↗</a></div>
+</header>
+<main class="shell">
+ <div class="window">
+  <div class="window-top"><div class="window-controls"><i></i><i></i><i></i></div><span>gpd-terminal — interactive setup</span><span class="window-version">v0.1.0</span></div>
+  <section class="welcome">
+   <pre class="logo"> ██████╗ ██████╗ ██████╗
+██╔════╝ ██╔══██╗██╔══██╗
+██║  ███╗██████╔╝██║  ██║
+██║   ██║██╔═══╝ ██║  ██║
+╚██████╔╝██║     ██████╔╝
+ ╚═════╝ ╚═╝     ╚═════╝</pre>
+   <div class="welcome-copy"><div class="eyebrow">PERSONAL SHELL ENVIRONMENT <span>· OPEN SOURCE</span></div><h1>YOUR TERMINAL.<br><b>YOUR RULES.</b></h1><p>Один стиль для разных терминалов. Выбери свою оболочку, скопируй готовый конфиг и следуй короткой инструкции.</p><div class="chips"><span>NO TELEMETRY</span><span>NO EXTRA APPS</span><span>JUST COPY &amp; PASTE</span></div></div>
+  </section>
+  <div class="terminal-tabs" role="tablist" aria-label="Выбор терминала">
+   <button class="tab active" data-shell="powershell">PowerShell</button><button class="tab" data-shell="cmd">CMD</button><button class="tab" data-shell="bash">Bash</button><button class="tab" data-shell="zsh">Zsh</button><button class="tab" data-shell="fish">Fish</button>
+  </div>
+  <section class="setup">
+   <div class="setup-info"><div class="section-label"><span>01</span> SELECTED ENVIRONMENT</div><h2 id="shell-title">Windows PowerShell</h2><p id="shell-desc">Подходит для Windows PowerShell 5.1 и PowerShell 7. Встроенная панель покажет информацию о системе и инструментах.</p><div class="actions"><button class="action primary" id="copy-config">COPY CONFIG <span>⧉</span></button><a class="action" id="guide-link" href="powershell-gpd-terminal.mb" target="_blank">HOW TO INSTALL <span>↗</span></a></div><div class="hint" id="copy-hint">Нажми COPY CONFIG — готовый текст попадёт в буфер обмена.</div></div>
+   <div class="code-preview"><div class="code-head"><span>CONFIG PREVIEW</span><span id="file-name">gpd-terminal.ps1</span></div><pre id="config-preview"># GERMAN-GPD TERMINAL
+# Select a shell to preview its configuration.</pre><div class="code-bottom"><span>PLAIN TEXT · EDITABLE</span><span id="config-state">LOADING...</span></div></div>
+  </section>
+  <section class="console">
+   <div class="console-head"><span><i></i> GPD INTERACTIVE CONSOLE</span><span>TYPE <b>help</b> TO START</span></div>
+   <div class="console-output" id="output" aria-live="polite"><div class="out-muted">GERMAN-GPD TERMINAL [Version 0.1.0]</div><div>Это интерактивная справка по проекту. Здесь не выполняются команды на твоём компьютере.</div><div class="out-success">Подсказка: введи <b>help</b> или нажми одну из команд ниже.</div></div>
+   <form class="command-line" id="command-form"><label for="command-input"><span>visitor@gpd</span>:<b>~</b>$</label><input id="command-input" autocomplete="off" spellcheck="false" placeholder="введи команду..." aria-label="Команда"><button type="submit">RUN ↵</button></form>
+   <div class="quick-commands"><button data-command="help">help</button><button data-command="shells">shells</button><button data-command="install">install</button><button data-command="copy">copy</button><button data-command="about">about</button><button data-command="clear">clear</button></div>
+  </section>
+  <footer class="window-footer"><span><i></i> READY</span><span>MADE BY GERMAN-GPD</span><a href="https://github.com/German-GPD/gpd-terminal">GITHUB REPOSITORY ↗</a></footer>
+ </div>
+ <section class="bottom-info"><div><span class="section-label">02 / NO PROGRAMMING REQUIRED</span><h2>НЕ НУЖНО БЫТЬ<br><b>ПРОГРАММИСТОМ.</b></h2><p>Открой инструкцию для своего терминала. Там буквально написано, куда нажать, что открыть и куда вставить скопированный текст.</p></div><div class="guide-list"><a href="powershell-gpd-terminal.mb"><span>PS</span><b>PowerShell</b><small>Открой профиль через notepad $PROFILE</small><strong>↗</strong></a><a href="cmd-gpd-terminal.mb"><span> C:\ </span><b>Command Prompt</b><small>Сохрани конфиг как .cmd файл</small><strong>↗</strong></a><a href="bash-gpd-terminal.mb"><span>$</span><b>Bash</b><small>Инструкция для ~/.bashrc</small><strong>↗</strong></a><a href="zsh-gpd-terminal.mb"><span>Z</span><b>Zsh</b><small>Инструкция для ~/.zshrc</small><strong>↗</strong></a><a href="fish-gpd-terminal.mb"><span>&gt;</span><b>Fish</b><small>Инструкция для config.fish</small><strong>↗</strong></a></div></section>
+ <div class="last-line"><span>GERMAN-GPD TERMINAL</span><span>BUILT FOR YOUR COMMAND LINE <b>■</b></span><a href="README.md">README</a><a href="LICENSE">MIT LICENSE</a></div>
+</main>
+<script src="website/script.js"></script>
+</body></html>
