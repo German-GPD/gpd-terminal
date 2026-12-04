@@ -64,7 +64,7 @@ function gpu;lspci 2>/dev/null|grep -Ei 'vga|3d|display';or system_profiler SPDi
 function disk;df -h;end
 function net;ifconfig 2>/dev/null;or ip addr 2>/dev/null;end
 function dev;for x in git python3 python node npm rustc cargo go php java docker code;command -v $x;end;end
-function proc;ps aux --sort=-%mem 2>/dev/null|head -n 16;or ps aux|head -n 16;end
+function proc;if ps aux --sort=-%mem >/dev/null 2>&1;ps aux --sort=-%mem|head -n 16;else;ps aux|head -n 16;end;end
 function gstatus;git status --short --branch;end
 function glog;git log -5 --oneline --decorate;end
 function gs;git status;end
