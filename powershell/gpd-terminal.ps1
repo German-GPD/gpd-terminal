@@ -643,17 +643,22 @@ Sublime Text|Sublime Text|🟧|subl
 Notepad\+\+|Notepad++|📝|notepad++
 '@
     $Seen = @{}
+    $IDEFolders = @()
+    foreach ($Root in @("$env:LOCALAPPDATA\\JetBrains\\Toolbox\\apps", "$env:LOCALAPPDATA\\Programs", "$env:ProgramFiles\\JetBrains")) {
+        if (Test-Path $Root) { $IDEFolders += @(Get-ChildItem -Path $Root -Directory -ErrorAction SilentlyContinue) }
+    }
     foreach ($Line in ($IDEList -split "`r?`n")) {
         if (-not $Line.Trim()) { continue }
         $P = $Line -split "\|",4
         $App = $Apps | Where-Object { $_.Name -match $P[0] } | Select-Object -First 1
+        $FolderHit = $IDEFolders | Where-Object { $_.Name -match $P[0] } | Select-Object -First 1
         $HasCLI = [bool](Get-GPDCommand $P[3])
-        if ($App -or $HasCLI) {
+        if ($App -or $FolderHit -or $HasCLI) {
             $Seen[$P[1]] = $true
             Write-GPD ("  {0,-4}" -f $P[2]) "Cyan" -NoNewline
             Write-GPD ("{0,-24}" -f $P[1]) "White" -NoNewline
             if ($HasCLI) { Write-GPD "[CLI] " "Green" -NoNewline } else { Write-GPD "[APP] " "Yellow" -NoNewline }
-            if ($App -and $App.Version) { Write-GPD $App.Version "DarkGray" } else { Write-GPD "detected" "DarkGray" }
+            if ($App -and $App.Version) { Write-GPD $App.Version "DarkGray" } elseif ($FolderHit) { Write-GPD "Toolbox / local install" "DarkGray" } else { Write-GPD "detected" "DarkGray" }
         }
     }
     if ($Seen.Count -eq 0) { Write-GPD "  No known IDEs/editors detected." "DarkGray" }
