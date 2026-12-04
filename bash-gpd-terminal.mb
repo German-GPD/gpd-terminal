@@ -19,11 +19,7 @@ SYSTEM, HARDWARE, STORAGE, NETWORK, DEVELOPMENT и GIT. Показывает О�
 fetch, fl, tree [путь] [глубина], cpu, ram, gpu, disk, net, dev, proc, gstatus, glog, gs, gl, gp, gpush
 
 Примеры:
-tree
-tree ~/Projects 4
-tree / 99
 
-По умолчанию tree показывает текущую папку на 3 уровня. Полный обход системы может быть большим, для полного обхода используй глубину 99, но учти: вывод может быть очень большим и сканирование займёт время. Символические ссылки не обходятся повторно.
 
 КОНФИГ
 https://raw.githubusercontent.com/German-GPD/gpd-terminal/main/bash/gpd-terminal.bash
