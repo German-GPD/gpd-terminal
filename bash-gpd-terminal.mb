@@ -1,23 +1,31 @@
-GERMAN-GPD TERMINAL — BASH
-Единая версия 0.2.0 для Linux, macOS и WSL
+GERMAN-GPD TERMINAL — BASH 4.3
+Для Linux, macOS и WSL.
+
+ВАЖНО
+Bash использует общее POSIX-ядро проекта. Сначала скачай папку проекта целиком.
 
 УСТАНОВКА
 1. Открой Bash.
-2. Открой настройки:
+2. Выполни:
+mkdir -p ~/.config
+git clone https://github.com/German-GPD/gpd-terminal.git ~/.config/gpd-terminal
+3. Открой настройки:
 nano ~/.bashrc
-3. Сохрани копию старых настроек или добавь новый конфиг в конец файла.
-4. На сайте выбери Bash и нажми COPY CONFIG.
-5. Вставь текст: Ctrl+Shift+V или Shift+Insert.
-6. Сохрани: Ctrl+O, Enter. Выйди: Ctrl+X.
-7. Примени:
+4. Добавь в самый конец:
+source "$HOME/.config/gpd-terminal/bash/gpd-terminal.bash"
+5. Сохрани: Ctrl+O, Enter. Выйди: Ctrl+X.
+6. Примени:
 source ~/.bashrc
 
-ЕДИНАЯ ПАНЕЛЬ
-SYSTEM, HARDWARE, STORAGE, NETWORK, DEVELOPMENT и GIT. Показывает ОС, CPU, GPU (если доступен), RAM, диск, IP, uptime, инструменты и Git.
-
 КОМАНДЫ
-fetch, fl, cpu, ram, gpu, disk, net, dev, proc, gstatus, glog, gs, gl, gp, gpush
+fl / fetch — полная панель
+cpu / ram / gpu — процессор, память, видеокарта
+disk / net — накопители и сеть
+dev / proc — инструменты и процессы
+gstatus / glog — Git
+gs / gl / gp / gpush — быстрые команды Git
 
+Linux использует /proc, sysfs, free, ip и стандартные утилиты. macOS использует sysctl, system_profiler и системные сетевые команды. Недоступные данные просто пропускаются.
 
-КОНФИГ
-https://raw.githubusercontent.com/German-GPD/gpd-terminal/main/bash/gpd-terminal.bash
+ОБЩЕЕ ЯДРО
+https://github.com/German-GPD/gpd-terminal/blob/main/core/gpd-terminal.sh
