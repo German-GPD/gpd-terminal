@@ -17,7 +17,7 @@
 </header>
 <main class="shell">
  <div class="window">
-  <div class="window-top"><div class="window-controls"><i></i><i></i><i></i></div><span>gpd-terminal — interactive setup</span><span class="window-version">v4.1</span></div>
+  <div class="window-top"><div class="window-controls"><i></i><i></i><i></i></div><span>gpd-terminal — interactive setup</span><span class="window-version">v4.2</span></div>
   <section class="welcome">
    <pre class="logo"> ██████╗ ██████╗ ██████╗
 ██╔════╝ ██╔══██╗██╔══██╗
@@ -30,6 +30,15 @@
   <div class="terminal-tabs" role="tablist" aria-label="Выбор терминала">
    <button class="tab active" data-shell="powershell">PowerShell</button><button class="tab" data-shell="cmd">CMD</button><button class="tab" data-shell="bash">Bash</button><button class="tab" data-shell="zsh">Zsh</button><button class="tab" data-shell="fish">Fish</button>
   </div>
+  <section class="catalog" id="catalog">
+   <div class="catalog-head"><div><div class="section-label"><span>02</span> ENVIRONMENT CATALOG</div><h2>Инструменты и технологии</h2><p>Полный каталог окружения. В терминале GPD статус определяется на твоём ПК; сайт показывает категории и способы установки.</p></div><div class="catalog-summary"><b>GPD / DEV INDEX</b><span>LANGUAGES · IDE · FRAMEWORKS · TOOLS</span></div></div>
+   <div class="catalog-toolbar"><label class="catalog-search">⌕ <input id="catalog-search" type="search" placeholder="Найти язык, IDE или инструмент..." autocomplete="off"></label><div class="catalog-legend"><span><i class="dot dot-ok"></i> Есть</span><span><i class="dot dot-old"></i> Устарело</span><span><i class="dot dot-error"></i> Ошибка</span><span><i class="dot dot-none"></i> Нет / не проверено</span></div></div>
+   <nav class="catalog-tabs" aria-label="Категории каталога">
+    <button class="catalog-tab active" data-category="all">Всё</button><button class="catalog-tab" data-category="lang">Языки</button><button class="catalog-tab" data-category="ide">IDE</button><button class="catalog-tab" data-category="web">Web</button><button class="catalog-tab" data-category="build">Сборка</button><button class="catalog-tab" data-category="db">Базы данных</button><button class="catalog-tab" data-category="devops">DevOps</button><button class="catalog-tab" data-category="tools">Утилиты</button>
+   </nav>
+   <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
+   <div class="catalog-note"><span class="dot dot-none"></span> На сайте нельзя просканировать твой компьютер. Для реальных статусов открой GPD Terminal: он проверяет команды, версии, IDE и приложения непосредственно в Windows.</div>
+  </section>
   <section class="setup">
    <div class="setup-info"><div class="section-label"><span>01</span> SELECTED ENVIRONMENT</div><h2 id="shell-title">Windows PowerShell</h2><p id="shell-desc">Подходит для Windows PowerShell 5.1 и PowerShell 7. Встроенная панель покажет информацию о системе и инструментах.</p><div class="actions"><button class="action primary" id="copy-config">COPY CONFIG <span>⧉</span></button><a class="action" id="guide-link" href="https://github.com/German-GPD/gpd-terminal/blob/main/powershell-gpd-terminal.mb" target="_blank">HOW TO INSTALL <span>↗</span></a></div><div class="hint" id="copy-hint">Нажми COPY CONFIG — готовый текст попадёт в буфер обмена.</div></div>
    <div class="code-preview"><div class="code-head"><span>CONFIG PREVIEW</span><span id="file-name">gpd-terminal.ps1</span></div><pre id="config-preview"># GERMAN-GPD TERMINAL
