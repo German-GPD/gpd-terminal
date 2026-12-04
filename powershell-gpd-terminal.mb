@@ -1,28 +1,54 @@
-GERMAN-GPD TERMINAL — POWERSHELL
-Единая версия 0.2.0 для Windows PowerShell 5.1 и PowerShell 7
+GERMAN-GPD TERMINAL 4.0 — POWERSHELL
+FASTFETCH INSPIRED | WINDOWS POWERSHELL 5.1+
 
-ЧТО ПОЯВИТСЯ
-Одинаковая структура GPD-панели: система, компьютер, пользователь, PowerShell, CPU, GPU, RAM, экран, диски, IPv4, сеть, Git и инструменты разработки.
+Это точная версия PowerShell-конфига из файла GERMAN-GPD TERMINAL 4.0.
+
+ЧТО ПОЯВИТСЯ ПРИ ЗАПУСКЕ
+• Цветной GPD ASCII-логотип и заголовок.
+• OPERATING SYSTEM: компьютер, пользователь, редакция Windows, версия, сборка, архитектура, дата установки, последняя загрузка и uptime.
+• PROCESSOR: модель, производитель, физические/логические ядра, максимальная частота, текущая нагрузка и цветная шкала.
+• MEMORY: общий, занятый и свободный объём RAM с цветной шкалой.
+• GRAPHICS: видеокарта, драйвер, видеопамять, разрешение и частота обновления.
+• HARDWARE & FIRMWARE: производитель и модель системы, материнская плата, серийный номер, BIOS.
+• DISPLAY DEVICES: подключённые мониторы и активный режим.
+• STORAGE DEVICES: диски, объём, занятое место и шкалы заполнения.
+• NETWORK: сетевые адаптеры, IPv4, шлюз и DNS.
+• GIT ENVIRONMENT: версия Git, репозиторий, ветка, remote, последний коммит и изменения.
+• DEVELOPER TOOLCHAIN: Git, Python, Node.js, npm, pnpm, Yarn, .NET, Java, Go, Rust, Cargo, Docker, VS Code, winget, PowerShell и обнаруженные IDE JetBrains.
+• TOP PROCESSES: восемь процессов с наибольшим потреблением памяти.
+• WORKING DIRECTORY: текущий путь, число папок и файлов, первые десять элементов.
 
 УСТАНОВКА
-1. Открой PowerShell.
-2. Введи и нажми Enter:
+1. Открой Windows PowerShell.
+2. Введи команду и нажми Enter:
+
 notepad $PROFILE
-3. Если Windows предложит создать файл — согласись.
-4. В Блокноте выдели старый текст через Ctrl+A и удали его. Если в профиле есть нужные настройки, сначала сделай копию или вставь конфиг в конец.
+
+3. Если Блокнот предложит создать файл — согласись.
+4. В Блокноте выдели старый текст через Ctrl+A и удали его. Если в профиле есть важные настройки, сначала сохрани копию.
 5. На сайте выбери PowerShell и нажми COPY CONFIG.
 6. Вернись в Блокнот и нажми Ctrl+V.
-7. Нажми Ctrl+S, закрой Блокнот.
+7. Нажми Ctrl+S и закрой Блокнот.
 8. Закрой PowerShell и открой заново.
 
 КОМАНДЫ
-fetch — повторить панель
-fl — список файлов
-cpu / ram / gpu — железо
-disk / net — диски и сеть
-dev / proc — инструменты и процессы
-gstatus / glog — Git
-
+fl / fetch — полная панель
+sys — информация о Windows
+cpu / gpu — процессор и видеокарта
+ram / disk — память и накопители
+net / myip — сеть
+hw / monitor — железо и мониторы
+proc — топ процессов
+dev — инструменты разработки
+gs / gl / gp / gpush — Git
+gbranch / gdiff / gadd / gcommit — Git
+ll / la / home / mkcd / touch — файлы и папки
+ports — прослушиваемые порты
+palette — цветовая палитра
+reload — перезагрузка профиля
+c — очистить экран
+whereami — текущий путь
+help-gpd — справка по командам
 
 КОНФИГ
 https://raw.githubusercontent.com/German-GPD/gpd-terminal/main/powershell/gpd-terminal.ps1
