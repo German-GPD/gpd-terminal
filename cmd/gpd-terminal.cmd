@@ -1,6 +1,7 @@
 @echo off
 setlocal EnableExtensions
 set "GPD_VERSION=0.2.0"
+color 0A
 doskey gpd=call "%~f0" $*
 doskey fetch=call "%~f0"
 doskey fl=dir /a
