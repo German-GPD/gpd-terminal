@@ -33,7 +33,7 @@ gpu(){lspci 2>/dev/null|grep -Ei 'vga|3d|display'||system_profiler SPDisplaysDat
 disk(){df -h}
 net(){ifconfig 2>/dev/null||ip addr 2>/dev/null}
 dev(){for x in git python3 python node npm rustc cargo go php java docker code;do command -v "$x" 2>/dev/null;done}
-proc(){ps aux --sort=-%mem 2>/dev/null|head -n 16||ps aux|head -n 16}
+proc(){if ps aux --sort=-%mem >/dev/null 2>&1;then ps aux --sort=-%mem|head -n 16;else ps aux|head -n 16;fi}
 gstatus(){git status --short --branch};glog(){git log -5 --oneline --decorate}
 alias gs='git status' gl='git log --oneline -10' gp='git pull' gpush='git push' ..='cd ..'
 gpd_fetch
