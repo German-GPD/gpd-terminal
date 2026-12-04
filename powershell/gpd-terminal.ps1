@@ -496,25 +496,25 @@ function Get-GPDInstalledApps {
 
 
 function Show-GPDTools {
-    Write-GPDTitle "🧰" "LANGUAGES, RUNTIMES & DEVELOPER TOOLS" "Green"
-    Write-GPD "  [CLI] = executable detected in PATH; version check is best-effort." "DarkGray"
+    Write-GPDTitle "⌘" "LANGUAGES, RUNTIMES & DEVELOPER TOOLS" "Green"
+    Write-GPD "  ● available   ● outdated / version unknown   ● error   ○ not installed" "DarkGray"
     $Rows = @'
 Git|git||VCS|--version
-GitHub CLI|gh||VCS|--version
-Python|python||LANG|--version
-Python Launcher|py||LANG|--version
-Pip|pip|󰏗|PKG|--version
-Node.js|node||LANG|--version
-NPM|npm|󰏗|PKG|--version
+GitHub CLI|gh|GH|VCS|--version
+Python|python|🐍|LANG|--version
+Python Launcher|py|🐍|LANG|--version
+Pip|pip|PIP|PKG|--version
+Node.js|node|⬢|LANG|--version
+NPM|npm|NPM|PKG|--version
 NPX|npx|󰏗|PKG|--version
-PNPM|pnpm|󰏗|PKG|--version
-Yarn|yarn||PKG|--version
+PNPM|pnpm|PN|PKG|--version
+Yarn|yarn|Y|PKG|--version
 Bun|bun||LANG|--version
 Deno|deno||LANG|--version
 TypeScript|tsc||LANG|--version
 Vite|vite|󰛨|WEB|--version
-Java|java||LANG|-version
-Java Compiler|javac||COMP|-version
+Java|java|☕|LANG|-version
+Java Compiler|javac|☕|COMP|-version
 Maven|mvn||BUILD|--version
 Gradle|gradle||BUILD|--version
 .NET SDK|dotnet||LANG|--version
@@ -527,10 +527,10 @@ MSBuild|msbuild|󰛨|BUILD|-version
 CMake|cmake|󰛨|BUILD|--version
 Ninja|ninja|󰛨|BUILD|--version
 Make|make|󰛨|BUILD|--version
-Go|go||LANG|version
-Rust|rustc||LANG|--version
-Cargo|cargo|󰏗|PKG|--version
-PHP|php||LANG|--version
+Go|go|🐹|LANG|version
+Rust|rustc|🦀|LANG|--version
+Cargo|cargo|🦀|PKG|--version
+PHP|php|🐘|LANG|--version
 Composer|composer|󰐊|PKG|--version
 Ruby|ruby||LANG|--version
 Gem|gem||PKG|--version
@@ -546,9 +546,9 @@ Haskell|ghc|λ|LANG|--version
 Elixir|elixir||LANG|--version
 Erlang|erl|󰖟|LANG|-version
 PowerShell 7|pwsh||SHELL|--version
-Docker|docker||CONTAINER|--version
-Podman|podman|󰡨|CONTAINER|--version
-Kubernetes|kubectl|󱃾|DEVOPS|version --client
+Docker|docker|🐳|CONTAINER|--version
+Podman|podman|POD|CONTAINER|--version
+Kubernetes|kubectl|K8s|DEVOPS|version --client
 Helm|helm|󱃾|DEVOPS|version --short
 Terraform|terraform|󰛨|DEVOPS|--version
 Ansible|ansible|󰘦|DEVOPS|--version
@@ -565,8 +565,8 @@ ADB|adb|󰀲|ANDROID|version
 Winget|winget|󰏗|PACKAGE|--version
 Chocolatey|choco|󰏗|PACKAGE|--version
 Scoop|scoop|󰏗|PACKAGE|--version
-VS Code CLI|code|󰨞|EDITOR|--version
-Cursor CLI|cursor|󰍽|EDITOR|--version
+VS Code CLI|code|VS|EDITOR|--version
+Cursor CLI|cursor|CU|EDITOR|--version
 CURL|curl|󰖟|NETWORK|--version
 Wget|wget|󰖟|NETWORK|--version
 Sass|sass|󰏘|WEB|--version
@@ -634,7 +634,7 @@ OpenSSL|openssl|󰌾|SECURITY|version
         }
     }
     Write-Host ""
-    Write-GPD "  INSTALLED IDEs & EDITORS" "Yellow"
+    Write-GPD "  IDEs & EDITORS  ·  INSTALLED / OPTIONAL" "Yellow"
     $Apps = @(Get-GPDInstalledApps)
     $IDEList = @'
 Visual Studio Code|Visual Studio Code|󰨞|code
@@ -741,7 +741,7 @@ function Show-GPDProjectTech {
     if ($Dirs -contains "node_modules") { $Detected += @{Name="Node.js dependencies";Icon=""} }
     if ($Dirs -contains ".git") { $Detected += @{Name="Git repository";Icon=""} }
     if ($Files.Count -gt 0 -or $Dirs.Count -gt 0) {
-        Write-GPDTitle "🗂️" "TECHNOLOGIES IN CURRENT PROJECT" "Cyan"
+        Write-GPDTitle "▣" "TECHNOLOGIES IN CURRENT PROJECT" "Cyan"
         if ($Detected.Count -eq 0) { Write-GPD "  No known project technologies detected in this directory." "DarkGray" }
         foreach ($Item in $Detected) {
             Write-GPD ("  [{0}]" -f $Item.Icon) "Cyan" -NoNewline
