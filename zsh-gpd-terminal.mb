@@ -1,23 +1,28 @@
-GERMAN-GPD TERMINAL — ZSH
-Единая версия 0.2.0 для macOS и Linux
+GERMAN-GPD TERMINAL — ZSH 4.3
+Для macOS и Linux.
 
 УСТАНОВКА
 1. Открой Zsh.
-2. Открой настройки:
+2. Выполни:
+mkdir -p ~/.config
+git clone https://github.com/German-GPD/gpd-terminal.git ~/.config/gpd-terminal
+3. Открой настройки:
 nano ~/.zshrc
-3. Сохрани копию старых настроек или добавь новый конфиг в конец файла.
-4. На сайте выбери Zsh и нажми COPY CONFIG.
-5. Вставь текст: Ctrl+Shift+V или Shift+Insert.
-6. Сохрани: Ctrl+O, Enter. Выйди: Ctrl+X.
-7. Примени:
+4. Добавь в самый конец:
+source "$HOME/.config/gpd-terminal/zsh/gpd-terminal.zsh"
+5. Сохрани: Ctrl+O, Enter. Выйди: Ctrl+X.
+6. Примени:
 source ~/.zshrc
 
-ЕДИНАЯ ПАНЕЛЬ
-SYSTEM, HARDWARE, STORAGE, NETWORK, DEVELOPMENT и GIT. Показывает ОС, CPU, GPU (если доступен), RAM, диск, IP, uptime, инструменты и Git.
-
 КОМАНДЫ
-fetch, fl, cpu, ram, gpu, disk, net, dev, proc, gstatus, glog, gs, gl, gp, gpush
+fl / fetch — полная панель
+cpu / ram / gpu — процессор, память, видеокарта
+disk / net — накопители и сеть
+dev / proc — инструменты и процессы
+gstatus / glog — Git
+gs / gl / gp / gpush — быстрые команды Git
 
+Zsh использует общее POSIX-ядро проекта. Данные собираются средствами текущей ОС; отсутствующие утилиты не вызывают ошибок на экране.
 
-КОНФИГ
-https://raw.githubusercontent.com/German-GPD/gpd-terminal/main/zsh/gpd-terminal.zsh
+ОБЩЕЕ ЯДРО
+https://github.com/German-GPD/gpd-terminal/blob/main/core/gpd-terminal.sh
