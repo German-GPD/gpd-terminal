@@ -563,6 +563,30 @@ VS Code CLI|code|💙|EDITOR|--version
 Cursor CLI|cursor|🖱️|EDITOR|--version
 CURL|curl|🌐|NETWORK|--version
 Wget|wget|🌐|NETWORK|--version
+Sass|sass|🎨|WEB|--version
+Less|lessc|🎨|WEB|--version
+Angular CLI|ng|🅰️|WEB|version
+Vue CLI|vue|💚|WEB|--version
+Nest CLI|nest|🪺|WEB|--version
+Next.js CLI|next|▲|WEB|--version
+Astro|astro|🚀|WEB|--version
+Webpack|webpack|📦|WEB|--version
+ESLint|eslint|🔍|WEB|--version
+Prettier|prettier|✨|WEB|--version
+Tailwind CSS|tailwindcss|🌬️|WEB|--help
+Vercel CLI|vercel|▲|WEB|--version
+Netlify CLI|netlify|🌐|WEB|--version
+Bazel|bazel|🧱|BUILD|--version
+Meson|meson|🏗️|BUILD|--version
+Ant|ant|🐜|BUILD|-version
+SBT|sbt|🔴|BUILD|--version
+Cabal|cabal|λ|BUILD|--version
+Stack|stack|λ|BUILD|--version
+Mix|mix|💧|BUILD|--version
+Julia|julia|🔺|LANG|--version
+Racket|racket|🐸|LANG|--version
+GHCup|ghcup|λ|LANG|--version
+OpenSSL|openssl|🔐|SECURITY|version
 '@
     $Found = @()
     foreach ($Line in ($Rows -split "`r?`n")) {
@@ -573,10 +597,10 @@ Wget|wget|🌐|NETWORK|--version
         $Ver = "available"
         if ($P[4]) {
             try {
-                $Args = $P[4] -split " "
-                $Out = @(& $P[1] @Args 2>&1 | Select-Object -First 1)
-                if ($Out.Count) {
-                    $Ver = $Out[0].ToString().Trim()
+                $ToolArgs = $P[4] -split " "
+                $VersionLines = @(& $P[1] @ToolArgs 2>&1 | Select-Object -First 1)
+                if ($VersionLines.Count) {
+                    $Ver = $VersionLines[0].ToString().Trim()
                     if ($Ver.Length -gt 54) { $Ver = $Ver.Substring(0,51) + "..." }
                 }
             } catch {}
@@ -633,6 +657,56 @@ Notepad\+\+|Notepad++|📝|notepad++
         }
     }
     if ($Seen.Count -eq 0) { Write-GPD "  No known IDEs/editors detected." "DarkGray" }
+}
+
+
+function Show-GPDProjectTech {
+    $Files = @(Get-ChildItem -Force -File -ErrorAction SilentlyContinue)
+    $Dirs = @(Get-ChildItem -Force -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name)
+    $Detected = @()
+    $Checks = @(
+        @{Name="HTML";Icon="🌐";Files=@("*.html","*.htm")},
+        @{Name="CSS";Icon="🎨";Files=@("*.css")},
+        @{Name="Sass / SCSS";Icon="🎨";Files=@("*.scss","*.sass")},
+        @{Name="JavaScript";Icon="🟨";Files=@("*.js","*.mjs","*.cjs")},
+        @{Name="TypeScript";Icon="🔷";Files=@("*.ts","*.tsx")},
+        @{Name="React";Icon="⚛️";Files=@("*.jsx","*.tsx")},
+        @{Name="Vue";Icon="💚";Files=@("*.vue")},
+        @{Name="Svelte";Icon="🧡";Files=@("*.svelte")},
+        @{Name="Angular";Icon="🅰️";Files=@("angular.json")},
+        @{Name="Python";Icon="🐍";Files=@("*.py","pyproject.toml","requirements.txt")},
+        @{Name="Java";Icon="☕";Files=@("*.java","pom.xml")},
+        @{Name="Kotlin";Icon="🟣";Files=@("*.kt","*.kts")},
+        @{Name="C / C++";Icon="⚙️";Files=@("*.c","*.cpp","*.h","*.hpp")},
+        @{Name="C# / .NET";Icon="🔷";Files=@("*.cs","*.csproj","*.sln")},
+        @{Name="Rust";Icon="🦀";Files=@("*.rs","Cargo.toml")},
+        @{Name="Go";Icon="🐹";Files=@("*.go","go.mod")},
+        @{Name="PHP";Icon="🐘";Files=@("*.php","composer.json")},
+        @{Name="Ruby";Icon="💎";Files=@("*.rb","Gemfile")},
+        @{Name="Dart / Flutter";Icon="🎯";Files=@("*.dart","pubspec.yaml")},
+        @{Name="Swift";Icon="🐦";Files=@("*.swift","Package.swift")},
+        @{Name="Docker";Icon="🐳";Files=@("Dockerfile","docker-compose.yml","compose.yaml")},
+        @{Name="SQL";Icon="🗄️";Files=@("*.sql")},
+        @{Name="PowerShell";Icon="💠";Files=@("*.ps1","*.psm1")},
+        @{Name="Shell";Icon="⌨️";Files=@("*.sh","*.bash")}
+    )
+    foreach ($Check in $Checks) {
+        $Match = $false
+        foreach ($Pattern in $Check.Files) {
+            if ($Files | Where-Object { $_.Name -like $Pattern } | Select-Object -First 1) { $Match=$true; break }
+        }
+        if ($Match) { $Detected += $Check }
+    }
+    if ($Dirs -contains "node_modules") { $Detected += @{Name="Node.js dependencies";Icon="🟩"} }
+    if ($Dirs -contains ".git") { $Detected += @{Name="Git repository";Icon="🌿"} }
+    if ($Files.Count -gt 0 -or $Dirs.Count -gt 0) {
+        Write-GPDTitle "🗂️" "TECHNOLOGIES IN CURRENT PROJECT" "Cyan"
+        if ($Detected.Count -eq 0) { Write-GPD "  No known project technologies detected in this directory." "DarkGray" }
+        foreach ($Item in $Detected) {
+            Write-GPD ("  {0,-4}" -f $Item.Icon) "Cyan" -NoNewline
+            Write-GPD $Item.Name "White"
+        }
+    }
 }
 
 function Show-GPDInstalledApps {
@@ -873,6 +947,7 @@ function Show-GPD {
     Show-GPDNetwork
     Show-GPDGit
     Show-GPDTools
+    Show-GPDProjectTech
     Show-GPDExtraHardware
     Show-GPDInstalledApps
     Show-GPDProcesses
