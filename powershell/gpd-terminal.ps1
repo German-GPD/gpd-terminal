@@ -10,7 +10,7 @@ $Global:GPD = @{
     ShowStartup = $true
 }
 
-$Host.UI.RawUI.WindowTitle = "GERMAN-GPD TERMINAL 4.0"
+$Host.UI.RawUI.WindowTitle = "GERMAN-GPD TERMINAL 4.1"
 
 try {
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -640,7 +640,6 @@ function Show-GPDInstalledApps {
     Write-GPDTitle "[APP]" "INSTALLED WINDOWS APPLICATIONS" "Yellow"
     Write-GPDItem "[#]" "Applications" "$($Apps.Count)"
     Write-GPD "  [CLI] = command available in this terminal; [APP] = installed desktop application only." "DarkGray"
-    Write-GPD "  Showing first 35 entries. Use 'german apps -all' for the full list." "DarkGray"
 
     $Shown = $Apps
     foreach ($App in $Shown) {
@@ -987,7 +986,6 @@ function help-gpd {
     Write-GPD "  proc            Top processes" "White"
     Write-GPD "  apps            Installed applications" "White"
     Write-GPD "  speedtest       Internet speed test" "White"
-    Write-GPD "  german help     Command hub" "White"
     Write-GPD "  doctor          System quick check" "White"
 
     Write-Host ""
