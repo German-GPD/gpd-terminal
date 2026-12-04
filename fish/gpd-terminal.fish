@@ -19,6 +19,7 @@ function gpd_fetch
  test -z "$mem"; and set mem (sysctl -n hw.memsize 2>/dev/null|awk '{printf "%.1f GB",$1/1073741824}')
  test -z "$up"; and set up (uptime 2>/dev/null|sed 's/.*up  *//;s/,.*//')
  test -z "$ipaddr"; and set ipaddr (ip route get 1.1.1.1 2>/dev/null|awk '{for(i=1;i<=NF;i++)if($i=="src"){print $(i+1);exit}}')
+ test -z "$ipaddr"; and set ipaddr (ipconfig getifaddr en0 2>/dev/null)
  echo;set_color green;echo "  GGGG   PPPP   DDDD";echo "  G      P   P  D   D";echo "  G GGG  PPPP   D   D";echo "  G  GG  P      D   D";echo "  GGGG   P      DDDD";set_color normal
  echo;echo "  GERMAN-GPD TERMINAL  /  v$GPD_TERMINAL_VERSION";echo "  =================================================="
  _gpd_section SYSTEM;_gpd_line "Operating system" "$os";_gpd_line Computer (hostname);_gpd_line User (id -un);_gpd_line Shell "Fish $version";_gpd_line Kernel (uname -sr);_gpd_line Architecture (uname -m);_gpd_line Uptime "$up";_gpd_line "Working path" "$PWD"
