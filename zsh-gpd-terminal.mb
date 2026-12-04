@@ -1,21 +1,29 @@
 GERMAN-GPD TERMINAL — ZSH
-Для macOS и Linux с установленной оболочкой Zsh
+Единая версия 0.2.0 для macOS и Linux
 
-СДЕЛАЙ ТАК
+УСТАНОВКА
 1. Открой Zsh.
-2. Открой файл настроек:
-
+2. Открой настройки:
 nano ~/.zshrc
-
-3. Если хочешь полностью заменить старые настройки, удали старый текст.
-4. На сайте выбери Zsh и нажми «COPY CONFIG».
-5. Вставь скопированный конфиг: Ctrl+Shift+V (или Shift+Insert).
+3. Сохрани копию старых настроек или добавь новый конфиг в конец файла.
+4. На сайте выбери Zsh и нажми COPY CONFIG.
+5. Вставь текст: Ctrl+Shift+V или Shift+Insert.
 6. Сохрани: Ctrl+O, Enter. Выйди: Ctrl+X.
-7. Примени настройки:
-
+7. Примени:
 source ~/.zshrc
 
-ГОТОВО. Закрой и снова открой терминал, чтобы проверить запуск.
+ЕДИНАЯ ПАНЕЛЬ
+SYSTEM, HARDWARE, STORAGE, NETWORK, DEVELOPMENT и GIT. Показывает ОС, CPU, GPU (если доступен), RAM, диск, IP, uptime, инструменты и Git.
 
-ФАЙЛ КОНФИГА
+КОМАНДЫ
+fetch, fl, tree [путь] [глубина], cpu, ram, gpu, disk, net, dev, proc, gstatus, glog, gs, gl, gp, gpush
+
+Примеры:
+tree
+tree ~/Projects 4
+tree / 2
+
+По умолчанию tree показывает текущую папку на 3 уровня. Полный обход системы может быть большим, начни с глубины 2–3. Символические ссылки не обходятся повторно.
+
+КОНФИГ
 https://raw.githubusercontent.com/German-GPD/gpd-terminal/main/zsh/gpd-terminal.zsh
