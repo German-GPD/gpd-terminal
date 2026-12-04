@@ -21,3 +21,36 @@ $("#copy-config-big").addEventListener("click",()=>{copyConfig();$("#install-now
 $("#command-form").addEventListener("submit",e=>{e.preventDefault();run($("#command-input").value);$("#command-input").value="";});
 document.querySelectorAll("[data-command]").forEach(b=>b.addEventListener("click",()=>run(b.dataset.command)));
 selectShell("powershell");
+
+const catalogItems=[
+["Python","lang","python","🐍","python","Python.Python.3.13"],["Java","lang","java","☕","java","EclipseAdoptium.Temurin.21.JDK"],["JavaScript","lang","javascript","JS","javascript","OpenJS.NodeJS.LTS"],["TypeScript","lang","typescript","TS","typescript","OpenJS.NodeJS.LTS"],["C","lang","c","C","gcc","Brechtsanders.WinLibs.POSIX.UCRT"],["C++","lang","cpp","C++","cplusplus","Brechtsanders.WinLibs.POSIX.UCRT"],["C# / .NET","lang","dotnet","C#","dotnet","Microsoft.DotNet.SDK.10"],["PHP","lang","php","PHP","php","PHP.PHP"],["Go","lang","go","Go","go","GoLang.Go"],["Rust","lang","rust","Rs","rust","Rustlang.Rust.MSVC"],["Ruby","lang","ruby","Rb","ruby","RubyInstallerTeam.RubyWithDevkit"],["Kotlin","lang","kotlin","Kt","kotlin","JetBrains.Kotlin.Compiler"],["Swift","lang","swift","Sw","swift","Swift.Toolchain"],["Dart / Flutter","lang","dart","Da","dart","Google.Flutter"],
+["VS Code","ide","visualstudiocode","VS","code","Microsoft.VisualStudioCode"],["Visual Studio","ide","visualstudio","VS","devenv","Microsoft.VisualStudio.2022.Community"],["WebStorm","ide","webstorm","W","webstorm","JetBrains.WebStorm"],["PyCharm","ide","pycharm","Py","pycharm","JetBrains.PyCharm"],["IntelliJ IDEA","ide","intellijidea","IJ","idea","JetBrains.IntelliJIDEA.Ultimate"],["Rider","ide","jetbrains","R","rider","JetBrains.Rider"],["PhpStorm","ide","phpstorm","Php","phpstorm","JetBrains.PhpStorm"],["GoLand","ide","goland","Go","goland","JetBrains.GoLand"],["CLion","ide","clion","C","clion","JetBrains.CLion"],["DataGrip","ide","datagrip","D","datagrip","JetBrains.DataGrip"],["Android Studio","ide","androidstudio","AS","studio","Google.AndroidStudio"],["Cursor","ide","cursor","Cu","cursor","Anysphere.Cursor"],["Sublime Text","ide","sublimetext","S","subl","SublimeHQ.SublimeText.4"],
+["React","web","react","R","npm","OpenJS.NodeJS.LTS"],["Vue","web","vuedotjs","V","npm","OpenJS.NodeJS.LTS"],["Angular","web","angular","A","ng","OpenJS.NodeJS.LTS"],["Svelte","web","svelte","S","npm","OpenJS.NodeJS.LTS"],["Next.js","web","nextdotjs","N","next","OpenJS.NodeJS.LTS"],["Vite","web","vite","V","vite","OpenJS.NodeJS.LTS"],["Astro","web","astro","A","astro","OpenJS.NodeJS.LTS"],["Tailwind CSS","web","tailwindcss","Tw","tailwindcss","OpenJS.NodeJS.LTS"],["Node.js","web","nodedotjs","N","node","OpenJS.NodeJS.LTS"],["Bun","web","bun","B","bun","Oven-sh.Bun"],
+["CMake","build","cmake","CM","cmake","Kitware.CMake"],["Maven","build","apachemaven","M","mvn","Apache.Maven"],["Gradle","build","gradle","G","gradle","Gradle.Gradle"],["MSBuild","build","visualstudio","MS","msbuild","Microsoft.VisualStudio.2022.BuildTools"],["Ninja","build","ninja","N","ninja","Ninja-build.Ninja"],["Webpack","build","webpack","W","webpack","OpenJS.NodeJS.LTS"],
+["PostgreSQL","db","postgresql","PG","psql","PostgreSQL.PostgreSQL"],["MySQL","db","mysql","MY","mysql","Oracle.MySQL"],["SQLite","db","sqlite","SQ","sqlite3","SQLite.SQLite"],["MongoDB","db","mongodb","M","mongosh","MongoDB.Shell"],["Redis","db","redis","R","redis-cli","Redis.Redis"],
+["Docker","devops","docker","D","docker","Docker.DockerCLI"],["Kubernetes","devops","kubernetes","K8","kubectl","Kubernetes.kubectl"],["Terraform","devops","terraform","Tf","terraform","Hashicorp.Terraform"],["Ansible","devops","ansible","An","ansible","Ansible.Ansible"],["AWS CLI","devops","amazonaws","AWS","aws","Amazon.AWSCLI"],["Azure CLI","devops","microsoftazure","Az","az","Microsoft.AzureCLI"],["Google Cloud","devops","googlecloud","G","gcloud","Google.CloudSDK"],
+["Git","tools","git","Git","git","Git.Git"],["GitHub CLI","tools","github","gh","gh","GitHub.cli"],["PowerShell 7","tools","powershell","PS","pwsh","Microsoft.PowerShell"],["FFmpeg","tools","ffmpeg","FF","ffmpeg","Gyan.FFmpeg"],["ADB Platform Tools","tools","android","ADB","adb","Google.PlatformTools"],["CURL","tools","curl","Cu","curl","cURL.cURL"],["OpenSSL","tools","openssl","SSL","openssl","ShiningLight.OpenSSL"],["7-Zip","tools","7zip","7z","7z","7zip.7zip"]
+];
+let activeCategory="all";
+function renderCatalog(){
+ const q=($("#catalog-search").value||"").toLowerCase();
+ const filtered=catalogItems.filter(x=>(activeCategory==="all"||x[1]===activeCategory)&&(x[0]+" "+x[2]+" "+x[4]).toLowerCase().includes(q));
+ const grid=$("#catalog-grid");grid.innerHTML="";
+ if(!filtered.length){grid.innerHTML='<div class="catalog-empty">Ничего не найдено. Попробуй другое название.</div>';return;}
+ filtered.forEach(x=>{
+  const card=document.createElement("article");card.className="tool-card";
+  const logo=document.createElement("span");logo.className="tool-logo";
+  const img=document.createElement("img");img.loading="lazy";img.alt="";img.src="https://cdn.simpleicons.org/"+x[2]+"/dce2e4";img.onerror=()=>{img.remove();logo.textContent=x[3];};logo.appendChild(img);
+  const meta=document.createElement("span");meta.className="tool-meta";
+  const name=document.createElement("b");name.textContent=x[0];
+  const info=document.createElement("small");info.textContent=x[1].toUpperCase()+" · "+x[4]+" · winget";
+  meta.append(name,info);
+  const dot=document.createElement("i");dot.className="dot dot-none";dot.title="Не проверено на этом сайте";
+  card.append(logo,meta,dot);card.title="Установка: winget install --id "+x[5];
+  card.addEventListener("click",()=>{const cmd="winget install --id "+x[5]+" -e";navigator.clipboard?.writeText(cmd);line("Команда установки скопирована: "+cmd,"out-success");});
+  grid.appendChild(card);
+ });
+}
+document.querySelectorAll(".catalog-tab").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.category;document.querySelectorAll(".catalog-tab").forEach(x=>x.classList.toggle("active",x===b));renderCatalog();}));
+$("#catalog-search").addEventListener("input",renderCatalog);
+renderCatalog();
