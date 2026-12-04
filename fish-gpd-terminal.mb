@@ -18,9 +18,7 @@ source ~/.config/fish/config.fish
 SYSTEM, HARDWARE, STORAGE, NETWORK, DEVELOPMENT и GIT. Показывает ОС, CPU, GPU (если доступен), RAM, диск, IP, uptime, инструменты и Git.
 
 КОМАНДЫ
-fetch, fl, tree [путь] [глубина], cpu, ram, gpu, disk, net, dev, proc, gstatus, glog, gs, gl, gp, gpush
-
-Примеры:
+fetch, fl, cpu, ram, gpu, disk, net, dev, proc, gstatus, glog, gs, gl, gp, gpush
 
 
 КОНФИГ
