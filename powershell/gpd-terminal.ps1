@@ -1,11 +1,11 @@
 
 # ================================================================
-#  GERMAN-GPD TERMINAL 4.0
+#  GERMAN-GPD TERMINAL 4.1
 #  FASTFETCH INSPIRED | WINDOWS POWERSHELL 5.1+
 # ================================================================
 
 $Global:GPD = @{
-    Version = "4.0"
+    Version = "4.1"
     BarWidth = 20
     ShowStartup = $true
 }
@@ -155,7 +155,7 @@ function Show-GPDLogo {
     Write-Host ""
     Write-GPD "       G E R M A N - G P D" "White"
     Write-GPD "       TERMINAL ENVIRONMENT" "Cyan"
-    Write-GPD "       VERSION 4.0  |  POWERSHELL" "DarkGray"
+    Write-GPD "       VERSION 4.1  |  POWERSHELL" "DarkGray"
     Write-Host ""
 }
 
@@ -417,7 +417,7 @@ function Show-GPDNetwork {
 # ================================================================
 
 function Show-GPDGit {
-    Write-GPDTitle "" "GIT ENVIRONMENT" "Red"
+    Write-GPDTitle "[git]" "GIT ENVIRONMENT" "Red"
 
     $Git = Get-GPDCommand "git"
 
@@ -440,7 +440,7 @@ function Show-GPDGit {
     $Commit = git log -1 --pretty=format:"%h - %s" 2>$null
     $Status = @(git status --short 2>$null)
 
-    Write-GPDItem "" "Branch" $Branch "Green"
+    Write-GPDItem "[git]" "Branch" $Branch "Green"
     Write-GPDItem "⇢" "Remote" $Remote
     Write-GPDItem "◈" "Last commit" $Commit
 
@@ -456,28 +456,56 @@ function Show-GPDGit {
 #  DEVELOPER TOOLCHAIN
 # ================================================================
 
-function Show-GPDTools {
-    Write-GPDTitle "⌘" "DEVELOPER TOOLCHAIN" "Green"
-
-    $Tools = @(
-        @{ Name = "Git";       Command = "git";       Args = @("--version") },
-        @{ Name = "Python";    Command = "python";    Args = @("--version") },
-        @{ Name = "Python Launcher"; Command = "py";  Args = @("--version") },
-        @{ Name = "Node.js";   Command = "node";      Args = @("--version") },
-        @{ Name = "NPM";       Command = "npm";       Args = @("--version") },
-        @{ Name = "PNPM";      Command = "pnpm";      Args = @("--version") },
-        @{ Name = "Yarn";      Command = "yarn";      Args = @("--version") },
-        @{ Name = ".NET";      Command = "dotnet";    Args = @("--version") },
-        @{ Name = "Java";      Command = "java";      Args = @("-version") },
-        @{ Name = "Go";        Command = "go";        Args = @("version") },
-        @{ Name = "Rust";      Command = "rustc";     Args = @("--version") },
-        @{ Name = "Cargo";     Command = "cargo";     Args = @("--version") },
-        @{ Name = "Docker";    Command = "docker";    Args = @("--version") },
-        @{ Name = "VS Code";   Command = "code";      Args = @("--version") },
-        @{ Name = "Winget";    Command = "winget";    Args = @("--version") },
-        @{ Name = "PowerShell"; Command = "pwsh";     Args = @("--version") }
+function Get-GPDInstalledApps {
+    $UninstallPaths = @(
+        "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*",
+        "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*",
+        "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*"
     )
 
+    $Apps = foreach ($Path in $UninstallPaths) {
+        Get-ItemProperty $Path -ErrorAction SilentlyContinue |
+            Where-Object { $_.DisplayName -and -not $_.SystemComponent } |
+            ForEach-Object {
+                [PSCustomObject]@{
+                    Name = $_.DisplayName
+                    Version = $_.DisplayVersion
+                    Publisher = $_.Publisher
+                    InstallDate = $_.InstallDate
+                }
+            }
+    }
+
+    $Apps | Sort-Object Name -Unique
+}
+
+function Show-GPDTools {
+    Write-GPDTitle "[DEV]" "DEVELOPER TOOLCHAIN" "Green"
+
+    $Tools = @(
+        @{ Name = "Git";       Command = "git";       Tag = "[git]";    Args = @("--version") },
+        @{ Name = "Python";    Command = "python";    Tag = "[py]";     Args = @("--version") },
+        @{ Name = "Python Launcher"; Command = "py";  Tag = "[py]";     Args = @("--version") },
+        @{ Name = "Node.js";   Command = "node";      Tag = "[node]";   Args = @("--version") },
+        @{ Name = "NPM";       Command = "npm";       Tag = "[npm]";    Args = @("--version") },
+        @{ Name = "PNPM";      Command = "pnpm";      Tag = "[pnpm]";   Args = @("--version") },
+        @{ Name = "Yarn";      Command = "yarn";      Tag = "[yarn]";   Args = @("--version") },
+        @{ Name = ".NET";      Command = "dotnet";    Tag = "[.NET]";   Args = @("--version") },
+        @{ Name = "Java";      Command = "java";      Tag = "[java]";   Args = @("-version") },
+        @{ Name = "Go";        Command = "go";        Tag = "[go]";     Args = @("version") },
+        @{ Name = "Rust";      Command = "rustc";     Tag = "[rust]";   Args = @("--version") },
+        @{ Name = "Cargo";     Command = "cargo";     Tag = "[cargo]";  Args = @("--version") },
+        @{ Name = "Docker";    Command = "docker";    Tag = "[docker]"; Args = @("--version") },
+        @{ Name = "VS Code";   Command = "code";      Tag = "[vscode]"; Args = @("--version") },
+        @{ Name = "Winget";    Command = "winget";    Tag = "[winget]"; Args = @("--version") },
+        @{ Name = "PowerShell 7"; Command = "pwsh";   Tag = "[pwsh]";   Args = @("--version") },
+        @{ Name = "FFmpeg";    Command = "ffmpeg";    Tag = "[ffmpeg]"; Args = @("-version") },
+        @{ Name = "ADB";       Command = "adb";       Tag = "[adb]";    Args = @("version") },
+        @{ Name = "CMake";     Command = "cmake";     Tag = "[cmake]";  Args = @("--version") },
+        @{ Name = "PHP";       Command = "php";       Tag = "[php]";    Args = @("--version") }
+    )
+
+    Write-GPD "  CLI = executable available directly in this terminal" "DarkGray"
     foreach ($Tool in $Tools) {
         $Found = Get-GPDCommand $Tool.Command
 
@@ -485,33 +513,187 @@ function Show-GPDTools {
             $Output = & $Tool.Command @($Tool.Args) 2>&1 |
                 Select-Object -First 1
 
-            Write-GPD "  ● " "Green" -NoNewline
-            Write-GPD ("{0,-18}" -f $Tool.Name) "Cyan" -NoNewline
+            Write-GPD ("  {0,-10}" -f $Tool.Tag) "Green" -NoNewline
+            Write-GPD ("{0,-19}" -f $Tool.Name) "Cyan" -NoNewline
+            Write-GPD "[CLI] " "Green" -NoNewline
             Write-GPD "$Output" "White"
-        }
-        else {
-            Write-GPD "  ○ " "DarkGray" -NoNewline
-            Write-GPD $Tool.Name "DarkGray"
         }
     }
 
     Write-Host ""
-    Write-GPD "  IDE / EDITORS" "Yellow"
-
+    Write-GPD "  INSTALLED IDE / EDITORS" "Yellow"
     $IDEs = @(
-        @{ Name = "WebStorm"; Path = "$env:LOCALAPPDATA\Programs\WebStorm" },
-        @{ Name = "PyCharm"; Path = "$env:LOCALAPPDATA\Programs\PyCharm" },
-        @{ Name = "IntelliJ IDEA"; Path = "$env:LOCALAPPDATA\Programs\IntelliJ IDEA" },
-        @{ Name = "GoLand"; Path = "$env:LOCALAPPDATA\Programs\GoLand" },
-        @{ Name = "CLion"; Path = "$env:LOCALAPPDATA\Programs\CLion" },
-        @{ Name = "PhpStorm"; Path = "$env:LOCALAPPDATA\Programs\PhpStorm" }
+        @{ Name = "Visual Studio Code"; Commands = @("code"); Paths = @("$env:LOCALAPPDATA\Programs\Microsoft VS Code", "$env:ProgramFiles\Microsoft VS Code") ; Tag = "[vscode]" },
+        @{ Name = "WebStorm"; Commands = @("webstorm"); Paths = @("$env:LOCALAPPDATA\Programs\WebStorm", "$env:ProgramFiles\JetBrains\WebStorm*"); Tag = "[webstorm]" },
+        @{ Name = "PyCharm"; Commands = @("pycharm"); Paths = @("$env:LOCALAPPDATA\Programs\PyCharm", "$env:ProgramFiles\JetBrains\PyCharm*"); Tag = "[pycharm]" },
+        @{ Name = "IntelliJ IDEA"; Commands = @("idea"); Paths = @("$env:LOCALAPPDATA\Programs\IntelliJ IDEA", "$env:ProgramFiles\JetBrains\IntelliJ IDEA*"); Tag = "[idea]" },
+        @{ Name = "GoLand"; Commands = @("goland"); Paths = @("$env:LOCALAPPDATA\Programs\GoLand", "$env:ProgramFiles\JetBrains\GoLand*"); Tag = "[goland]" },
+        @{ Name = "CLion"; Commands = @("clion"); Paths = @("$env:LOCALAPPDATA\Programs\CLion", "$env:ProgramFiles\JetBrains\CLion*"); Tag = "[clion]" },
+        @{ Name = "PhpStorm"; Commands = @("phpstorm"); Paths = @("$env:LOCALAPPDATA\Programs\PhpStorm", "$env:ProgramFiles\JetBrains\PhpStorm*"); Tag = "[phpstorm]" },
+        @{ Name = "Rider"; Commands = @("rider"); Paths = @("$env:LOCALAPPDATA\Programs\Rider", "$env:ProgramFiles\JetBrains\Rider*"); Tag = "[rider]" },
+        @{ Name = "Visual Studio"; Commands = @("devenv"); Paths = @("$env:ProgramFiles\Microsoft Visual Studio", "$env:ProgramFiles(x86)\Microsoft Visual Studio"); Tag = "[vs]" }
     )
 
     foreach ($IDE in $IDEs) {
-        if (Test-Path $IDE.Path) {
-            Write-GPD "  ● " "Green" -NoNewline
-            Write-GPD $IDE.Name "White"
+        $Installed = $false
+        foreach ($Path in $IDE.Paths) {
+            if (Test-Path $Path) { $Installed = $true; break }
         }
+        $Cli = $false
+        foreach ($Command in $IDE.Commands) {
+            if (Get-GPDCommand $Command) { $Cli = $true }
+        }
+
+        if ($Installed -or $Cli) {
+            Write-GPD ("  {0,-12}" -f $IDE.Tag) "Yellow" -NoNewline
+            Write-GPD ("{0,-25}" -f $IDE.Name) "White" -NoNewline
+            if ($Cli) {
+                Write-GPD "[CLI]" "Green"
+            } else {
+                Write-GPD "[APP]" "DarkGray"
+            }
+        }
+    }
+}
+
+function Show-GPDInstalledApps {
+    $Apps = @(Get-GPDInstalledApps)
+    Write-GPDTitle "[APP]" "INSTALLED WINDOWS APPLICATIONS" "Yellow"
+    Write-GPDItem "[#]" "Applications" "$($Apps.Count)"
+    Write-GPD "  [CLI] = command available in this terminal; [APP] = installed desktop application only." "DarkGray"
+    Write-GPD "  Showing first 35 entries. Use 'german apps -all' for the full list." "DarkGray"
+
+    $Shown = if ($script:GPDShowAllApps) { $Apps } else { $Apps | Select-Object -First 35 }
+    foreach ($App in $Shown) {
+        $Name = $App.Name
+        $Version = if ($App.Version) { $App.Version } else { "version unknown" }
+        $Command = $null
+
+        $Candidates = @(
+            ($Name -replace '[^a-zA-Z0-9]', ''),
+            ($Name -replace '\s.*$', '')
+        )
+        foreach ($Candidate in $Candidates) {
+            if ($Candidate -and (Get-GPDCommand $Candidate)) {
+                $Command = $Candidate
+                break
+            }
+        }
+
+        Write-GPD "  [APP] " "Yellow" -NoNewline
+        Write-GPD ("{0,-43}" -f $Name) "White" -NoNewline
+        if ($Command) {
+            Write-GPD "[CLI:$Command] " "Green" -NoNewline
+        }
+        Write-GPD $Version "DarkGray"
+    }
+}
+
+function Show-GPDExtraHardware {
+    Write-GPDTitle "[HW]" "EXTRA HARDWARE DETAILS" "Blue"
+
+    $Computer = Get-CimInstance Win32_ComputerSystem -ErrorAction SilentlyContinue
+    $OS = Get-GPDOS
+    $Disks = Get-CimInstance Win32_DiskDrive -ErrorAction SilentlyContinue
+    $Network = Get-NetAdapter -ErrorAction SilentlyContinue | Where-Object Status -eq "Up"
+    $Battery = Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue
+
+    if ($Computer) {
+        Write-GPDItem "[RAM]" "Memory slots" "$($Computer.NumberOfLogicalProcessors) logical CPUs"
+        Write-GPDItem "[SYS]" "Domain" $Computer.Domain
+        Write-GPDItem "[SYS]" "Workgroup" $Computer.Workgroup
+    }
+
+    foreach ($Disk in $Disks) {
+        $Size = if ($Disk.Size) { "{0:N1} GB" -f ($Disk.Size / 1GB) } else { "Unknown" }
+        Write-GPDItem "[SSD]" "Physical disk" "$($Disk.Model) — $Size"
+        Write-GPDItem "[SSD]" "Bus / media" "$($Disk.InterfaceType) / $($Disk.MediaType)"
+    }
+
+    foreach ($Adapter in $Network) {
+        Write-GPDItem "[NET]" "Link speed" "$($Adapter.Name): $($Adapter.LinkSpeed)"
+        Write-GPDItem "[NET]" "MAC address" "$($Adapter.Name): $($Adapter.MacAddress)"
+    }
+
+    foreach ($Item in $Battery) {
+        Write-GPDItem "[BAT]" "Battery" "$($Item.EstimatedChargeRemaining)%"
+        Write-GPDItem "[BAT]" "Status" "$($Item.BatteryStatus)"
+    }
+
+    if ($OS) {
+        Write-GPDItem "[OS]" "Page file" ("{0:N1} GB" -f ($OS.SizeStoredInPagingFiles / 1MB))
+    }
+}
+
+function Show-GPDSystemHealth {
+    Write-GPDTitle "[CHK]" "SYSTEM QUICK CHECK" "Green"
+    $Checks = @(
+        @{ Name = "PowerShell"; Test = [bool](Get-Command powershell -ErrorAction SilentlyContinue) },
+        @{ Name = "Git"; Test = [bool](Get-GPDCommand git) },
+        @{ Name = "Winget"; Test = [bool](Get-GPDCommand winget) },
+        @{ Name = "Internet"; Test = [bool](Test-Connection -ComputerName 1.1.1.1 -Count 1 -Quiet -ErrorAction SilentlyContinue) },
+        @{ Name = "Windows Update service"; Test = ((Get-Service wuauserv -ErrorAction SilentlyContinue).Status -ne $null) }
+    )
+
+    foreach ($Check in $Checks) {
+        if ($Check.Test) {
+            Write-GPD "  [OK] " "Green" -NoNewline
+            Write-GPD $Check.Name "White"
+        } else {
+            Write-GPD "  [--] " "DarkGray" -NoNewline
+            Write-GPD $Check.Name "DarkGray"
+        }
+    }
+}
+
+function Invoke-GPDSpeedtest {
+    Write-GPDTitle "[NET]" "GERMAN SPEEDTEST" "Cyan"
+
+    $Speedtest = Get-GPDCommand "speedtest"
+    if ($Speedtest) {
+        Write-GPD "  Using installed Speedtest CLI..." "DarkGray"
+        & speedtest
+        return
+    }
+
+    Write-GPD "  Testing connection via Cloudflare endpoints..." "DarkGray"
+    try {
+        $Handler = New-Object System.Net.Http.HttpClientHandler
+        $Client = New-Object System.Net.Http.HttpClient($Handler)
+        $Client.Timeout = [TimeSpan]::FromSeconds(60)
+
+        $DownloadBytes = 25000000
+        $DownloadURL = "https://speed.cloudflare.com/__down?bytes=$DownloadBytes"
+        $Watch = [System.Diagnostics.Stopwatch]::StartNew()
+        $Response = $Client.GetAsync($DownloadURL).GetAwaiter().GetResult()
+        $Response.EnsureSuccessStatusCode()
+        $Data = $Response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult()
+        $Watch.Stop()
+        $DownloadMbps = ($Data.Length * 8 / 1000000) / $Watch.Elapsed.TotalSeconds
+
+        $UploadBytes = 8000000
+        $Payload = New-Object byte[] $UploadBytes
+        $Random = New-Object System.Random
+        $Random.NextBytes($Payload)
+        $Content = New-Object System.Net.Http.ByteArrayContent(,$Payload)
+        $Watch.Restart()
+        $UploadResponse = $Client.PostAsync("https://speed.cloudflare.com/__up", $Content).GetAwaiter().GetResult()
+        $UploadResponse.EnsureSuccessStatusCode()
+        $Watch.Stop()
+        $UploadMbps = ($UploadBytes * 8 / 1000000) / $Watch.Elapsed.TotalSeconds
+
+        Write-GPDItem "[DOWN]" "Download" ("{0:N2} Mbps" -f $DownloadMbps) "Green"
+        Write-GPDItem "[UP]" "Upload" ("{0:N2} Mbps" -f $UploadMbps) "Green"
+        Write-GPDItem "[PING]" "Download test" "$([Math]::Round($Watch.Elapsed.TotalMilliseconds,0)) ms"
+        Write-GPD "  Test server: Cloudflare. Results depend on route, Wi-Fi and server load." "DarkGray"
+    }
+    catch {
+        Write-GPD "  Speedtest failed: $($_.Exception.Message)" "Red"
+        Write-GPD "  Optional: install Ookla Speedtest CLI and run 'speedtest'." "DarkGray"
+    }
+    finally {
+        if ($Client) { $Client.Dispose() }
+        if ($Handler) { $Handler.Dispose() }
     }
 }
 
@@ -582,12 +764,15 @@ function Show-GPD {
     Show-GPDNetwork
     Show-GPDGit
     Show-GPDTools
+    Show-GPDExtraHardware
+    Show-GPDInstalledApps
     Show-GPDProcesses
     Show-GPDDirectory
+    Show-GPDSystemHealth
 
     Write-Host ""
     Write-GPDLine
-    Write-GPD "  GERMAN-GPD TERMINAL 4.0" "Cyan" -NoNewline
+    Write-GPD "  GERMAN-GPD TERMINAL 4.1" "Cyan" -NoNewline
     Write-GPD "  |  READY" "Green"
     Write-GPD "  Type " "DarkGray" -NoNewline
     Write-GPD "help-gpd" "White" -NoNewline
@@ -660,6 +845,60 @@ function mkcd {
 }
 
 # ================================================================
+#  GERMAN COMMAND HUB
+# ================================================================
+
+function german {
+    param(
+        [Parameter(Position=0)][string]$Action = "help",
+        [Parameter(Position=1)][string]$Option
+    )
+
+    switch ($Action.ToLowerInvariant()) {
+        "help" {
+            Write-GPD "  GERMAN COMMAND HUB" "Cyan"
+            Write-GPD "  german speedtest  — интернет-тест скорости" "White"
+            Write-GPD "  german apps       — установленные программы" "White"
+            Write-GPD "  german apps -all  — полный список программ" "White"
+            Write-GPD "  german info       — полная панель ПК" "White"
+            Write-GPD "  german doctor     — быстрая проверка системы" "White"
+            Write-GPD "  german ip         — IP и сетевые интерфейсы" "White"
+            Write-GPD "  german ports      — открытые TCP-порты" "White"
+            Write-GPD "  german processes  — процессы по памяти" "White"
+            Write-GPD "  german battery    — состояние батареи" "White"
+        }
+        "speedtest" { Invoke-GPDSpeedtest }
+        "apps" {
+            $script:GPDShowAllApps = ($Option -eq "-all")
+            Show-GPDInstalledApps
+            $script:GPDShowAllApps = $false
+        }
+        "info" { Show-GPD }
+        "doctor" { Show-GPDSystemHealth }
+        "ip" { Show-GPDNetwork; Write-GPDItem "[IP]" "Public IP" ((Invoke-RestMethod "https://api.ipify.org" -TimeoutSec 8 -ErrorAction SilentlyContinue)) }
+        "ports" { Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Sort-Object LocalPort | Format-Table LocalAddress,LocalPort,OwningProcess -AutoSize }
+        "processes" { Show-GPDProcesses }
+        "battery" {
+            $Battery = Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue
+            if ($Battery) { $Battery | Format-List EstimatedChargeRemaining,BatteryStatus,Status } else { Write-GPD "No battery detected." "DarkGray" }
+        }
+        default { Write-GPD "Unknown action. Type: german help" "Yellow" }
+    }
+}
+
+function speedtest { Invoke-GPDSpeedtest }
+function apps { Show-GPDInstalledApps }
+function doctor { Show-GPDSystemHealth }
+function sysinfo { Show-GPDExtraHardware; Show-GPDSystem }
+function wifi { netsh wlan show interfaces }
+function services { Get-Service | Sort-Object Status,DisplayName | Format-Table Status,Name,DisplayName -AutoSize }
+function startup { Get-CimInstance Win32_StartupCommand | Select-Object Name,Command,Location,User | Format-Table -AutoSize }
+function envs { Get-ChildItem Env: | Sort-Object Name | Format-Table -AutoSize }
+function ipconfigall { ipconfig /all }
+function flushdns { Clear-DnsClientCache; Write-GPD "DNS cache cleared." "Green" }
+function publicip { Invoke-RestMethod "https://api.ipify.org"; Write-Host "" }
+
+# ================================================================
 #  HELP
 # ================================================================
 
@@ -677,6 +916,10 @@ function help-gpd {
     Write-GPD "  net / myip      Network information" "White"
     Write-GPD "  hw / monitor    Hardware / monitors" "White"
     Write-GPD "  proc            Top processes" "White"
+    Write-GPD "  apps            Installed applications" "White"
+    Write-GPD "  speedtest       Internet speed test" "White"
+    Write-GPD "  german help     Command hub" "White"
+    Write-GPD "  doctor          System quick check" "White"
 
     Write-Host ""
     Write-GPD "  DEVELOPMENT" "Green"
@@ -701,6 +944,12 @@ function help-gpd {
     Write-GPD "  reload          Reload profile" "White"
     Write-GPD "  c               Clear terminal" "White"
     Write-GPD "  whereami        Current directory" "White"
+    Write-GPD "  wifi            Wi-Fi status" "White"
+    Write-GPD "  services        Windows services" "White"
+    Write-GPD "  startup         Startup applications" "White"
+    Write-GPD "  envs            Environment variables" "White"
+    Write-GPD "  flushdns        Clear DNS cache" "White"
+    Write-GPD "  publicip        Public IP address" "White"
 
     Write-Host ""
 }
