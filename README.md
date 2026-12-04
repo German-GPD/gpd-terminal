@@ -90,7 +90,7 @@ tree ~/Projects 4
 tree / 2
 ```
 
-В Windows PowerShell используй `tree C:\\ 2`. В CMD после запуска `gpd-terminal.cmd` доступны `tree` и `gpd tree`.
+В Windows PowerShell используй `tree C:\ 2`. В CMD после запуска `gpd-terminal.cmd` доступны `tree` и `gpd tree`.
 
 Полный обход всего диска может вывести очень много строк. Начни с глубины 2–3. Символические ссылки и junction-папки повторно не обходятся.
 
