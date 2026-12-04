@@ -1,25 +1,31 @@
 GERMAN-GPD TERMINAL — FISH
-Для пользователей оболочки Fish на Linux и macOS
+Единая версия 0.2.0 для Linux и macOS
 
-СДЕЛАЙ ТАК
+УСТАНОВКА
 1. Открой Fish.
-2. Создай папку настроек, если её ещё нет:
-
+2. Создай папку настроек:
 mkdir -p ~/.config/fish
-
-3. Открой файл настроек:
-
+3. Открой файл:
 nano ~/.config/fish/config.fish
-
-4. Если хочешь полностью заменить старые настройки, удали старый текст.
-5. На сайте выбери Fish и нажми «COPY CONFIG».
-6. Вставь конфиг: Ctrl+Shift+V (или Shift+Insert).
+4. Сохрани копию старых настроек или добавь новый конфиг в конец файла.
+5. На сайте выбери Fish и нажми COPY CONFIG.
+6. Вставь текст: Ctrl+Shift+V или Shift+Insert.
 7. Сохрани: Ctrl+O, Enter. Выйди: Ctrl+X.
-8. Примени настройки:
-
+8. Примени:
 source ~/.config/fish/config.fish
 
-ГОТОВО. Панель появится в текущем окне и при следующих запусках Fish.
+ЕДИНАЯ ПАНЕЛЬ
+SYSTEM, HARDWARE, STORAGE, NETWORK, DEVELOPMENT и GIT. Показывает ОС, CPU, GPU (если доступен), RAM, диск, IP, uptime, инструменты и Git.
 
-ФАЙЛ КОНФИГА
+КОМАНДЫ
+fetch, fl, tree [путь] [глубина], cpu, ram, gpu, disk, net, dev, proc, gstatus, glog, gs, gl, gp, gpush
+
+Примеры:
+tree
+tree ~/Projects 4
+tree / 2
+
+По умолчанию tree показывает текущую папку на 3 уровня. Полный обход системы может быть большим, начни с глубины 2–3. Символические ссылки не обходятся повторно.
+
+КОНФИГ
 https://raw.githubusercontent.com/German-GPD/gpd-terminal/main/fish/gpd-terminal.fish
