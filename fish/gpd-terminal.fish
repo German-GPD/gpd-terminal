@@ -35,29 +35,10 @@ function gpd_fetch
   _gpd_section GIT;_gpd_line Branch (git branch --show-current)
   if test -n (git status --porcelain);_gpd_line "Working tree" "Changes detected";else;_gpd_line "Working tree" Clean;end
  end
- echo "  ==================================================";echo "  COMMANDS: fetch | fl | tree | cpu | ram | gpu | disk | net | dev | proc | gstatus | glog";echo
+ echo "  ==================================================";echo "  COMMANDS: fetch | fl | cpu | ram | gpu | disk | net | dev | proc | gstatus | glog";echo
 end
 function fetch;gpd_fetch;end
 function fl;ls -lah $argv;end
-function tree
- set root .;set depth 3
- if test (count $argv) -ge 1;set root $argv[1];end
- if test (count $argv) -ge 2;set depth $argv[2];end
- if not string match -rq '^[0-9]+$' -- "$depth";or test $depth -lt 1;echo "Usage: tree [path] [depth>=1]";return 2;end
- if not test -d "$root";echo "Not a directory: $root";return 1;end
- echo "$root";_gpd_tree_walk "$root" "" 0 $depth
-end
-function _gpd_tree_walk
- set dir $argv[1];set prefix $argv[2];set level $argv[3];set max $argv[4]
- if test $level -ge $max;return;end
- set entries (command find "$dir" -mindepth 1 -maxdepth 1 -print 2>/dev/null|LC_ALL=C sort)
- set count_entries (count $entries);set i 0
- for path in $entries
-  set i (math $i + 1);set name (string replace -r '^.*/' '' -- "$path")
-  if test $i -eq $count_entries;echo "$prefix└── $name";set nextprefix "$prefix    ";else;echo "$prefix├── $name";set nextprefix "$prefix│   ";end
-  if test -d "$path";and not test -L "$path";_gpd_tree_walk "$path" "$nextprefix" (math $level + 1) $max;end
- end
-end
 function cpu;grep -m1 'model name' /proc/cpuinfo 2>/dev/null;or sysctl -n machdep.cpu.brand_string 2>/dev/null;end
 function ram;free -h 2>/dev/null;or sysctl -n hw.memsize 2>/dev/null;end
 function gpu;lspci 2>/dev/null|grep -Ei 'vga|3d|display';or system_profiler SPDisplaysDataType 2>/dev/null;end
