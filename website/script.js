@@ -1,10 +1,10 @@
 const ROOT="https://raw.githubusercontent.com/German-GPD/gpd-terminal/main/";
 const shells={
- powershell:{title:"Windows PowerShell",desc:"Единая панель: система, CPU, GPU, RAM, экран, диски, сеть, uptime, Git и инструменты разработки. Есть команда tree для дерева файлов и папок.",file:"powershell/gpd-terminal.ps1",name:"gpd-terminal.ps1",guide:"powershell-gpd-terminal.mb"},
- cmd:{title:"Командная строка Windows (CMD)",desc:"Единая структура GPD для CMD. Сохрани .cmd и запусти из открытого окна командной строки — появятся системная панель и быстрые команды, включая tree.",file:"cmd/gpd-terminal.cmd",name:"gpd-terminal.cmd",guide:"cmd-gpd-terminal.mb"},
- bash:{title:"Bash",desc:"Единая GPD-панель для Bash: система, железо, память, диски, сеть, инструменты разработки и Git. Команда tree строит дерево файлов.",file:"bash/gpd-terminal.bash",name:"gpd-terminal.bash",guide:"bash-gpd-terminal.mb"},
- zsh:{title:"Zsh",desc:"Единая GPD-панель для Zsh: система, железо, память, диски, сеть, инструменты разработки и Git. Команда tree строит дерево файлов.",file:"zsh/gpd-terminal.zsh",name:"gpd-terminal.zsh",guide:"zsh-gpd-terminal.mb"},
- fish:{title:"Fish",desc:"Единая GPD-панель для Fish: система, железо, память, диски, сеть, инструменты разработки и Git. Команда tree строит дерево файлов.",file:"fish/gpd-terminal.fish",name:"gpd-terminal.fish",guide:"fish-gpd-terminal.mb"}
+ powershell:{title:"Windows PowerShell",desc:"Единая панель: система, CPU, GPU, RAM, экран, диски, сеть, uptime, Git и инструменты разработки.",file:"powershell/gpd-terminal.ps1",name:"gpd-terminal.ps1",guide:"powershell-gpd-terminal.mb"},
+ cmd:{title:"Командная строка Windows (CMD)",desc:"Единая структура GPD для CMD. Сохрани .cmd и запусти из открытого окна командной строки — появятся системная панель и быстрые команды,",file:"cmd/gpd-terminal.cmd",name:"gpd-terminal.cmd",guide:"cmd-gpd-terminal.mb"},
+ bash:{title:"Bash",desc:"Единая GPD-панель для Bash: система, железо, память, диски, сеть, инструменты разработки и Git.",file:"bash/gpd-terminal.bash",name:"gpd-terminal.bash",guide:"bash-gpd-terminal.mb"},
+ zsh:{title:"Zsh",desc:"Единая GPD-панель для Zsh: система, железо, память, диски, сеть, инструменты разработки и Git.",file:"zsh/gpd-terminal.zsh",name:"gpd-terminal.zsh",guide:"zsh-gpd-terminal.mb"},
+ fish:{title:"Fish",desc:"Единая GPD-панель для Fish: система, железо, память, диски, сеть, инструменты разработки и Git.",file:"fish/gpd-terminal.fish",name:"gpd-terminal.fish",guide:"fish-gpd-terminal.mb"}
 };
 let selected="powershell",cache={};
 const $=s=>document.querySelector(s);
