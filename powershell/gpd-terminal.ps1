@@ -436,10 +436,7 @@ function Show-GPDGit {
 
     $Root = git rev-parse --show-toplevel 2>$null
 
-    if (-not $Root) {
-        Write-GPD "  Current directory is not a Git repository." "DarkGray"
-        return
-    }
+    if (-not $Root) { return }
 
     $Branch = git branch --show-current 2>$null
     $Remote = git remote get-url origin 2>$null
@@ -496,12 +493,6 @@ function Get-GPDInstalledApps {
 
 
 function Show-GPDTools {
-    Write-GPDTitle "⌘" "LANGUAGES, RUNTIMES & DEVELOPER TOOLS" "Green"
-    Write-GPD "  " "White" -NoNewline
-    Write-GPD "● " "Green" -NoNewline; Write-GPD "available   " "DarkGray" -NoNewline
-    Write-GPD "● " "Yellow" -NoNewline; Write-GPD "outdated / version unknown   " "DarkGray" -NoNewline
-    Write-GPD "● " "Red" -NoNewline; Write-GPD "error   " "DarkGray" -NoNewline
-    Write-GPD "○ " "DarkGray" -NoNewline; Write-GPD "not installed" "DarkGray"
     $Rows = @'
 Git|git||VCS|--version
 GitHub CLI|gh|GH|VCS|--version
@@ -599,56 +590,62 @@ GHCup|ghcup|λ|LANG|--version
 OpenSSL|openssl|󰌾|SECURITY|version
 '@
     $Groups = @{}
-    $Counts = @{Found=0;Missing=0;Failed=0}
+    $FoundCount = 0
+
     foreach ($Line in ($Rows -split "`r?`n")) {
         if (-not $Line.Trim()) { continue }
         $P = $Line -split "\|",5
         $Cmd = Get-GPDExecutable $P[1]
-        $Status = "Missing"; $Version = "not installed"
-        if ($Cmd) {
-            $Status = "OK"; $Version = "installed"
-            if ($P[4]) {
-                try {
-                    $ToolArgs = $P[4] -split " "
-                    $VersionLines = @(& $P[1] @ToolArgs 2>&1 | Select-Object -First 1)
-                    if ($LASTEXITCODE -ne 0 -and $null -ne $LASTEXITCODE) { $Status="Failed"; $Version="command returned an error" }
-                    elseif ($VersionLines.Count) { $Version=$VersionLines[0].ToString().Trim(); if ($Version.Length -gt 46) { $Version=$Version.Substring(0,43)+"..." } }
-                    else { $Status="Old"; $Version="version unavailable" }
-                } catch { $Status="Failed"; $Version="version check failed" }
-            } else { $Status="Old"; $Version="installed; version check unavailable" }
+        if (-not $Cmd) { continue }
+
+        $Version = ""
+        if ($P[4]) {
+            try {
+                $ToolArgs = $P[4] -split " "
+                $VersionOutput = @(& $Cmd.Source @ToolArgs 2>$null 2>$null)
+                if ($VersionOutput.Count -gt 0) {
+                    $Version = $VersionOutput[0].ToString().Trim()
+                    if ($Version.Length -gt 46) { $Version = $Version.Substring(0,43) + "..." }
+                }
+            } catch {
+                $Version = ""
+            }
         }
-        if ($Status -eq "Missing") { $Counts.Missing++ } else { $Counts.Found++ }
-        if ($Status -eq "Failed") { $Counts.Failed++ }
-        if (-not $Groups.ContainsKey($P[3])) { $Groups[$P[3]]=@() }
-        $Groups[$P[3]] += [PSCustomObject]@{Name=$P[0];Command=$P[1];Icon=$P[2];Group=$P[3];Version=$Version;Status=$Status}
-    }
-    Write-GPDItem "●" "Detected" "$($Counts.Found)" "Green"
-    Write-GPDItem "○" "Optional missing" "$($Counts.Missing)" "DarkGray"
-    Write-GPDItem "●" "Errors" "$($Counts.Failed)" "Red"
-    foreach ($GroupName in @("LANG","COMP","PKG","WEB","BUILD","CONTAINER","DEVOPS","CLOUD","DATABASE","ANDROID","MEDIA","VCS","EDITOR","SHELL","PACKAGE","NETWORK","SECURITY","SDK")) {
-        if (-not $Groups.ContainsKey($GroupName)) { continue }
-        Write-Host ""; Write-GPD ("  "+$GroupName) "Yellow"
-        foreach ($Item in $Groups[$GroupName]) {
-            $Color = switch ($Item.Status) { "OK" {"Green"} "Old" {"Yellow"} "Failed" {"Red"} default {"DarkGray"} }
-            $Dot = if ($Item.Status -eq "Missing") { "○" } else { "●" }
-            Write-GPD ("  {0} " -f $Item.Icon) "Cyan" -NoNewline
-            Write-GPD ("{0,-21}" -f $Item.Name) "White" -NoNewline
-            Write-GPD ($Dot+" ") $Color -NoNewline
-            if ($Item.Status -eq "Missing") { Write-GPD "not installed · optional" "DarkGray" } else { Write-GPD $Item.Version $Color }
+
+        $FoundCount++
+        if (-not $Groups.ContainsKey($P[3])) { $Groups[$P[3]] = @() }
+        $Groups[$P[3]] += [PSCustomObject]@{
+            Name=$P[0]; Command=$P[1]; Icon=$P[2]; Group=$P[3]; Version=$Version; Path=$Cmd.Source
         }
     }
-    Write-Host ""
-    Write-GPD "  IDEs & EDITORS  ·  INSTALLED / OPTIONAL" "Yellow"
+
+    if ($FoundCount -gt 0) {
+        Write-GPDTitle "⌘" "DETECTED LANGUAGES & DEVELOPER TOOLS  ·  $FoundCount" "Green"
+        foreach ($GroupName in @("LANG","COMP","PKG","WEB","BUILD","CONTAINER","DEVOPS","CLOUD","DATABASE","ANDROID","MEDIA","VCS","EDITOR","SHELL","PACKAGE","NETWORK","SECURITY","SDK")) {
+            if (-not $Groups.ContainsKey($GroupName)) { continue }
+            Write-Host ""
+            Write-GPD ("  " + $GroupName) "Yellow"
+            foreach ($Item in $Groups[$GroupName]) {
+                Write-GPD ("  {0} " -f $Item.Icon) "Cyan" -NoNewline
+                Write-GPD ("{0,-21}" -f $Item.Name) "White" -NoNewline
+                Write-GPD "● " "Green" -NoNewline
+                if ($Item.Version) { Write-GPD $Item.Version "DarkGray" }
+                else { Write-GPD "available" "DarkGray" }
+            }
+        }
+        Write-Host ""
+    }
+
     $Apps = @(Get-GPDInstalledApps)
     $IDEList = @'
 Visual Studio Code|Visual Studio Code|󰨞|code
-Visual Studio(?! Code)|Visual Studio|󰊠|devenv
+Visual Studio(?! Code)|Visual Studio||devenv
 WebStorm|WebStorm|󰖟|webstorm
 PyCharm|PyCharm||pycharm
-IntelliJ IDEA|IntelliJ IDEA|󰌵|idea
+IntelliJ IDEA|IntelliJ IDEA||idea
 GoLand|GoLand||goland
 CLion|CLion||clion
-PhpStorm|PhpStorm||phpstorm
+PhpStorm|PhpStorm||phpstorm
 Rider|Rider|󰏲|rider
 RubyMine|RubyMine||rubymine
 DataGrip|DataGrip|󰆼|datagrip
@@ -660,50 +657,39 @@ VSCodium|VSCodium|󰐱|codium
 Sublime Text|Sublime Text|🟧|subl
 Notepad\+\+|Notepad++|󰈙|notepad++
 '@
-    $Apps = @(Get-GPDInstalledApps)
-    $IDEList = @'
-Visual Studio Code|Visual Studio Code|󰨞|code|Microsoft.VisualStudioCode
-Visual Studio(?! Code)|Visual Studio||devenv|Microsoft.VisualStudio.2022.Community
-WebStorm|WebStorm|󰖟|webstorm|JetBrains.WebStorm
-PyCharm|PyCharm||pycharm|JetBrains.PyCharm
-IntelliJ IDEA|IntelliJ IDEA||idea|JetBrains.IntelliJIDEA.Ultimate
-GoLand|GoLand||goland|JetBrains.GoLand
-CLion|CLion||clion|JetBrains.CLion
-PhpStorm|PhpStorm||phpstorm|JetBrains.PhpStorm
-Rider|Rider|󰏲|rider|JetBrains.Rider
-RubyMine|RubyMine||rubymine|JetBrains.RubyMine
-DataGrip|DataGrip|󰆼|datagrip|JetBrains.DataGrip
-DataSpell|DataSpell|󰃬|dataspell|JetBrains.DataSpell
-Fleet|Fleet|󰓅|fleet|JetBrains.Fleet
-Android Studio|Android Studio|󰚩|studio|Google.AndroidStudio
-Cursor|Cursor|󰍽|cursor|Anysphere.Cursor
-VSCodium|VSCodium|󰐱|codium|VSCodium.VSCodium
-Sublime Text|Sublime Text|󰅖|subl|SublimeHQ.SublimeText.4
-Notepad\+\+|Notepad++|󰈙|notepad++|Notepad++.Notepad++
-'@
+
     $IDEFolders = @()
-    foreach ($Root in @("$env:LOCALAPPDATA\JetBrains\Toolbox\apps", "$env:LOCALAPPDATA\Programs", "$env:ProgramFiles\JetBrains")) {
-        if (Test-Path $Root) { $IDEFolders += @(Get-ChildItem -Path $Root -Directory -ErrorAction SilentlyContinue) }
+    foreach ($Root in @("$env:LOCALAPPDATA\JetBrains\Toolbox\apps", "$env:LOCALAPPDATA\Programs", "$env:ProgramFiles\JetBrains", "$env:ProgramFiles")) {
+        if (Test-Path $Root) {
+            $IDEFolders += @(Get-ChildItem -Path $Root -Directory -ErrorAction SilentlyContinue)
+        }
     }
+
+    $InstalledIDEs = @()
     foreach ($Line in ($IDEList -split "`r?`n")) {
         if (-not $Line.Trim()) { continue }
-        $P = $Line -split "\|",5
+        $P = $Line -split "\|",4
         $App = $Apps | Where-Object { $_.Name -match $P[0] } | Select-Object -First 1
         $FolderHit = $IDEFolders | Where-Object { $_.Name -match $P[0] } | Select-Object -First 1
         $HasCLI = [bool](Get-GPDExecutable $P[3])
-        $Installed = [bool]($App -or $FolderHit)
-        $Color = if ($Installed) { "Green" } elseif ($HasCLI) { "Yellow" } else { "DarkGray" }
-        $Dot = if ($Installed -or $HasCLI) { "●" } else { "○" }
-        Write-GPD ("  "+$P[2]+" ") "Cyan" -NoNewline
-        Write-GPD ("{0,-24}" -f $P[1]) "White" -NoNewline
-        Write-GPD ($Dot+" ") $Color -NoNewline
-        if ($App -and $App.Version) { Write-GPD $App.Version "DarkGray" }
-        elseif ($FolderHit) { Write-GPD "local installation" "DarkGray" }
-        elseif ($HasCLI) { Write-GPD "CLI detected · app location unknown" "Yellow" }
-        else { Write-GPD ("not installed · winget install --id "+$P[4]+" -e") "DarkGray" }
+        if ($App -or $FolderHit -or $HasCLI) {
+            $InstalledIDEs += [PSCustomObject]@{ Icon=$P[2]; Name=$P[1]; App=$App; Folder=$FolderHit; HasCLI=$HasCLI }
+        }
+    }
+
+    if ($InstalledIDEs.Count -gt 0) {
+        Write-GPDTitle "󰨞" "INSTALLED IDEs & EDITORS  ·  $($InstalledIDEs.Count)" "Yellow"
+        foreach ($IDE in $InstalledIDEs) {
+            Write-GPD ("  " + $IDE.Icon + " ") "Cyan" -NoNewline
+            Write-GPD ("{0,-24}" -f $IDE.Name) "White" -NoNewline
+            Write-GPD "● " "Green" -NoNewline
+            if ($IDE.App -and $IDE.App.Version) { Write-GPD $IDE.App.Version "DarkGray" }
+            elseif ($IDE.Folder) { Write-GPD "installed" "DarkGray" }
+            else { Write-GPD "CLI available" "DarkGray" }
+        }
+        Write-Host ""
     }
 }
-
 
 function Show-GPDProjectTech {
     $Files = @(Get-ChildItem -Force -File -ErrorAction SilentlyContinue)
