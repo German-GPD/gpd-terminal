@@ -77,7 +77,9 @@ PowerShell 4.1 расширяет панель и добавляет:
 - **HARDWARE:** CPU, GPU, RAM и экран, если сведения доступны.
 - **STORAGE:** диски и свободное место.
 - **NETWORK:** IPv4 и сетевой адаптер, если доступны.
-- **DEVELOPMENT:** Git, Python, Node.js, npm, .NET, Rust, Go, PHP, Java, Docker и VS Code.
+- **DEVELOPMENT:** распознавание CLI-инструментов и языков: Python, Java, C/C++, C#, JavaScript/TypeScript, PHP, Go, Rust, Ruby, Kotlin, Swift, Dart, Lua, базы данных, сборщики и DevOps-инструменты.
+- **IDE & EDITORS:** отдельное обнаружение VS Code, Visual Studio, JetBrains IDE, Android Studio, Cursor, Sublime Text и других редакторов.
+- **PROJECT TECH:** определение HTML, CSS, JS/TS, React, Vue, Svelte, Python, Java, C/C++, C#, Rust, Go, PHP, Docker и других технологий по файлам текущей папки.
 - **INSTALLED APPS:** список программ из реестра Windows и пакетов Microsoft Store; `[CLI]` отмечает обнаруженную команду, доступную прямо из терминала.
 - **EXTRA HARDWARE:** физические диски, сетевые адаптеры и скорость соединения, MAC, батарея и файл подкачки.
 - **SYSTEM CHECK:** быстрая проверка Git, winget, интернета и служб Windows.
