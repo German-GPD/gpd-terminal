@@ -23,8 +23,6 @@ disk / net — диски и сеть
 dev / proc — инструменты и процессы
 gstatus / glog — Git
 
-Примеры:
-
 
 КОНФИГ
 https://raw.githubusercontent.com/German-GPD/gpd-terminal/main/powershell/gpd-terminal.ps1
