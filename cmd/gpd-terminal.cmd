@@ -40,6 +40,7 @@ echo     User              %USERNAME%
 echo     Shell             Windows CMD
 echo     Version           %GPD_VER%
 echo     Architecture      %PROCESSOR_ARCHITECTURE%
+echo     Last boot         %GPD_BOOT%
 echo     Working path      %CD%
 echo   [HARDWARE]
 echo     CPU               %GPD_CPU%
@@ -67,7 +68,7 @@ echo   Root: %GPD_PATH%  ^|  Depth: %GPD_DEPTH%
 echo   --------------------------------------------------
 powershell -NoProfile -Command "$root=$env:GPD_PATH; $max=[int]$env:GPD_DEPTH; Write-Output $root; function Walk($p,$level,$prefix){if($level -ge $max){return};$items=@(Get-ChildItem -LiteralPath $p -Force -ErrorAction SilentlyContinue | Sort-Object @{Expression={$_.PSIsContainer};Descending=$true},Name);for($i=0;$i -lt $items.Count;$i++){$last=$i -eq ($items.Count-1);$branch=if($last){'└── '}else{'├── '};Write-Output ($prefix+$branch+$items[$i].Name);if($items[$i].PSIsContainer -and -not ($items[$i].Attributes -band [IO.FileAttributes]::ReparsePoint)){$next=if($last){$prefix+'    '}else{$prefix+'│   '};Walk $items[$i].FullName ($level+1) $next}}};Walk $root 0 ''"
 echo.
-echo   Tip: use depth 3-5 for large folders. Example: tree C: 2
+echo   Tip: use depth 3-5 for large folders. Example: tree C:\ 2
 endlocal
 exit /b
 :HELP
