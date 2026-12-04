@@ -1,21 +1,58 @@
-# GERMAN-GPD TERMINAL — Bash edition
-GPD_TERMINAL_VERSION="0.1.0"
+# GERMAN-GPD TERMINAL | Unified edition 0.2.0 | Bash
+GPD_TERMINAL_VERSION="0.2.0"
+_gpd_line(){ printf "  %-18s %s\n" "$1" "$2"; }
+_gpd_section(){ printf "\n\033[1;32m  [%s]\033[0m\n" "$1"; }
 _gpd_has(){ command -v "$1" >/dev/null 2>&1; }
-_gpd_line(){ printf "  %-13s %s\n" "$1" "$2"; }
 gpd_fetch(){
- local os cpu mem up pair label bin version
- os="$(. /etc/os-release 2>/dev/null; printf '%s' "${PRETTY_NAME:-$(uname -s)}")"
+ local os cpu gpu mem up ip pair label bin ver
+ os="$(. /etc/os-release 2>/dev/null;printf '%s' "${PRETTY_NAME:-$(uname -s)}")"
  cpu="$(grep -m1 'model name' /proc/cpuinfo 2>/dev/null|cut -d: -f2-|sed 's/^ *//')"
- mem="$(free -h 2>/dev/null|awk '/Mem:/ {print $3 " used / " $2}')";up="$(uptime -p 2>/dev/null|sed 's/^up //')"
- printf '\n\033[1;32m  GGGG   PPPP   DDDD\n  GERMAN-GPD TERMINAL\033[0m\n  SYSTEM ENVIRONMENT / v%s\n  ------------------------------------------------\n' "$GPD_TERMINAL_VERSION"
- printf '\033[1;32m  SYSTEM\033[0m\n';_gpd_line OS "$os";_gpd_line Host "$(hostname)";_gpd_line Kernel "$(uname -r)";_gpd_line Shell "Bash $BASH_VERSION";_gpd_line Uptime "$up"
- printf '\033[1;32m  HARDWARE\033[0m\n';_gpd_line CPU "${cpu:-unavailable}";_gpd_line Memory "${mem:-unavailable}"
- printf '\033[1;32m  STORAGE\033[0m\n';_gpd_has df&&df -h .|awk 'NR==2 {printf "  %-13s %s free / %s total\n","Current disk",$4,$2}'
- printf '\033[1;32m  TOOLCHAIN\033[0m\n'
- for pair in "Git:git" "Python:python3" "Node.js:node" "npm:npm" "Rust:rustc" "Go:go" "PHP:php" "Java:java" "Docker:docker";do label="${pair%%:*}";bin="${pair#*:}";if _gpd_has "$bin";then version="$("$bin" --version 2>&1|head -n1)";_gpd_line "$label" "$version";fi;done
- if _gpd_has git&&git rev-parse --is-inside-work-tree >/dev/null 2>&1;then printf '\033[1;32m  GIT\033[0m\n';_gpd_line Branch "$(git branch --show-current)";[[ -n "$(git status --porcelain)" ]]&&_gpd_line Tree "Changes pending"||_gpd_line Tree Clean;fi
- printf '  ------------------------------------------------\n  %s\n  fetch  fl  ..  gstatus  glog\n\n' "$PWD"
+ gpu="$(lspci 2>/dev/null|grep -Ei 'vga|3d|display'|head -n1|cut -d: -f3-|sed 's/^ *//')"
+ mem="$(free -h 2>/dev/null|awk '/Mem:/ {print $3 " used / " $2 " total"}')"
+ up="$(uptime -p 2>/dev/null|sed 's/^up //')";ip="$(hostname -I 2>/dev/null|awk '{print $1}')"
+ [[ -z "$cpu" ]]&&cpu="$(sysctl -n machdep.cpu.brand_string 2>/dev/null)"
+ [[ -z "$gpu" ]]&&gpu="$(system_profiler SPDisplaysDataType 2>/dev/null|awk -F': ' '/Chipset Model/{print $2;exit}')"
+ [[ -z "$mem" ]]&&mem="$(sysctl -n hw.memsize 2>/dev/null|awk '{printf "%.1f GB",$1/1073741824}')"
+ [[ -z "$up" ]]&&up="$(uptime 2>/dev/null|sed 's/.*up  *//;s/,.*//')"
+ [[ -z "$ip" ]]&&ip="$(ip route get 1.1.1.1 2>/dev/null|awk '{for(i=1;i<=NF;i++)if($i=="src"){print $(i+1);exit}}')"
+ printf '\n\033[1;32m  GGGG   PPPP   DDDD\n  G      P   P  D   D\n  G GGG  PPPP   D   D\n  G  GG  P      D   D\n  GGGG   P      DDDD\033[0m\n\n  GERMAN-GPD TERMINAL  /  v%s\n  ==================================================\n' "$GPD_TERMINAL_VERSION"
+ _gpd_section SYSTEM;_gpd_line "Operating system" "$os";_gpd_line Computer "$(hostname)";_gpd_line User "$(id -un)";_gpd_line Shell "Bash $BASH_VERSION";_gpd_line Kernel "$(uname -sr)";_gpd_line Architecture "$(uname -m)";_gpd_line Uptime "$up";_gpd_line "Working path" "$PWD"
+ _gpd_section HARDWARE;_gpd_line CPU "${cpu:-Unavailable}";_gpd_line GPU "${gpu:-Unavailable}";_gpd_line Memory "${mem:-Unavailable}"
+ _gpd_section STORAGE;df -h . 2>/dev/null|awk 'NR==2{printf "  %-18s %s free / %s total (%s used)\n","Current filesystem",$4,$2,$5}'
+ _gpd_section NETWORK;_gpd_line IPv4 "${ip:-Unavailable}";_gpd_line Hostname "$(hostname -f 2>/dev/null||hostname)"
+ _gpd_section DEVELOPMENT
+ for pair in "Git:git" "Python:python3" "Python:python" "Node.js:node" "npm:npm" "Rust:rustc" "Cargo:cargo" "Go:go" "PHP:php" "Java:java" "Docker:docker" "VS Code:code";do label="${pair%%:*}";bin="${pair#*:}";if _gpd_has "$bin";then ver="$("$bin" --version 2>&1|head -n1)";_gpd_line "$label" "$ver";fi;done
+ if _gpd_has git&&git rev-parse --is-inside-work-tree >/dev/null 2>&1;then _gpd_section GIT;_gpd_line Branch "$(git branch --show-current)";if [[ -n "$(git status --porcelain)" ]];then _gpd_line "Working tree" "Changes detected";else _gpd_line "Working tree" Clean;fi;fi
+ printf '  ==================================================\n  COMMANDS: fetch | fl | tree | cpu | ram | gpu | disk | net | dev | proc | gstatus | glog\n\n'
 }
-fetch(){ gpd_fetch;};fl(){ ls -lah "${@:-.}";};gstatus(){ git status --short --branch;};glog(){ git log -5 --oneline --decorate;}
-alias ..='cd ..' gs='git status' gl='git log --oneline -10' gp='git pull' gpush='git push'
+fetch(){gpd_fetch;}
+fl(){ls -lah "$@";}
+tree(){
+ local root="${1:-.}" depth="${2:-3}"
+ if ! [[ "$depth" =~ ^[0-9]+$ ]]||((depth<1));then echo "Usage: tree [path] [depth>=1]";return 2;fi
+ if [[ ! -d "$root" ]];then echo "Not a directory: $root";return 1;fi
+ echo "$root";_gpd_tree_walk "$root" "" 0 "$depth"
+}
+_gpd_tree_walk(){
+ local dir="$1" prefix="$2" level="$3" max="$4" path name
+ ((level>=max))&&return
+ local -a entries=()
+ while IFS= read -r -d '' path;do entries+=("$path");done < <(find "$dir" -mindepth 1 -maxdepth 1 -print0 2>/dev/null|sort -z)
+ local i last
+ for ((i=0;i<${#entries[@]};i++));do
+  path="${entries[$i]}";name="${path##*/}";last=0;((i==${#entries[@]}-1))&&last=1
+  if ((last));then printf '%s└── %s\n' "$prefix" "$name";else printf '%s├── %s\n' "$prefix" "$name";fi
+  if [[ -d "$path" && ! -L "$path" ]];then if ((last));then _gpd_tree_walk "$path" "$prefix    " $((level+1)) "$max";else _gpd_tree_walk "$path" "$prefix│   " $((level+1)) "$max";fi;fi
+ done
+}
+cpu(){grep -m1 'model name' /proc/cpuinfo 2>/dev/null||sysctl -n machdep.cpu.brand_string 2>/dev/null;}
+ram(){free -h 2>/dev/null||sysctl -n hw.memsize 2>/dev/null;}
+gpu(){lspci 2>/dev/null|grep -Ei 'vga|3d|display'||system_profiler SPDisplaysDataType 2>/dev/null;}
+disk(){df -h;}
+net(){ifconfig 2>/dev/null||ip addr 2>/dev/null;}
+dev(){for x in git python3 python node npm rustc cargo go php java docker code;do command -v "$x" 2>/dev/null;done;}
+proc(){ps aux --sort=-%mem 2>/dev/null|head -n 16||ps aux|head -n 16;}
+gstatus(){git status --short --branch;}
+glog(){git log -5 --oneline --decorate;}
+alias gs='git status';alias gl='git log --oneline -10';alias gp='git pull';alias gpush='git push';alias ..='cd ..'
 gpd_fetch
