@@ -488,81 +488,151 @@ function Get-GPDInstalledApps {
     @($Apps) + @($StoreApps) | Sort-Object Name -Unique
 }
 
+
 function Show-GPDTools {
-    Write-GPDTitle "[DEV]" "DEVELOPER TOOLCHAIN" "Green"
-
-    $Tools = @(
-        @{ Name = "Git";       Command = "git";       Tag = "[git]";    Args = @("--version") },
-        @{ Name = "Python";    Command = "python";    Tag = "[py]";     Args = @("--version") },
-        @{ Name = "Python Launcher"; Command = "py";  Tag = "[py]";     Args = @("--version") },
-        @{ Name = "Node.js";   Command = "node";      Tag = "[node]";   Args = @("--version") },
-        @{ Name = "NPM";       Command = "npm";       Tag = "[npm]";    Args = @("--version") },
-        @{ Name = "PNPM";      Command = "pnpm";      Tag = "[pnpm]";   Args = @("--version") },
-        @{ Name = "Yarn";      Command = "yarn";      Tag = "[yarn]";   Args = @("--version") },
-        @{ Name = ".NET";      Command = "dotnet";    Tag = "[.NET]";   Args = @("--version") },
-        @{ Name = "Java";      Command = "java";      Tag = "[java]";   Args = @("-version") },
-        @{ Name = "Go";        Command = "go";        Tag = "[go]";     Args = @("version") },
-        @{ Name = "Rust";      Command = "rustc";     Tag = "[rust]";   Args = @("--version") },
-        @{ Name = "Cargo";     Command = "cargo";     Tag = "[cargo]";  Args = @("--version") },
-        @{ Name = "Docker";    Command = "docker";    Tag = "[docker]"; Args = @("--version") },
-        @{ Name = "VS Code";   Command = "code";      Tag = "[vscode]"; Args = @("--version") },
-        @{ Name = "Winget";    Command = "winget";    Tag = "[winget]"; Args = @("--version") },
-        @{ Name = "PowerShell 7"; Command = "pwsh";   Tag = "[pwsh]";   Args = @("--version") },
-        @{ Name = "FFmpeg";    Command = "ffmpeg";    Tag = "[ffmpeg]"; Args = @("-version") },
-        @{ Name = "ADB";       Command = "adb";       Tag = "[adb]";    Args = @("version") },
-        @{ Name = "CMake";     Command = "cmake";     Tag = "[cmake]";  Args = @("--version") },
-        @{ Name = "PHP";       Command = "php";       Tag = "[php]";    Args = @("--version") }
-    )
-
-    Write-GPD "  CLI = executable available directly in this terminal" "DarkGray"
-    foreach ($Tool in $Tools) {
-        $Found = Get-GPDCommand $Tool.Command
-
-        if ($Found) {
-            $Output = & $Tool.Command @($Tool.Args) 2>&1 |
-                Select-Object -First 1
-
-            Write-GPD ("  {0,-10}" -f $Tool.Tag) "Green" -NoNewline
-            Write-GPD ("{0,-19}" -f $Tool.Name) "Cyan" -NoNewline
+    Write-GPDTitle "🧰" "LANGUAGES, RUNTIMES & DEVELOPER TOOLS" "Green"
+    Write-GPD "  [CLI] = executable detected in PATH; version check is best-effort." "DarkGray"
+    $Rows = @'
+Git|git|🌿|VCS|--version
+GitHub CLI|gh|🐙|VCS|--version
+Python|python|🐍|LANG|--version
+Python Launcher|py|🐍|LANG|--version
+Pip|pip|📦|PKG|--version
+Node.js|node|🟩|LANG|--version
+NPM|npm|📦|PKG|--version
+NPX|npx|📦|PKG|--version
+PNPM|pnpm|📦|PKG|--version
+Yarn|yarn|🧶|PKG|--version
+Bun|bun|🥟|LANG|--version
+Deno|deno|🦕|LANG|--version
+TypeScript|tsc|🔷|LANG|--version
+Vite|vite|⚡|WEB|--version
+Java|java|☕|LANG|-version
+Java Compiler|javac|☕|COMP|-version
+Maven|mvn|🪶|BUILD|--version
+Gradle|gradle|🐘|BUILD|--version
+.NET SDK|dotnet|🔷|LANG|--version
+C# Compiler|csc|🔷|COMP|
+GCC|gcc|⚙️|COMP|--version
+G++|g++|⚙️|COMP|--version
+Clang|clang|⚙️|COMP|--version
+MSVC|cl|🪟|COMP|
+MSBuild|msbuild|🛠️|BUILD|-version
+CMake|cmake|🔧|BUILD|--version
+Ninja|ninja|🥷|BUILD|--version
+Make|make|🛠️|BUILD|--version
+Go|go|🐹|LANG|version
+Rust|rustc|🦀|LANG|--version
+Cargo|cargo|📦|PKG|--version
+PHP|php|🐘|LANG|--version
+Composer|composer|🎼|PKG|--version
+Ruby|ruby|💎|LANG|--version
+Gem|gem|💎|PKG|--version
+Kotlin|kotlinc|🟣|LANG|-version
+Swift|swift|🐦|LANG|--version
+Dart|dart|🎯|LANG|--version
+Flutter|flutter|🦋|SDK|--version
+Lua|lua|🌙|LANG|-v
+Perl|perl|🐪|LANG|-v
+R|Rscript|📊|LANG|--version
+Scala|scala|🔴|LANG|--version
+Haskell|ghc|λ|LANG|--version
+Elixir|elixir|💧|LANG|--version
+Erlang|erl|📡|LANG|-version
+PowerShell 7|pwsh|💠|SHELL|--version
+Docker|docker|🐳|CONTAINER|--version
+Podman|podman|🦭|CONTAINER|--version
+Kubernetes|kubectl|☸️|DEVOPS|version --client
+Helm|helm|⎈|DEVOPS|version --short
+Terraform|terraform|🏗️|DEVOPS|--version
+Ansible|ansible|🅰️|DEVOPS|--version
+AWS CLI|aws|☁️|CLOUD|--version
+Azure CLI|az|☁️|CLOUD|--version
+Google Cloud|gcloud|☁️|CLOUD|version
+PostgreSQL|psql|🐘|DATABASE|--version
+MySQL|mysql|🐬|DATABASE|--version
+SQLite|sqlite3|🗃️|DATABASE|--version
+MongoDB Shell|mongosh|🍃|DATABASE|--version
+Redis CLI|redis-cli|🔴|DATABASE|--version
+FFmpeg|ffmpeg|🎞️|MEDIA|-version
+ADB|adb|📱|ANDROID|version
+Winget|winget|📥|PACKAGE|--version
+Chocolatey|choco|🍫|PACKAGE|--version
+Scoop|scoop|🥄|PACKAGE|--version
+VS Code CLI|code|💙|EDITOR|--version
+Cursor CLI|cursor|🖱️|EDITOR|--version
+CURL|curl|🌐|NETWORK|--version
+Wget|wget|🌐|NETWORK|--version
+'@
+    $Found = @()
+    foreach ($Line in ($Rows -split "`r?`n")) {
+        if (-not $Line.Trim()) { continue }
+        $P = $Line -split "\|",5
+        $Cmd = Get-GPDCommand $P[1]
+        if (-not $Cmd) { continue }
+        $Ver = "available"
+        if ($P[4]) {
+            try {
+                $Args = $P[4] -split " "
+                $Out = @(& $P[1] @Args 2>&1 | Select-Object -First 1)
+                if ($Out.Count) {
+                    $Ver = $Out[0].ToString().Trim()
+                    if ($Ver.Length -gt 54) { $Ver = $Ver.Substring(0,51) + "..." }
+                }
+            } catch {}
+        }
+        $Found += [PSCustomObject]@{Name=$P[0];Command=$P[1];Icon=$P[2];Group=$P[3];Version=$Ver}
+    }
+    foreach ($Group in ($Found | Group-Object Group)) {
+        Write-Host ""
+        Write-GPD ("  " + $Group.Name) "Yellow"
+        foreach ($Item in $Group.Group) {
+            Write-GPD ("  {0,-4}" -f $Item.Icon) "Cyan" -NoNewline
+            Write-GPD ("{0,-21}" -f $Item.Name) "White" -NoNewline
             Write-GPD "[CLI] " "Green" -NoNewline
-            Write-GPD "$Output" "White"
+            Write-GPD $Item.Version "DarkGray"
         }
     }
+    if (-not $Found) { Write-GPD "  No known developer CLI tools detected in PATH." "DarkGray" }
 
     Write-Host ""
-    Write-GPD "  INSTALLED IDE / EDITORS" "Yellow"
-    $IDEs = @(
-        @{ Name = "Visual Studio Code"; Commands = @("code"); Paths = @("$env:LOCALAPPDATA\Programs\Microsoft VS Code", "$env:ProgramFiles\Microsoft VS Code") ; Tag = "[vscode]" },
-        @{ Name = "WebStorm"; Commands = @("webstorm"); Paths = @("$env:LOCALAPPDATA\Programs\WebStorm", "$env:ProgramFiles\JetBrains\WebStorm*"); Tag = "[webstorm]" },
-        @{ Name = "PyCharm"; Commands = @("pycharm"); Paths = @("$env:LOCALAPPDATA\Programs\PyCharm", "$env:ProgramFiles\JetBrains\PyCharm*"); Tag = "[pycharm]" },
-        @{ Name = "IntelliJ IDEA"; Commands = @("idea"); Paths = @("$env:LOCALAPPDATA\Programs\IntelliJ IDEA", "$env:ProgramFiles\JetBrains\IntelliJ IDEA*"); Tag = "[idea]" },
-        @{ Name = "GoLand"; Commands = @("goland"); Paths = @("$env:LOCALAPPDATA\Programs\GoLand", "$env:ProgramFiles\JetBrains\GoLand*"); Tag = "[goland]" },
-        @{ Name = "CLion"; Commands = @("clion"); Paths = @("$env:LOCALAPPDATA\Programs\CLion", "$env:ProgramFiles\JetBrains\CLion*"); Tag = "[clion]" },
-        @{ Name = "PhpStorm"; Commands = @("phpstorm"); Paths = @("$env:LOCALAPPDATA\Programs\PhpStorm", "$env:ProgramFiles\JetBrains\PhpStorm*"); Tag = "[phpstorm]" },
-        @{ Name = "Rider"; Commands = @("rider"); Paths = @("$env:LOCALAPPDATA\Programs\Rider", "$env:ProgramFiles\JetBrains\Rider*"); Tag = "[rider]" },
-        @{ Name = "Visual Studio"; Commands = @("devenv"); Paths = @("$env:ProgramFiles\Microsoft Visual Studio", "${env:ProgramFiles(x86)}\Microsoft Visual Studio"); Tag = "[vs]" }
-    )
-
-    foreach ($IDE in $IDEs) {
-        $Installed = $false
-        foreach ($Path in $IDE.Paths) {
-            if (Test-Path $Path) { $Installed = $true; break }
-        }
-        $Cli = $false
-        foreach ($Command in $IDE.Commands) {
-            if (Get-GPDCommand $Command) { $Cli = $true }
-        }
-
-        if ($Installed -or $Cli) {
-            Write-GPD ("  {0,-12}" -f $IDE.Tag) "Yellow" -NoNewline
-            Write-GPD ("{0,-25}" -f $IDE.Name) "White" -NoNewline
-            if ($Cli) {
-                Write-GPD "[CLI]" "Green"
-            } else {
-                Write-GPD "[APP]" "DarkGray"
-            }
+    Write-GPD "  INSTALLED IDEs & EDITORS" "Yellow"
+    $Apps = @(Get-GPDInstalledApps)
+    $IDEList = @'
+Visual Studio Code|Visual Studio Code|💙|code
+Visual Studio|Visual Studio|🟪|devenv
+WebStorm|WebStorm|🌐|webstorm
+PyCharm|PyCharm|🐍|pycharm
+IntelliJ IDEA|IntelliJ IDEA|💡|idea
+GoLand|GoLand|🐹|goland
+CLion|CLion|⚙️|clion
+PhpStorm|PhpStorm|🐘|phpstorm
+Rider|Rider|🏍️|rider
+RubyMine|RubyMine|💎|rubymine
+DataGrip|DataGrip|🗄️|datagrip
+DataSpell|DataSpell|📊|dataspell
+Fleet|Fleet|🚀|fleet
+Android Studio|Android Studio|🤖|studio
+Cursor|Cursor|🖱️|cursor
+VSCodium|VSCodium|🧩|codium
+Sublime Text|Sublime Text|🟧|subl
+Notepad\+\+|Notepad++|📝|notepad++
+'@
+    $Seen = @{}
+    foreach ($Line in ($IDEList -split "`r?`n")) {
+        if (-not $Line.Trim()) { continue }
+        $P = $Line -split "\|",4
+        $App = $Apps | Where-Object { $_.Name -match $P[0] } | Select-Object -First 1
+        $HasCLI = [bool](Get-GPDCommand $P[3])
+        if ($App -or $HasCLI) {
+            $Seen[$P[1]] = $true
+            Write-GPD ("  {0,-4}" -f $P[2]) "Cyan" -NoNewline
+            Write-GPD ("{0,-24}" -f $P[1]) "White" -NoNewline
+            if ($HasCLI) { Write-GPD "[CLI] " "Green" -NoNewline } else { Write-GPD "[APP] " "Yellow" -NoNewline }
+            if ($App -and $App.Version) { Write-GPD $App.Version "DarkGray" } else { Write-GPD "detected" "DarkGray" }
         }
     }
+    if ($Seen.Count -eq 0) { Write-GPD "  No known IDEs/editors detected." "DarkGray" }
 }
 
 function Show-GPDInstalledApps {
@@ -572,7 +642,7 @@ function Show-GPDInstalledApps {
     Write-GPD "  [CLI] = command available in this terminal; [APP] = installed desktop application only." "DarkGray"
     Write-GPD "  Showing first 35 entries. Use 'german apps -all' for the full list." "DarkGray"
 
-    $Shown = if ($script:GPDShowAllApps) { $Apps } else { $Apps | Select-Object -First 35 }
+    $Shown = $Apps
     foreach ($App in $Shown) {
         $Name = $App.Name
         $Version = if ($App.Version) { $App.Version } else { "version unknown" }
@@ -816,7 +886,7 @@ function Show-GPD {
     Write-GPD "  |  READY" "Green"
     Write-GPD "  Type " "DarkGray" -NoNewline
     Write-GPD "help-gpd" "White" -NoNewline
-    Write-GPD " for commands." "DarkGray"
+    Write-GPD " for commands. Use fl to redraw this dashboard." "DarkGray"
     Write-Host ""
 }
 
