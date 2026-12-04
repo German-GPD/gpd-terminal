@@ -358,16 +358,6 @@ function Show-GPDDisks {
 
     Write-GPDTitle "▰" "STORAGE DEVICES" "Cyan"
 
-    if ($MemoryArrays) { Write-GPDItem "[RAM]" "Memory slots" "$($MemoryModules.Count) installed / $($MemoryArrays[0].MemoryDevices) supported" }
-    foreach ($Module in $MemoryModules) {
-        $Capacity = [Math]::Round($Module.Capacity / 1GB, 1)
-        Write-GPDItem "[RAM]" "Memory module" "$Capacity GB — $($Module.Manufacturer) $($Module.Speed) MHz"
-    }
-    if ($CPUInfo) {
-        Write-GPDItem "[CPU]" "L2 cache" "$($CPUInfo.L2CacheSize) KB"
-        Write-GPDItem "[CPU]" "L3 cache" "$($CPUInfo.L3CacheSize) KB"
-    }
-
     foreach ($Disk in $Disks) {
         $Total = [double]$Disk.Size / 1GB
         $Free = [double]$Disk.FreeSpace / 1GB
@@ -635,6 +625,16 @@ function Show-GPDExtraHardware {
         Write-GPDItem "[SYS]" "System type" $Computer.SystemType
         Write-GPDItem "[SYS]" "Domain" $Computer.Domain
         Write-GPDItem "[SYS]" "Workgroup" $Computer.Workgroup
+    }
+
+    if ($MemoryArrays) { Write-GPDItem "[RAM]" "Memory slots" "$($MemoryModules.Count) installed / $($MemoryArrays[0].MemoryDevices) supported" }
+    foreach ($Module in $MemoryModules) {
+        $Capacity = [Math]::Round($Module.Capacity / 1GB, 1)
+        Write-GPDItem "[RAM]" "Memory module" "$Capacity GB — $($Module.Manufacturer) $($Module.Speed) MHz"
+    }
+    if ($CPUInfo) {
+        Write-GPDItem "[CPU]" "L2 cache" "$($CPUInfo.L2CacheSize) KB"
+        Write-GPDItem "[CPU]" "L3 cache" "$($CPUInfo.L3CacheSize) KB"
     }
 
     foreach ($Disk in $Disks) {
