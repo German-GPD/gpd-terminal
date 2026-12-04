@@ -611,7 +611,7 @@ OpenSSL|openssl|🔐|SECURITY|version
         Write-Host ""
         Write-GPD ("  " + $Group.Name) "Yellow"
         foreach ($Item in $Group.Group) {
-            Write-GPD ("  {0,-4}" -f $Item.Icon) "Cyan" -NoNewline
+            Write-GPD ("  [{0}]" -f $Item.Icon) "Cyan" -NoNewline
             Write-GPD ("{0,-21}" -f $Item.Name) "White" -NoNewline
             Write-GPD "[CLI] " "Green" -NoNewline
             Write-GPD $Item.Version "DarkGray"
@@ -655,7 +655,7 @@ Notepad\+\+|Notepad++|📝|notepad++
         $HasCLI = [bool](Get-GPDCommand $P[3])
         if ($App -or $FolderHit -or $HasCLI) {
             $Seen[$P[1]] = $true
-            Write-GPD ("  {0,-4}" -f $P[2]) "Cyan" -NoNewline
+            Write-GPD ("  [{0}]" -f $P[2]) "Cyan" -NoNewline
             Write-GPD ("{0,-24}" -f $P[1]) "White" -NoNewline
             if ($HasCLI) { Write-GPD "[CLI] " "Green" -NoNewline } else { Write-GPD "[APP] " "Yellow" -NoNewline }
             if ($App -and $App.Version) { Write-GPD $App.Version "DarkGray" } elseif ($FolderHit) { Write-GPD "Toolbox / local install" "DarkGray" } else { Write-GPD "detected" "DarkGray" }
@@ -708,7 +708,7 @@ function Show-GPDProjectTech {
         Write-GPDTitle "🗂️" "TECHNOLOGIES IN CURRENT PROJECT" "Cyan"
         if ($Detected.Count -eq 0) { Write-GPD "  No known project technologies detected in this directory." "DarkGray" }
         foreach ($Item in $Detected) {
-            Write-GPD ("  {0,-4}" -f $Item.Icon) "Cyan" -NoNewline
+            Write-GPD ("  [{0}]" -f $Item.Icon) "Cyan" -NoNewline
             Write-GPD $Item.Name "White"
         }
     }
@@ -1053,7 +1053,7 @@ function publicip { Invoke-RestMethod "https://api.ipify.org"; Write-Host "" }
 function help-gpd {
     Write-Host ""
 
-    Write-GPD "  GERMAN-GPD TERMINAL 4.0" "Cyan"
+    Write-GPD "  GERMAN-GPD TERMINAL 4.1" "Cyan"
     Write-GPDLine
 
     Write-GPD "  SYSTEM" "Yellow"
