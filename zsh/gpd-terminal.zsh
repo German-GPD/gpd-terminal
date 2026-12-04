@@ -13,7 +13,7 @@ gpd_fetch(){
  [[ -z "$gpu" ]]&&gpu="$(system_profiler SPDisplaysDataType 2>/dev/null|awk -F': ' '/Chipset Model/{print $2;exit}')"
  [[ -z "$mem" ]]&&mem="$(sysctl -n hw.memsize 2>/dev/null|awk '{printf "%.1f GB",$1/1073741824}')"
  [[ -z "$up" ]]&&up="$(uptime 2>/dev/null|sed 's/.*up  *//;s/,.*//')"
- [[ -z "$ip" ]]&&ip="$(ip route get 1.1.1.1 2>/dev/null|awk '{for(i=1;i<=NF;i++)if($i=="src"){print $(i+1);exit}}')"
+ [[ -z "$ip" ]]&&ip="$(ip route get 1.1.1.1 2>/dev/null|awk '{for(i=1;i<=NF;i++)if($i=="src"){print $(i+1);exit}}')";[[ -z "$ip" ]]&&ip="$(ipconfig getifaddr en0 2>/dev/null)"
  print;print -P '%F{green}  GGGG   PPPP   DDDD\n  G      P   P  D   D\n  G GGG  PPPP   D   D\n  G  GG  P      D   D\n  GGGG   P      DDDD%f';print;print "  GERMAN-GPD TERMINAL  /  v$GPD_TERMINAL_VERSION";print "  =================================================="
  _gpd_section SYSTEM;_gpd_line "Operating system" "$os";_gpd_line Computer "$(hostname)";_gpd_line User "$(id -un)";_gpd_line Shell "Zsh $ZSH_VERSION";_gpd_line Kernel "$(uname -sr)";_gpd_line Architecture "$(uname -m)";_gpd_line Uptime "$up";_gpd_line "Working path" "$PWD"
  _gpd_section HARDWARE;_gpd_line CPU "${cpu:-Unavailable}";_gpd_line GPU "${gpu:-Unavailable}";_gpd_line Memory "${mem:-Unavailable}"
