@@ -5,7 +5,6 @@ color 0A
 doskey gpd=call "%~f0" $*
 doskey fetch=call "%~f0"
 doskey fl=dir /a
-doskey tree=call "%~f0" tree $*
 doskey cpu=powershell -NoProfile -Command "Get-CimInstance Win32_Processor ^| Format-List Name,NumberOfCores,NumberOfLogicalProcessors,LoadPercentage"
 doskey ram=powershell -NoProfile -Command "Get-CimInstance Win32_OperatingSystem ^| Select-Object TotalVisibleMemorySize,FreePhysicalMemory"
 doskey gpu=powershell -NoProfile -Command "Get-CimInstance Win32_VideoController ^| Format-Table Name,DriverVersion -AutoSize"
@@ -15,7 +14,6 @@ doskey dev=where git python python3 node npm dotnet rustc cargo go php java dock
 doskey proc=tasklist
 doskey gstatus=git status --short --branch
 doskey glog=git log -5 --oneline --decorate
-if /i "%~1"=="tree" goto TREE
 if /i "%~1"=="help" goto HELP
 for /f "delims=" %%A in ('ver') do set "GPD_VER=%%A"
 for /f "delims=" %%A in ('powershell -NoProfile -Command "(Get-CimInstance Win32_OperatingSystem).Caption" 2^>nul') do set "GPD_OS=%%A"
@@ -53,22 +51,8 @@ echo     IPv4              %GPD_IP%
 echo   [DEVELOPMENT]
 for %%T in (git python python3 node npm dotnet rustc cargo go php java docker code) do (where %%T >nul 2>nul && echo     %%T detected)
 echo   ==================================================
-echo   COMMAND: gpd tree [path] [depth]
+echo   COMMAND: gpd
 echo.
-endlocal
-exit /b
-:TREE
-set "GPD_PATH=%~2"
-if not defined GPD_PATH set "GPD_PATH=."
-set "GPD_DEPTH=%~3"
-if not defined GPD_DEPTH set "GPD_DEPTH=3"
-echo.
-echo   GERMAN-GPD TERMINAL / DIRECTORY TREE
-echo   Root: %GPD_PATH%  ^|  Depth: %GPD_DEPTH%
-echo   --------------------------------------------------
-powershell -NoProfile -Command "$root=$env:GPD_PATH; $max=[int]$env:GPD_DEPTH; Write-Output $root; function Walk($p,$level,$prefix){if($level -ge $max){return};$items=@(Get-ChildItem -LiteralPath $p -Force -ErrorAction SilentlyContinue | Sort-Object @{Expression={$_.PSIsContainer};Descending=$true},Name);for($i=0;$i -lt $items.Count;$i++){$last=$i -eq ($items.Count-1);$branch=if($last){'└── '}else{'├── '};Write-Output ($prefix+$branch+$items[$i].Name);if($items[$i].PSIsContainer -and -not ($items[$i].Attributes -band [IO.FileAttributes]::ReparsePoint)){$next=if($last){$prefix+'    '}else{$prefix+'│   '};Walk $items[$i].FullName ($level+1) $next}}};Walk $root 0 ''"
-echo.
-echo   Tip: use depth 3-5 for large folders. Example: tree C:\ 2
 endlocal
 exit /b
 :HELP
