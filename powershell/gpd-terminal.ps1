@@ -958,43 +958,6 @@ function mkcd {
 #  GERMAN COMMAND HUB
 # ================================================================
 
-function german {
-    param(
-        [Parameter(Position=0)][string]$Action = "help",
-        [Parameter(Position=1)][string]$Option
-    )
-
-    switch ($Action.ToLowerInvariant()) {
-        "help" {
-            Write-GPD "  GERMAN COMMAND HUB" "Cyan"
-            Write-GPD "  german speedtest  — интернет-тест скорости" "White"
-            Write-GPD "  german apps       — установленные программы" "White"
-            Write-GPD "  german apps -all  — полный список программ" "White"
-            Write-GPD "  german info       — полная панель ПК" "White"
-            Write-GPD "  german doctor     — быстрая проверка системы" "White"
-            Write-GPD "  german ip         — IP и сетевые интерфейсы" "White"
-            Write-GPD "  german ports      — открытые TCP-порты" "White"
-            Write-GPD "  german processes  — процессы по памяти" "White"
-            Write-GPD "  german battery    — состояние батареи" "White"
-        }
-        "speedtest" { Invoke-GPDSpeedtest }
-        "apps" {
-            $script:GPDShowAllApps = ($Option -eq "-all")
-            Show-GPDInstalledApps
-            $script:GPDShowAllApps = $false
-        }
-        "info" { Show-GPD }
-        "doctor" { Show-GPDSystemHealth }
-        "ip" { Show-GPDNetwork; Write-GPDItem "[IP]" "Public IP" ((Invoke-RestMethod "https://api.ipify.org" -TimeoutSec 8 -ErrorAction SilentlyContinue)) }
-        "ports" { Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Sort-Object LocalPort | Format-Table LocalAddress,LocalPort,OwningProcess -AutoSize }
-        "processes" { Show-GPDProcesses }
-        "battery" {
-            $Battery = Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue
-            if ($Battery) { $Battery | Format-List EstimatedChargeRemaining,BatteryStatus,Status } else { Write-GPD "No battery detected." "DarkGray" }
-        }
-        default { Write-GPD "Unknown action. Type: german help" "Yellow" }
-    }
-}
 
 function speedtest { Invoke-GPDSpeedtest }
 function apps { Show-GPDInstalledApps }
