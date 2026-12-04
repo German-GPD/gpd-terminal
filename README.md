@@ -81,7 +81,7 @@ PowerShell 4.1 расширяет панель и добавляет:
 - **INSTALLED APPS:** список программ из реестра Windows и пакетов Microsoft Store; `[CLI]` отмечает обнаруженную команду, доступную прямо из терминала.
 - **EXTRA HARDWARE:** физические диски, сетевые адаптеры и скорость соединения, MAC, батарея и файл подкачки.
 - **SYSTEM CHECK:** быстрая проверка Git, winget, интернета и служб Windows.
-- **GERMAN COMMAND HUB:** `german speedtest`, `german apps`, `german doctor`, `german ip`, `german ports`, `german processes`, `german battery`.
+- **FAST COMMANDS:** `fl` повторно выводит полную стартовую панель; `speedtest`, `apps`, `doctor`, `wifi`, `services`, `startup`, `envs`, `ports`, `flushdns` и другие команды.
 - **GIT:** текущая ветка и чистота рабочей папки.
 
 Speedtest использует установленный Ookla CLI, если он доступен; иначе запускает тест через Cloudflare. Результат зависит от маршрута, Wi-Fi и нагрузки сервера.
