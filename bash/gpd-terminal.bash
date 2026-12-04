@@ -23,28 +23,10 @@ gpd_fetch(){
  _gpd_section DEVELOPMENT
  for pair in "Git:git" "Python:python3" "Python:python" "Node.js:node" "npm:npm" "Rust:rustc" "Cargo:cargo" "Go:go" "PHP:php" "Java:java" "Docker:docker" "VS Code:code";do label="${pair%%:*}";bin="${pair#*:}";if _gpd_has "$bin";then ver="$("$bin" --version 2>&1|head -n1)";_gpd_line "$label" "$ver";fi;done
  if _gpd_has git&&git rev-parse --is-inside-work-tree >/dev/null 2>&1;then _gpd_section GIT;_gpd_line Branch "$(git branch --show-current)";if [[ -n "$(git status --porcelain)" ]];then _gpd_line "Working tree" "Changes detected";else _gpd_line "Working tree" Clean;fi;fi
- printf '  ==================================================\n  COMMANDS: fetch | fl | tree | cpu | ram | gpu | disk | net | dev | proc | gstatus | glog\n\n'
+ printf '  ==================================================\n  COMMANDS: fetch | fl | cpu | ram | gpu | disk | net | dev | proc | gstatus | glog\n\n'
 }
 fetch(){gpd_fetch;}
 fl(){ls -lah "$@";}
-tree(){
- local root="${1:-.}" depth="${2:-3}"
- if ! [[ "$depth" =~ ^[0-9]+$ ]]||((depth<1));then echo "Usage: tree [path] [depth>=1]";return 2;fi
- if [[ ! -d "$root" ]];then echo "Not a directory: $root";return 1;fi
- echo "$root";_gpd_tree_walk "$root" "" 0 "$depth"
-}
-_gpd_tree_walk(){
- local dir="$1" prefix="$2" level="$3" max="$4" path name
- ((level>=max))&&return
- local -a entries=()
- while IFS= read -r path;do entries+=("$path");done < <(find "$dir" -mindepth 1 -maxdepth 1 -print 2>/dev/null|LC_ALL=C sort)
- local i last
- for ((i=0;i<${#entries[@]};i++));do
-  path="${entries[$i]}";name="${path##*/}";last=0;((i==${#entries[@]}-1))&&last=1
-  if ((last));then printf '%s└── %s\n' "$prefix" "$name";else printf '%s├── %s\n' "$prefix" "$name";fi
-  if [[ -d "$path" && ! -L "$path" ]];then if ((last));then _gpd_tree_walk "$path" "$prefix    " $((level+1)) "$max";else _gpd_tree_walk "$path" "$prefix│   " $((level+1)) "$max";fi;fi
- done
-}
 cpu(){grep -m1 'model name' /proc/cpuinfo 2>/dev/null||sysctl -n machdep.cpu.brand_string 2>/dev/null;}
 ram(){free -h 2>/dev/null||sysctl -n hw.memsize 2>/dev/null;}
 gpu(){lspci 2>/dev/null|grep -Ei 'vga|3d|display'||system_profiler SPDisplaysDataType 2>/dev/null;}
