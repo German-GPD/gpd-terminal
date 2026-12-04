@@ -602,7 +602,7 @@ OpenSSL|openssl|󰌾|SECURITY|version
         if ($P[4]) {
             try {
                 $ToolArgs = $P[4] -split " "
-                $VersionOutput = @(& $Cmd.Source @ToolArgs 2>$null 2>$null)
+                $VersionOutput = @(& $Cmd.Source @ToolArgs 2>$null)
                 if ($VersionOutput.Count -gt 0) {
                     $Version = $VersionOutput[0].ToString().Trim()
                     if ($Version.Length -gt 46) { $Version = $Version.Substring(0,43) + "..." }
