@@ -630,7 +630,7 @@ OpenSSL|openssl|🔐|SECURITY|version
     $Apps = @(Get-GPDInstalledApps)
     $IDEList = @'
 Visual Studio Code|Visual Studio Code|💙|code
-Visual Studio|Visual Studio|🟪|devenv
+Visual Studio(?! Code)|Visual Studio|🟪|devenv
 WebStorm|WebStorm|🌐|webstorm
 PyCharm|PyCharm|🐍|pycharm
 IntelliJ IDEA|IntelliJ IDEA|💡|idea
