@@ -358,6 +358,16 @@ function Show-GPDDisks {
 
     Write-GPDTitle "▰" "STORAGE DEVICES" "Cyan"
 
+    if ($MemoryArrays) { Write-GPDItem "[RAM]" "Memory slots" "$($MemoryModules.Count) installed / $($MemoryArrays[0].MemoryDevices) supported" }
+    foreach ($Module in $MemoryModules) {
+        $Capacity = [Math]::Round($Module.Capacity / 1GB, 1)
+        Write-GPDItem "[RAM]" "Memory module" "$Capacity GB — $($Module.Manufacturer) $($Module.Speed) MHz"
+    }
+    if ($CPUInfo) {
+        Write-GPDItem "[CPU]" "L2 cache" "$($CPUInfo.L2CacheSize) KB"
+        Write-GPDItem "[CPU]" "L3 cache" "$($CPUInfo.L3CacheSize) KB"
+    }
+
     foreach ($Disk in $Disks) {
         $Total = [double]$Disk.Size / 1GB
         $Free = [double]$Disk.FreeSpace / 1GB
@@ -617,9 +627,12 @@ function Show-GPDExtraHardware {
     $Disks = Get-CimInstance Win32_DiskDrive -ErrorAction SilentlyContinue
     $Network = Get-NetAdapter -ErrorAction SilentlyContinue | Where-Object Status -eq "Up"
     $Battery = Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue
+    $MemoryArrays = Get-CimInstance Win32_PhysicalMemoryArray -ErrorAction SilentlyContinue
+    $MemoryModules = Get-CimInstance Win32_PhysicalMemory -ErrorAction SilentlyContinue
+    $CPUInfo = Get-CimInstance Win32_Processor -ErrorAction SilentlyContinue | Select-Object -First 1
 
     if ($Computer) {
-        Write-GPDItem "[RAM]" "Memory slots" "$($Computer.NumberOfLogicalProcessors) logical CPUs"
+        Write-GPDItem "[SYS]" "System type" $Computer.SystemType
         Write-GPDItem "[SYS]" "Domain" $Computer.Domain
         Write-GPDItem "[SYS]" "Workgroup" $Computer.Workgroup
     }
