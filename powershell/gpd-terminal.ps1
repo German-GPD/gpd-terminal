@@ -114,6 +114,12 @@ function Get-GPDCommand {
         Select-Object -First 1
 }
 
+function Get-GPDExecutable {
+    param([string]$Name)
+    Get-Command $Name -CommandType Application -ErrorAction SilentlyContinue |
+        Select-Object -First 1
+}
+
 function Get-GPDOS {
     Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
 }
@@ -592,7 +598,7 @@ OpenSSL|openssl|🔐|SECURITY|version
     foreach ($Line in ($Rows -split "`r?`n")) {
         if (-not $Line.Trim()) { continue }
         $P = $Line -split "\|",5
-        $Cmd = Get-GPDCommand $P[1]
+        $Cmd = Get-GPDExecutable $P[1]
         if (-not $Cmd) { continue }
         $Ver = "available"
         if ($P[4]) {
@@ -652,7 +658,7 @@ Notepad\+\+|Notepad++|📝|notepad++
         $P = $Line -split "\|",4
         $App = $Apps | Where-Object { $_.Name -match $P[0] } | Select-Object -First 1
         $FolderHit = $IDEFolders | Where-Object { $_.Name -match $P[0] } | Select-Object -First 1
-        $HasCLI = [bool](Get-GPDCommand $P[3])
+        $HasCLI = [bool](Get-GPDExecutable $P[3])
         if ($App -or $FolderHit -or $HasCLI) {
             $Seen[$P[1]] = $true
             Write-GPD ("  [{0}]" -f $P[2]) "Cyan" -NoNewline
@@ -830,10 +836,10 @@ function Show-GPDSystemHealth {
 function Invoke-GPDSpeedtest {
     Write-GPDTitle "[NET]" "GERMAN SPEEDTEST" "Cyan"
 
-    $Speedtest = Get-GPDCommand "speedtest"
+    $Speedtest = Get-GPDExecutable "speedtest"
     if ($Speedtest) {
         Write-GPD "  Using installed Speedtest CLI..." "DarkGray"
-        & speedtest
+        & $Speedtest.Source
         return
     }
 
