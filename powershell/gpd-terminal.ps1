@@ -531,7 +531,7 @@ function Show-GPDTools {
         @{ Name = "CLion"; Commands = @("clion"); Paths = @("$env:LOCALAPPDATA\Programs\CLion", "$env:ProgramFiles\JetBrains\CLion*"); Tag = "[clion]" },
         @{ Name = "PhpStorm"; Commands = @("phpstorm"); Paths = @("$env:LOCALAPPDATA\Programs\PhpStorm", "$env:ProgramFiles\JetBrains\PhpStorm*"); Tag = "[phpstorm]" },
         @{ Name = "Rider"; Commands = @("rider"); Paths = @("$env:LOCALAPPDATA\Programs\Rider", "$env:ProgramFiles\JetBrains\Rider*"); Tag = "[rider]" },
-        @{ Name = "Visual Studio"; Commands = @("devenv"); Paths = @("$env:ProgramFiles\Microsoft Visual Studio", "$env:ProgramFiles(x86)\Microsoft Visual Studio"); Tag = "[vs]" }
+        @{ Name = "Visual Studio"; Commands = @("devenv"); Paths = @("$env:ProgramFiles\Microsoft Visual Studio", "${env:ProgramFiles(x86)}\Microsoft Visual Studio"); Tag = "[vs]" }
     )
 
     foreach ($IDE in $IDEs) {
@@ -568,14 +568,25 @@ function Show-GPDInstalledApps {
         $Name = $App.Name
         $Version = if ($App.Version) { $App.Version } else { "version unknown" }
         $Command = $null
-
-        $Candidates = @(
-            ($Name -replace '[^a-zA-Z0-9]', ''),
-            ($Name -replace '\s.*$', '')
+        $KnownApps = @(
+            @{ Pattern = "Git"; Command = "git" },
+            @{ Pattern = "Python"; Command = "python" },
+            @{ Pattern = "Node.js|NodeJS"; Command = "node" },
+            @{ Pattern = "Visual Studio Code|VS Code"; Command = "code" },
+            @{ Pattern = "PowerShell 7"; Command = "pwsh" },
+            @{ Pattern = "Docker"; Command = "docker" },
+            @{ Pattern = "CMake"; Command = "cmake" },
+            @{ Pattern = "FFmpeg"; Command = "ffmpeg" },
+            @{ Pattern = "PHP"; Command = "php" },
+            @{ Pattern = "Go Programming Language|Golang"; Command = "go" },
+            @{ Pattern = "Rust"; Command = "rustc" },
+            @{ Pattern = "Java"; Command = "java" },
+            @{ Pattern = "7-Zip"; Command = "7z" },
+            @{ Pattern = "OpenSSH"; Command = "ssh" }
         )
-        foreach ($Candidate in $Candidates) {
-            if ($Candidate -and (Get-GPDCommand $Candidate)) {
-                $Command = $Candidate
+        foreach ($Known in $KnownApps) {
+            if ($Name -match $Known.Pattern -and (Get-GPDCommand $Known.Command)) {
+                $Command = $Known.Command
                 break
             }
         }
@@ -662,6 +673,13 @@ function Invoke-GPDSpeedtest {
         $Client = New-Object System.Net.Http.HttpClient($Handler)
         $Client.Timeout = [TimeSpan]::FromSeconds(60)
 
+        $PingWatch = [System.Diagnostics.Stopwatch]::StartNew()
+        $PingResponse = $Client.GetAsync("https://speed.cloudflare.com/__down?bytes=100000").GetAwaiter().GetResult()
+        $PingResponse.EnsureSuccessStatusCode()
+        $null = $PingResponse.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult()
+        $PingWatch.Stop()
+        $PingMs = $PingWatch.Elapsed.TotalMilliseconds
+
         $DownloadBytes = 25000000
         $DownloadURL = "https://speed.cloudflare.com/__down?bytes=$DownloadBytes"
         $Watch = [System.Diagnostics.Stopwatch]::StartNew()
@@ -684,7 +702,7 @@ function Invoke-GPDSpeedtest {
 
         Write-GPDItem "[DOWN]" "Download" ("{0:N2} Mbps" -f $DownloadMbps) "Green"
         Write-GPDItem "[UP]" "Upload" ("{0:N2} Mbps" -f $UploadMbps) "Green"
-        Write-GPDItem "[PING]" "Download test" "$([Math]::Round($Watch.Elapsed.TotalMilliseconds,0)) ms"
+        Write-GPDItem "[PING]" "Latency" ("{0:N0} ms" -f $PingMs)
         Write-GPD "  Test server: Cloudflare. Results depend on route, Wi-Fi and server load." "DarkGray"
     }
     catch {
