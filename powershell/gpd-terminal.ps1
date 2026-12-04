@@ -476,7 +476,16 @@ function Get-GPDInstalledApps {
             }
     }
 
-    $Apps | Sort-Object Name -Unique
+    $StoreApps = Get-AppxPackage -ErrorAction SilentlyContinue | ForEach-Object {
+        [PSCustomObject]@{
+            Name = $_.Name
+            Version = $_.Version.ToString()
+            Publisher = $_.Publisher
+            InstallDate = $null
+        }
+    }
+
+    @($Apps) + @($StoreApps) | Sort-Object Name -Unique
 }
 
 function Show-GPDTools {
@@ -670,7 +679,7 @@ function Invoke-GPDSpeedtest {
     Write-GPD "  Testing connection via Cloudflare endpoints..." "DarkGray"
     try {
         $Handler = New-Object System.Net.Http.HttpClientHandler
-        $Client = New-Object System.Net.Http.HttpClient($Handler)
+        $Client = [System.Net.Http.HttpClient]::new($Handler)
         $Client.Timeout = [TimeSpan]::FromSeconds(60)
 
         $PingWatch = [System.Diagnostics.Stopwatch]::StartNew()
@@ -693,7 +702,7 @@ function Invoke-GPDSpeedtest {
         $Payload = New-Object byte[] $UploadBytes
         $Random = New-Object System.Random
         $Random.NextBytes($Payload)
-        $Content = New-Object System.Net.Http.ByteArrayContent(,$Payload)
+        $Content = [System.Net.Http.ByteArrayContent]::new($Payload)
         $Watch.Restart()
         $UploadResponse = $Client.PostAsync("https://speed.cloudflare.com/__up", $Content).GetAwaiter().GetResult()
         $UploadResponse.EnsureSuccessStatusCode()
