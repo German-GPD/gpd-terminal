@@ -58,7 +58,6 @@ exit /b
 :HELP
 echo GPD CMD commands:
 echo   gpd                     Show system dashboard
-echo   gpd tree [path] [depth] Show folders and files
 echo   gpd-terminal.cmd help  Show this help
 endlocal
 exit /b
