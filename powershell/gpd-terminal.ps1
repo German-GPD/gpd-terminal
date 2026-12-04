@@ -1,16 +1,16 @@
 
 # ================================================================
-#  GERMAN-GPD TERMINAL 4.1
+#  GERMAN-GPD TERMINAL 4.2
 #  FASTFETCH INSPIRED | WINDOWS POWERSHELL 5.1+
 # ================================================================
 
 $Global:GPD = @{
-    Version = "4.1"
+    Version = "4.2"
     BarWidth = 20
     ShowStartup = $true
 }
 
-$Host.UI.RawUI.WindowTitle = "GERMAN-GPD TERMINAL 4.1"
+$Host.UI.RawUI.WindowTitle = "GERMAN-GPD TERMINAL 4.2"
 
 try {
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -161,7 +161,7 @@ function Show-GPDLogo {
     Write-Host ""
     Write-GPD "       G E R M A N - G P D" "White"
     Write-GPD "       TERMINAL ENVIRONMENT" "Cyan"
-    Write-GPD "       VERSION 4.1  |  POWERSHELL" "DarkGray"
+    Write-GPD "       VERSION 4.2  |  POWERSHELL" "DarkGray"
     Write-Host ""
 }
 
@@ -594,37 +594,45 @@ Racket|racket|🐸|LANG|--version
 GHCup|ghcup|λ|LANG|--version
 OpenSSL|openssl|🔐|SECURITY|version
 '@
-    $Found = @()
+    $Groups = @{}
+    $Counts = @{Found=0;Missing=0;Failed=0}
     foreach ($Line in ($Rows -split "`r?`n")) {
         if (-not $Line.Trim()) { continue }
         $P = $Line -split "\|",5
         $Cmd = Get-GPDExecutable $P[1]
-        if (-not $Cmd) { continue }
-        $Ver = "available"
-        if ($P[4]) {
-            try {
-                $ToolArgs = $P[4] -split " "
-                $VersionLines = @(& $P[1] @ToolArgs 2>&1 | Select-Object -First 1)
-                if ($VersionLines.Count) {
-                    $Ver = $VersionLines[0].ToString().Trim()
-                    if ($Ver.Length -gt 54) { $Ver = $Ver.Substring(0,51) + "..." }
-                }
-            } catch {}
+        $Status = "Missing"; $Version = "not installed"
+        if ($Cmd) {
+            $Status = "OK"; $Version = "installed"
+            if ($P[4]) {
+                try {
+                    $ToolArgs = $P[4] -split " "
+                    $VersionLines = @(& $P[1] @ToolArgs 2>&1 | Select-Object -First 1)
+                    if ($LASTEXITCODE -ne 0 -and $null -ne $LASTEXITCODE) { $Status="Failed"; $Version="command returned an error" }
+                    elseif ($VersionLines.Count) { $Version=$VersionLines[0].ToString().Trim(); if ($Version.Length -gt 46) { $Version=$Version.Substring(0,43)+"..." } }
+                    else { $Status="Old"; $Version="version unavailable" }
+                } catch { $Status="Failed"; $Version="version check failed" }
+            } else { $Status="Old"; $Version="installed; version check unavailable" }
         }
-        $Found += [PSCustomObject]@{Name=$P[0];Command=$P[1];Icon=$P[2];Group=$P[3];Version=$Ver}
+        if ($Status -eq "Missing") { $Counts.Missing++ } else { $Counts.Found++ }
+        if ($Status -eq "Failed") { $Counts.Failed++ }
+        if (-not $Groups.ContainsKey($P[3])) { $Groups[$P[3]]=@() }
+        $Groups[$P[3]] += [PSCustomObject]@{Name=$P[0];Command=$P[1];Icon=$P[2];Group=$P[3];Version=$Version;Status=$Status}
     }
-    foreach ($Group in ($Found | Group-Object Group)) {
-        Write-Host ""
-        Write-GPD ("  " + $Group.Name) "Yellow"
-        foreach ($Item in $Group.Group) {
-            Write-GPD ("  [{0}]" -f $Item.Icon) "Cyan" -NoNewline
+    Write-GPDItem "●" "Detected" "$($Counts.Found)" "Green"
+    Write-GPDItem "○" "Optional missing" "$($Counts.Missing)" "DarkGray"
+    Write-GPDItem "●" "Errors" "$($Counts.Failed)" "Red"
+    foreach ($GroupName in @("LANG","COMP","PKG","WEB","BUILD","CONTAINER","DEVOPS","CLOUD","DATABASE","ANDROID","MEDIA","VCS","EDITOR","SHELL","PACKAGE","NETWORK","SECURITY","SDK")) {
+        if (-not $Groups.ContainsKey($GroupName)) { continue }
+        Write-Host ""; Write-GPD ("  "+$GroupName) "Yellow"
+        foreach ($Item in $Groups[$GroupName]) {
+            $Color = switch ($Item.Status) { "OK" {"Green"} "Old" {"Yellow"} "Failed" {"Red"} default {"DarkGray"} }
+            $Dot = if ($Item.Status -eq "Missing") { "○" } else { "●" }
+            Write-GPD ("  {0} " -f $Item.Icon) "Cyan" -NoNewline
             Write-GPD ("{0,-21}" -f $Item.Name) "White" -NoNewline
-            Write-GPD "[CLI] " "Green" -NoNewline
-            Write-GPD $Item.Version "DarkGray"
+            Write-GPD ($Dot+" ") $Color -NoNewline
+            if ($Item.Status -eq "Missing") { Write-GPD "not installed · optional" "DarkGray" } else { Write-GPD $Item.Version $Color }
         }
     }
-    if (-not $Found) { Write-GPD "  No known developer CLI tools detected in PATH." "DarkGray" }
-
     Write-Host ""
     Write-GPD "  INSTALLED IDEs & EDITORS" "Yellow"
     $Apps = @(Get-GPDInstalledApps)
@@ -967,7 +975,7 @@ function Show-GPD {
 
     Write-Host ""
     Write-GPDLine
-    Write-GPD "  GERMAN-GPD TERMINAL 4.1" "Cyan" -NoNewline
+    Write-GPD "  GERMAN-GPD TERMINAL 4.2" "Cyan" -NoNewline
     Write-GPD "  |  READY" "Green"
     Write-GPD "  Type " "DarkGray" -NoNewline
     Write-GPD "help-gpd" "White" -NoNewline
@@ -1059,7 +1067,7 @@ function publicip { Invoke-RestMethod "https://api.ipify.org"; Write-Host "" }
 function help-gpd {
     Write-Host ""
 
-    Write-GPD "  GERMAN-GPD TERMINAL 4.1" "Cyan"
+    Write-GPD "  GERMAN-GPD TERMINAL 4.2" "Cyan"
     Write-GPDLine
 
     Write-GPD "  SYSTEM" "Yellow"
