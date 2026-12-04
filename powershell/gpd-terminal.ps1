@@ -497,7 +497,11 @@ function Get-GPDInstalledApps {
 
 function Show-GPDTools {
     Write-GPDTitle "⌘" "LANGUAGES, RUNTIMES & DEVELOPER TOOLS" "Green"
-    Write-GPD "  ● available   ● outdated / version unknown   ● error   ○ not installed" "DarkGray"
+    Write-GPD "  " "White" -NoNewline
+    Write-GPD "● " "Green" -NoNewline; Write-GPD "available   " "DarkGray" -NoNewline
+    Write-GPD "● " "Yellow" -NoNewline; Write-GPD "outdated / version unknown   " "DarkGray" -NoNewline
+    Write-GPD "● " "Red" -NoNewline; Write-GPD "error   " "DarkGray" -NoNewline
+    Write-GPD "○ " "DarkGray" -NoNewline; Write-GPD "not installed" "DarkGray"
     $Rows = @'
 Git|git||VCS|--version
 GitHub CLI|gh|GH|VCS|--version
