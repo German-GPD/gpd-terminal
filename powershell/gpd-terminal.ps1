@@ -499,100 +499,100 @@ function Show-GPDTools {
     Write-GPDTitle "🧰" "LANGUAGES, RUNTIMES & DEVELOPER TOOLS" "Green"
     Write-GPD "  [CLI] = executable detected in PATH; version check is best-effort." "DarkGray"
     $Rows = @'
-Git|git|🌿|VCS|--version
-GitHub CLI|gh|🐙|VCS|--version
-Python|python|🐍|LANG|--version
-Python Launcher|py|🐍|LANG|--version
-Pip|pip|📦|PKG|--version
-Node.js|node|🟩|LANG|--version
-NPM|npm|📦|PKG|--version
-NPX|npx|📦|PKG|--version
-PNPM|pnpm|📦|PKG|--version
-Yarn|yarn|🧶|PKG|--version
-Bun|bun|🥟|LANG|--version
-Deno|deno|🦕|LANG|--version
-TypeScript|tsc|🔷|LANG|--version
-Vite|vite|⚡|WEB|--version
-Java|java|☕|LANG|-version
-Java Compiler|javac|☕|COMP|-version
-Maven|mvn|🪶|BUILD|--version
-Gradle|gradle|🐘|BUILD|--version
-.NET SDK|dotnet|🔷|LANG|--version
-C# Compiler|csc|🔷|COMP|
-GCC|gcc|⚙️|COMP|--version
-G++|g++|⚙️|COMP|--version
-Clang|clang|⚙️|COMP|--version
-MSVC|cl|🪟|COMP|
-MSBuild|msbuild|🛠️|BUILD|-version
-CMake|cmake|🔧|BUILD|--version
-Ninja|ninja|🥷|BUILD|--version
-Make|make|🛠️|BUILD|--version
-Go|go|🐹|LANG|version
-Rust|rustc|🦀|LANG|--version
-Cargo|cargo|📦|PKG|--version
-PHP|php|🐘|LANG|--version
-Composer|composer|🎼|PKG|--version
-Ruby|ruby|💎|LANG|--version
-Gem|gem|💎|PKG|--version
-Kotlin|kotlinc|🟣|LANG|-version
-Swift|swift|🐦|LANG|--version
-Dart|dart|🎯|LANG|--version
-Flutter|flutter|🦋|SDK|--version
-Lua|lua|🌙|LANG|-v
-Perl|perl|🐪|LANG|-v
-R|Rscript|📊|LANG|--version
-Scala|scala|🔴|LANG|--version
+Git|git||VCS|--version
+GitHub CLI|gh||VCS|--version
+Python|python||LANG|--version
+Python Launcher|py||LANG|--version
+Pip|pip|󰏗|PKG|--version
+Node.js|node||LANG|--version
+NPM|npm|󰏗|PKG|--version
+NPX|npx|󰏗|PKG|--version
+PNPM|pnpm|󰏗|PKG|--version
+Yarn|yarn||PKG|--version
+Bun|bun||LANG|--version
+Deno|deno||LANG|--version
+TypeScript|tsc||LANG|--version
+Vite|vite|󰛨|WEB|--version
+Java|java||LANG|-version
+Java Compiler|javac||COMP|-version
+Maven|mvn||BUILD|--version
+Gradle|gradle||BUILD|--version
+.NET SDK|dotnet||LANG|--version
+C# Compiler|csc||COMP|
+GCC|gcc||COMP|--version
+G++|g++||COMP|--version
+Clang|clang||COMP|--version
+MSVC|cl||COMP|
+MSBuild|msbuild|󰛨|BUILD|-version
+CMake|cmake|󰛨|BUILD|--version
+Ninja|ninja|󰛨|BUILD|--version
+Make|make|󰛨|BUILD|--version
+Go|go||LANG|version
+Rust|rustc||LANG|--version
+Cargo|cargo|󰏗|PKG|--version
+PHP|php||LANG|--version
+Composer|composer|󰐊|PKG|--version
+Ruby|ruby||LANG|--version
+Gem|gem||PKG|--version
+Kotlin|kotlinc||LANG|-version
+Swift|swift||LANG|--version
+Dart|dart||LANG|--version
+Flutter|flutter||SDK|--version
+Lua|lua||LANG|-v
+Perl|perl||LANG|-v
+R|Rscript|󰃬|LANG|--version
+Scala|scala|󰘧|LANG|--version
 Haskell|ghc|λ|LANG|--version
-Elixir|elixir|💧|LANG|--version
-Erlang|erl|📡|LANG|-version
-PowerShell 7|pwsh|💠|SHELL|--version
-Docker|docker|🐳|CONTAINER|--version
-Podman|podman|🦭|CONTAINER|--version
-Kubernetes|kubectl|☸️|DEVOPS|version --client
-Helm|helm|⎈|DEVOPS|version --short
-Terraform|terraform|🏗️|DEVOPS|--version
-Ansible|ansible|🅰️|DEVOPS|--version
-AWS CLI|aws|☁️|CLOUD|--version
-Azure CLI|az|☁️|CLOUD|--version
-Google Cloud|gcloud|☁️|CLOUD|version
-PostgreSQL|psql|🐘|DATABASE|--version
-MySQL|mysql|🐬|DATABASE|--version
-SQLite|sqlite3|🗃️|DATABASE|--version
-MongoDB Shell|mongosh|🍃|DATABASE|--version
-Redis CLI|redis-cli|🔴|DATABASE|--version
-FFmpeg|ffmpeg|🎞️|MEDIA|-version
-ADB|adb|📱|ANDROID|version
-Winget|winget|📥|PACKAGE|--version
-Chocolatey|choco|🍫|PACKAGE|--version
-Scoop|scoop|🥄|PACKAGE|--version
-VS Code CLI|code|💙|EDITOR|--version
-Cursor CLI|cursor|🖱️|EDITOR|--version
-CURL|curl|🌐|NETWORK|--version
-Wget|wget|🌐|NETWORK|--version
-Sass|sass|🎨|WEB|--version
-Less|lessc|🎨|WEB|--version
-Angular CLI|ng|🅰️|WEB|version
-Vue CLI|vue|💚|WEB|--version
-Nest CLI|nest|🪺|WEB|--version
+Elixir|elixir||LANG|--version
+Erlang|erl|󰖟|LANG|-version
+PowerShell 7|pwsh||SHELL|--version
+Docker|docker||CONTAINER|--version
+Podman|podman|󰡨|CONTAINER|--version
+Kubernetes|kubectl|󱃾|DEVOPS|version --client
+Helm|helm|󱃾|DEVOPS|version --short
+Terraform|terraform|󰛨|DEVOPS|--version
+Ansible|ansible|󰘦|DEVOPS|--version
+AWS CLI|aws|󰅟|CLOUD|--version
+Azure CLI|az|󰅟|CLOUD|--version
+Google Cloud|gcloud|󰅟|CLOUD|version
+PostgreSQL|psql||DATABASE|--version
+MySQL|mysql|󰆼|DATABASE|--version
+SQLite|sqlite3|󰆼|DATABASE|--version
+MongoDB Shell|mongosh|󰈸|DATABASE|--version
+Redis CLI|redis-cli|󰘧|DATABASE|--version
+FFmpeg|ffmpeg|󰈸|MEDIA|-version
+ADB|adb|󰀲|ANDROID|version
+Winget|winget|󰏗|PACKAGE|--version
+Chocolatey|choco|󰏗|PACKAGE|--version
+Scoop|scoop|󰏗|PACKAGE|--version
+VS Code CLI|code|󰨞|EDITOR|--version
+Cursor CLI|cursor|󰍽|EDITOR|--version
+CURL|curl|󰖟|NETWORK|--version
+Wget|wget|󰖟|NETWORK|--version
+Sass|sass|󰏘|WEB|--version
+Less|lessc|󰏘|WEB|--version
+Angular CLI|ng|󰘦|WEB|version
+Vue CLI|vue|󰐀|WEB|--version
+Nest CLI|nest|󰐀|WEB|--version
 Next.js CLI|next|▲|WEB|--version
-Astro|astro|🚀|WEB|--version
-Webpack|webpack|📦|WEB|--version
-ESLint|eslint|🔍|WEB|--version
-Prettier|prettier|✨|WEB|--version
-Tailwind CSS|tailwindcss|🌬️|WEB|--help
+Astro|astro|󰓅|WEB|--version
+Webpack|webpack|󰏗|WEB|--version
+ESLint|eslint|󰍉|WEB|--version
+Prettier|prettier|󰏘|WEB|--version
+Tailwind CSS|tailwindcss|󰖙|WEB|--help
 Vercel CLI|vercel|▲|WEB|--version
-Netlify CLI|netlify|🌐|WEB|--version
-Bazel|bazel|🧱|BUILD|--version
-Meson|meson|🏗️|BUILD|--version
-Ant|ant|🐜|BUILD|-version
-SBT|sbt|🔴|BUILD|--version
+Netlify CLI|netlify|󰖟|WEB|--version
+Bazel|bazel|󰛨|BUILD|--version
+Meson|meson|󰛨|BUILD|--version
+Ant|ant|󰛨|BUILD|-version
+SBT|sbt|󰘧|BUILD|--version
 Cabal|cabal|λ|BUILD|--version
 Stack|stack|λ|BUILD|--version
-Mix|mix|💧|BUILD|--version
+Mix|mix||BUILD|--version
 Julia|julia|🔺|LANG|--version
-Racket|racket|🐸|LANG|--version
+Racket|racket|󰐀|LANG|--version
 GHCup|ghcup|λ|LANG|--version
-OpenSSL|openssl|🔐|SECURITY|version
+OpenSSL|openssl|󰌾|SECURITY|version
 '@
     $Groups = @{}
     $Counts = @{Found=0;Missing=0;Failed=0}
@@ -637,45 +637,67 @@ OpenSSL|openssl|🔐|SECURITY|version
     Write-GPD "  INSTALLED IDEs & EDITORS" "Yellow"
     $Apps = @(Get-GPDInstalledApps)
     $IDEList = @'
-Visual Studio Code|Visual Studio Code|💙|code
-Visual Studio(?! Code)|Visual Studio|🟪|devenv
-WebStorm|WebStorm|🌐|webstorm
-PyCharm|PyCharm|🐍|pycharm
-IntelliJ IDEA|IntelliJ IDEA|💡|idea
-GoLand|GoLand|🐹|goland
-CLion|CLion|⚙️|clion
-PhpStorm|PhpStorm|🐘|phpstorm
-Rider|Rider|🏍️|rider
-RubyMine|RubyMine|💎|rubymine
-DataGrip|DataGrip|🗄️|datagrip
-DataSpell|DataSpell|📊|dataspell
-Fleet|Fleet|🚀|fleet
-Android Studio|Android Studio|🤖|studio
-Cursor|Cursor|🖱️|cursor
-VSCodium|VSCodium|🧩|codium
+Visual Studio Code|Visual Studio Code|󰨞|code
+Visual Studio(?! Code)|Visual Studio|󰊠|devenv
+WebStorm|WebStorm|󰖟|webstorm
+PyCharm|PyCharm||pycharm
+IntelliJ IDEA|IntelliJ IDEA|󰌵|idea
+GoLand|GoLand||goland
+CLion|CLion||clion
+PhpStorm|PhpStorm||phpstorm
+Rider|Rider|󰏲|rider
+RubyMine|RubyMine||rubymine
+DataGrip|DataGrip|󰆼|datagrip
+DataSpell|DataSpell|󰃬|dataspell
+Fleet|Fleet|󰓅|fleet
+Android Studio|Android Studio|󰚩|studio
+Cursor|Cursor|󰍽|cursor
+VSCodium|VSCodium|󰐱|codium
 Sublime Text|Sublime Text|🟧|subl
-Notepad\+\+|Notepad++|📝|notepad++
+Notepad\+\+|Notepad++|󰈙|notepad++
 '@
-    $Seen = @{}
+    $Apps = @(Get-GPDInstalledApps)
+    $IDEList = @'
+Visual Studio Code|Visual Studio Code|󰨞|code|Microsoft.VisualStudioCode
+Visual Studio(?! Code)|Visual Studio||devenv|Microsoft.VisualStudio.2022.Community
+WebStorm|WebStorm|󰖟|webstorm|JetBrains.WebStorm
+PyCharm|PyCharm||pycharm|JetBrains.PyCharm
+IntelliJ IDEA|IntelliJ IDEA||idea|JetBrains.IntelliJIDEA.Ultimate
+GoLand|GoLand||goland|JetBrains.GoLand
+CLion|CLion||clion|JetBrains.CLion
+PhpStorm|PhpStorm||phpstorm|JetBrains.PhpStorm
+Rider|Rider|󰏲|rider|JetBrains.Rider
+RubyMine|RubyMine||rubymine|JetBrains.RubyMine
+DataGrip|DataGrip|󰆼|datagrip|JetBrains.DataGrip
+DataSpell|DataSpell|󰃬|dataspell|JetBrains.DataSpell
+Fleet|Fleet|󰓅|fleet|JetBrains.Fleet
+Android Studio|Android Studio|󰚩|studio|Google.AndroidStudio
+Cursor|Cursor|󰍽|cursor|Anysphere.Cursor
+VSCodium|VSCodium|󰐱|codium|VSCodium.VSCodium
+Sublime Text|Sublime Text|󰅖|subl|SublimeHQ.SublimeText.4
+Notepad\+\+|Notepad++|󰈙|notepad++|Notepad++.Notepad++
+'@
     $IDEFolders = @()
-    foreach ($Root in @("$env:LOCALAPPDATA\\JetBrains\\Toolbox\\apps", "$env:LOCALAPPDATA\\Programs", "$env:ProgramFiles\\JetBrains")) {
+    foreach ($Root in @("$env:LOCALAPPDATA\JetBrains\Toolbox\apps", "$env:LOCALAPPDATA\Programs", "$env:ProgramFiles\JetBrains")) {
         if (Test-Path $Root) { $IDEFolders += @(Get-ChildItem -Path $Root -Directory -ErrorAction SilentlyContinue) }
     }
     foreach ($Line in ($IDEList -split "`r?`n")) {
         if (-not $Line.Trim()) { continue }
-        $P = $Line -split "\|",4
+        $P = $Line -split "\|",5
         $App = $Apps | Where-Object { $_.Name -match $P[0] } | Select-Object -First 1
         $FolderHit = $IDEFolders | Where-Object { $_.Name -match $P[0] } | Select-Object -First 1
         $HasCLI = [bool](Get-GPDExecutable $P[3])
-        if ($App -or $FolderHit -or $HasCLI) {
-            $Seen[$P[1]] = $true
-            Write-GPD ("  [{0}]" -f $P[2]) "Cyan" -NoNewline
-            Write-GPD ("{0,-24}" -f $P[1]) "White" -NoNewline
-            if ($HasCLI) { Write-GPD "[CLI] " "Green" -NoNewline } else { Write-GPD "[APP] " "Yellow" -NoNewline }
-            if ($App -and $App.Version) { Write-GPD $App.Version "DarkGray" } elseif ($FolderHit) { Write-GPD "Toolbox / local install" "DarkGray" } else { Write-GPD "detected" "DarkGray" }
-        }
+        $Installed = [bool]($App -or $FolderHit)
+        $Color = if ($Installed) { "Green" } elseif ($HasCLI) { "Yellow" } else { "DarkGray" }
+        $Dot = if ($Installed -or $HasCLI) { "●" } else { "○" }
+        Write-GPD ("  "+$P[2]+" ") "Cyan" -NoNewline
+        Write-GPD ("{0,-24}" -f $P[1]) "White" -NoNewline
+        Write-GPD ($Dot+" ") $Color -NoNewline
+        if ($App -and $App.Version) { Write-GPD $App.Version "DarkGray" }
+        elseif ($FolderHit) { Write-GPD "local installation" "DarkGray" }
+        elseif ($HasCLI) { Write-GPD "CLI detected · app location unknown" "Yellow" }
+        else { Write-GPD ("not installed · winget install --id "+$P[4]+" -e") "DarkGray" }
     }
-    if ($Seen.Count -eq 0) { Write-GPD "  No known IDEs/editors detected." "DarkGray" }
 }
 
 
@@ -684,29 +706,29 @@ function Show-GPDProjectTech {
     $Dirs = @(Get-ChildItem -Force -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name)
     $Detected = @()
     $Checks = @(
-        @{Name="HTML";Icon="🌐";Files=@("*.html","*.htm")},
-        @{Name="CSS";Icon="🎨";Files=@("*.css")},
-        @{Name="Sass / SCSS";Icon="🎨";Files=@("*.scss","*.sass")},
+        @{Name="HTML";Icon="󰖟";Files=@("*.html","*.htm")},
+        @{Name="CSS";Icon="󰏘";Files=@("*.css")},
+        @{Name="Sass / SCSS";Icon="󰏘";Files=@("*.scss","*.sass")},
         @{Name="JavaScript";Icon="🟨";Files=@("*.js","*.mjs","*.cjs")},
-        @{Name="TypeScript";Icon="🔷";Files=@("*.ts","*.tsx")},
+        @{Name="TypeScript";Icon="";Files=@("*.ts","*.tsx")},
         @{Name="React";Icon="⚛️";Files=@("*.jsx","*.tsx")},
-        @{Name="Vue";Icon="💚";Files=@("*.vue")},
+        @{Name="Vue";Icon="󰐀";Files=@("*.vue")},
         @{Name="Svelte";Icon="🧡";Files=@("*.svelte")},
-        @{Name="Angular";Icon="🅰️";Files=@("angular.json")},
-        @{Name="Python";Icon="🐍";Files=@("*.py","pyproject.toml","requirements.txt")},
-        @{Name="Java";Icon="☕";Files=@("*.java","pom.xml")},
-        @{Name="Kotlin";Icon="🟣";Files=@("*.kt","*.kts")},
-        @{Name="C / C++";Icon="⚙️";Files=@("*.c","*.cpp","*.h","*.hpp")},
-        @{Name="C# / .NET";Icon="🔷";Files=@("*.cs","*.csproj","*.sln")},
-        @{Name="Rust";Icon="🦀";Files=@("*.rs","Cargo.toml")},
-        @{Name="Go";Icon="🐹";Files=@("*.go","go.mod")},
-        @{Name="PHP";Icon="🐘";Files=@("*.php","composer.json")},
-        @{Name="Ruby";Icon="💎";Files=@("*.rb","Gemfile")},
-        @{Name="Dart / Flutter";Icon="🎯";Files=@("*.dart","pubspec.yaml")},
-        @{Name="Swift";Icon="🐦";Files=@("*.swift","Package.swift")},
-        @{Name="Docker";Icon="🐳";Files=@("Dockerfile","docker-compose.yml","compose.yaml")},
-        @{Name="SQL";Icon="🗄️";Files=@("*.sql")},
-        @{Name="PowerShell";Icon="💠";Files=@("*.ps1","*.psm1")},
+        @{Name="Angular";Icon="󰘦";Files=@("angular.json")},
+        @{Name="Python";Icon="";Files=@("*.py","pyproject.toml","requirements.txt")},
+        @{Name="Java";Icon="";Files=@("*.java","pom.xml")},
+        @{Name="Kotlin";Icon="";Files=@("*.kt","*.kts")},
+        @{Name="C / C++";Icon="";Files=@("*.c","*.cpp","*.h","*.hpp")},
+        @{Name="C# / .NET";Icon="";Files=@("*.cs","*.csproj","*.sln")},
+        @{Name="Rust";Icon="";Files=@("*.rs","Cargo.toml")},
+        @{Name="Go";Icon="";Files=@("*.go","go.mod")},
+        @{Name="PHP";Icon="";Files=@("*.php","composer.json")},
+        @{Name="Ruby";Icon="";Files=@("*.rb","Gemfile")},
+        @{Name="Dart / Flutter";Icon="";Files=@("*.dart","pubspec.yaml")},
+        @{Name="Swift";Icon="";Files=@("*.swift","Package.swift")},
+        @{Name="Docker";Icon="";Files=@("Dockerfile","docker-compose.yml","compose.yaml")},
+        @{Name="SQL";Icon="󰆼";Files=@("*.sql")},
+        @{Name="PowerShell";Icon="";Files=@("*.ps1","*.psm1")},
         @{Name="Shell";Icon="⌨️";Files=@("*.sh","*.bash")}
     )
     foreach ($Check in $Checks) {
@@ -716,8 +738,8 @@ function Show-GPDProjectTech {
         }
         if ($Match) { $Detected += $Check }
     }
-    if ($Dirs -contains "node_modules") { $Detected += @{Name="Node.js dependencies";Icon="🟩"} }
-    if ($Dirs -contains ".git") { $Detected += @{Name="Git repository";Icon="🌿"} }
+    if ($Dirs -contains "node_modules") { $Detected += @{Name="Node.js dependencies";Icon=""} }
+    if ($Dirs -contains ".git") { $Detected += @{Name="Git repository";Icon=""} }
     if ($Files.Count -gt 0 -or $Dirs.Count -gt 0) {
         Write-GPDTitle "🗂️" "TECHNOLOGIES IN CURRENT PROJECT" "Cyan"
         if ($Detected.Count -eq 0) { Write-GPD "  No known project technologies detected in this directory." "DarkGray" }
