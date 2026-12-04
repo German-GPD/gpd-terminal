@@ -1,21 +1,29 @@
 GERMAN-GPD TERMINAL — BASH
-Для Linux, macOS, WSL и совместимых Bash-терминалов
+Единая версия 0.2.0 для Linux, macOS и WSL
 
-СДЕЛАЙ ТАК
+УСТАНОВКА
 1. Открой Bash.
-2. Открой файл настроек командой:
-
+2. Открой настройки:
 nano ~/.bashrc
-
-3. Удали старое содержимое файла, если хочешь полностью заменить настройки.
-4. На сайте выбери Bash и нажми «COPY CONFIG».
-5. Вставь конфиг в открытый редактор: Ctrl+Shift+V (или Shift+Insert).
+3. Сохрани копию старых настроек или добавь новый конфиг в конец файла.
+4. На сайте выбери Bash и нажми COPY CONFIG.
+5. Вставь текст: Ctrl+Shift+V или Shift+Insert.
 6. Сохрани: Ctrl+O, Enter. Выйди: Ctrl+X.
-7. Примени настройки командой:
-
+7. Примени:
 source ~/.bashrc
 
-ГОТОВО. Панель появится сразу и при следующих запусках Bash.
+ЕДИНАЯ ПАНЕЛЬ
+SYSTEM, HARDWARE, STORAGE, NETWORK, DEVELOPMENT и GIT. Показывает ОС, CPU, GPU (если доступен), RAM, диск, IP, uptime, инструменты и Git.
 
-ФАЙЛ КОНФИГА
+КОМАНДЫ
+fetch, fl, tree [путь] [глубина], cpu, ram, gpu, disk, net, dev, proc, gstatus, glog, gs, gl, gp, gpush
+
+Примеры:
+tree
+tree ~/Projects 4
+tree / 2
+
+По умолчанию tree показывает текущую папку на 3 уровня. Полный обход системы может быть большим, начни с глубины 2–3. Символические ссылки не обходятся повторно.
+
+КОНФИГ
 https://raw.githubusercontent.com/German-GPD/gpd-terminal/main/bash/gpd-terminal.bash
