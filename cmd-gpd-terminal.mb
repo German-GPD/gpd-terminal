@@ -1,32 +1,21 @@
-GERMAN-GPD TERMINAL — WINDOWS CMD
-Единая версия 0.2.0 для командной строки Windows
+GERMAN-GPD TERMINAL — WINDOWS CMD 4.3
 
-ВАЖНО
-У CMD нет профиля, как у PowerShell. Сохрани конфиг как gpd-terminal.cmd. Чтобы быстрые команды остались доступны, запускай файл из открытого окна CMD, а не двойным щелчком.
+CMD не имеет полноценного профиля как PowerShell. Для одинаковой подробной панели CMD запускает PowerShell-конфиг из полного репозитория.
 
 УСТАНОВКА
-1. На сайте выбери CMD и нажми COPY CONFIG.
-2. Открой Блокнот и вставь текст.
-3. Выбери «Файл → Сохранить как».
-4. Имя: gpd-terminal.cmd
-5. Тип файла: «Все файлы».
-6. Сохрани, например, в Документы.
-7. Открой CMD.
-8. Перейди в папку с файлом. Если сохранил в Документы:
-cd /d "%USERPROFILE%\Documents"
-9. Запусти:
-gpd-terminal.cmd
+1. Установи Git for Windows, если он ещё не установлен.
+2. Открой CMD.
+3. Выполни:
+mkdir "%USERPROFILE%\.config"
+git clone https://github.com/German-GPD/gpd-terminal.git "%USERPROFILE%\.config\gpd-terminal"
+4. Запусти:
+"%USERPROFILE%\.config\gpd-terminal\cmd\gpd-terminal.cmd"
 
-Появится панель, а в текущем окне CMD включатся быстрые команды.
+Команды DOSKEY активны в текущем окне CMD после запуска файла.
 
 КОМАНДЫ
-gpd — снова показать панель
+gpd / fetch / fl — полная панель
 cpu / ram / gpu — процессор, память, видеокарта
-disk / net — диски и сеть
+disk / net — накопители и сеть
 dev / proc — инструменты и процессы
 gstatus / glog — Git
-fl — список файлов
-
-
-КОНФИГ
-https://raw.githubusercontent.com/German-GPD/gpd-terminal/main/cmd/gpd-terminal.cmd
