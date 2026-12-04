@@ -37,7 +37,7 @@ _gpd_tree_walk(){
  local dir="$1" prefix="$2" level="$3" max="$4" path name
  ((level>=max))&&return
  local -a entries=()
- while IFS= read -r -d '' path;do entries+=("$path");done < <(find "$dir" -mindepth 1 -maxdepth 1 -print0 2>/dev/null|sort -z)
+ while IFS= read -r path;do entries+=("$path");done < <(find "$dir" -mindepth 1 -maxdepth 1 -print 2>/dev/null|LC_ALL=C sort)
  local i last
  for ((i=0;i<${#entries[@]};i++));do
   path="${entries[$i]}";name="${path##*/}";last=0;((i==${#entries[@]}-1))&&last=1
