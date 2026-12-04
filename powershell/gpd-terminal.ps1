@@ -954,10 +954,6 @@ function mkcd {
     }
 }
 
-# ================================================================
-#  GERMAN COMMAND HUB
-# ================================================================
-
 
 function speedtest { Invoke-GPDSpeedtest }
 function apps { Show-GPDInstalledApps }
