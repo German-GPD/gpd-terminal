@@ -1,8 +1,8 @@
 $ErrorActionPreference = "Stop"
 
 $Repo = "German-GPD/gpd-terminal"
+$Branch = "feature/rust-core"
 $InstallDir = Join-Path $env:LOCALAPPDATA "Programs\GPD\bin"
-$AssetName = "gpd-windows-x86_64.exe"
 $ApiHeaders = @{ "Accept" = "application/vnd.github+json"; "User-Agent" = "GPD-Terminal-Installer" }
 
 Write-Host ""
@@ -11,47 +11,37 @@ Write-Host "  Windows installer" -ForegroundColor DarkGray
 Write-Host ""
 
 try {
-    $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers $ApiHeaders
-} catch {
-    throw "No published GPD Terminal release was found. Check https://github.com/$Repo/releases"
-}
+    $runsUrl = "https://api.github.com/repos/$Repo/actions/runs?branch=$Branch&status=success&per_page=20"
+    $runs = Invoke-RestMethod -Uri $runsUrl -Headers $ApiHeaders
+    $run = $runs.workflow_runs | Where-Object { $_.path -eq ".github/workflows/ci.yml" -and $_.conclusion -eq "success" } | Select-Object -First 1
+    if (-not $run) { throw "No successful build is available yet. Check https://github.com/$Repo/actions" }
 
-$asset = $release.assets | Where-Object { $_.name -eq $AssetName } | Select-Object -First 1
-if (-not $asset) {
-    throw "The latest release does not contain $AssetName."
+    $artifactsUrl = "https://api.github.com/repos/$Repo/actions/runs/$($run.id)/artifacts"
+    $artifacts = Invoke-RestMethod -Uri $artifactsUrl -Headers $ApiHeaders
+    $artifact = $artifacts.artifacts | Where-Object { $_.name -eq "gpd-windows-x86_64" -and -not $_.expired } | Select-Object -First 1
+    if (-not $artifact) { throw "The latest successful build has no Windows artifact. Check https://github.com/$Repo/actions/runs/$($run.id)" }
+} catch {
+    throw "Could not locate a downloadable GPD build. $($_.Exception.Message)"
 }
 
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
-$temporaryFile = Join-Path $env:TEMP ("gpd-" + [guid]::NewGuid().ToString("N") + ".exe")
+$tempDir = Join-Path $env:TEMP ("gpd-" + [guid]::NewGuid().ToString("N"))
+$zipPath = Join-Path $tempDir "gpd.zip"
+New-Item -ItemType Directory -Force -Path $tempDir | Out-Null
 
 try {
-    Write-Host "Downloading $($release.tag_name)..." -ForegroundColor Cyan
-    Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $temporaryFile
+    Write-Host "Downloading build $($run.run_number)..." -ForegroundColor Cyan
+    $downloadUrl = "https://api.github.com/repos/$Repo/actions/artifacts/$($artifact.id)/zip"
+    Invoke-WebRequest -Uri $downloadUrl -Headers $ApiHeaders -OutFile $zipPath
+    Expand-Archive -LiteralPath $zipPath -DestinationPath $tempDir -Force
 
-    $expectedHash = $null
-    $checksumAsset = $release.assets | Where-Object { $_.name -eq "SHA256SUMS.txt" } | Select-Object -First 1
-    if ($checksumAsset) {
-        $checksums = Join-Path $env:TEMP ("gpd-checksums-" + [guid]::NewGuid().ToString("N") + ".txt")
-        try {
-            Invoke-WebRequest -Uri $checksumAsset.browser_download_url -OutFile $checksums
-            $line = Get-Content $checksums | Where-Object { $_ -match [regex]::Escape($AssetName) } | Select-Object -First 1
-            if ($line -match '^([a-fA-F0-9]{64})\s+\*?(.+)$') { $expectedHash = $Matches[1] }
-        } finally {
-            Remove-Item $checksums -Force -ErrorAction SilentlyContinue
-        }
-    }
-
-    if ($expectedHash) {
-        $actualHash = (Get-FileHash -Path $temporaryFile -Algorithm SHA256).Hash
-        if ($actualHash -ne $expectedHash) {
-            throw "SHA-256 verification failed. The downloaded file was not installed."
-        }
-    }
+    $binary = Join-Path $tempDir "gpd.exe"
+    if (-not (Test-Path $binary)) { throw "The downloaded artifact does not contain gpd.exe." }
 
     $destination = Join-Path $InstallDir "gpd.exe"
-    Move-Item -Path $temporaryFile -Destination $destination -Force
+    Copy-Item -LiteralPath $binary -Destination $destination -Force
 } finally {
-    Remove-Item $temporaryFile -Force -ErrorAction SilentlyContinue
+    Remove-Item $tempDir -Recurse -Force -ErrorAction SilentlyContinue
 }
 
 $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
@@ -61,15 +51,12 @@ if ($pathEntries -notcontains $InstallDir) {
     $newPath = (@($pathEntries | Where-Object { $_ }) + $InstallDir) -join ";"
     [Environment]::SetEnvironmentVariable("Path", $newPath, "User")
 }
-
-$currentEntries = $env:Path -split ";"
-if ($currentEntries -notcontains $InstallDir) { $env:Path = "$env:Path;$InstallDir" }
+if (($env:Path -split ";") -notcontains $InstallDir) { $env:Path = "$env:Path;$InstallDir" }
 
 Write-Host ""
 Write-Host "GPD Terminal installed successfully." -ForegroundColor Green
 Write-Host "Location: $destination"
-Write-Host "Version:  $($release.tag_name)"
+Write-Host "Build:    $($run.head_sha.Substring(0, 7))"
 Write-Host ""
-Write-Host "Try: gpd"
-Write-Host "     gpd packages"
-Write-Host "     gpd --help"
+Write-Host "Try: gpd --help"
+Write-Host "     gpd"
