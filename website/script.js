@@ -59,3 +59,13 @@ function renderCatalog(){
 document.querySelectorAll(".catalog-tab").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.category;document.querySelectorAll(".catalog-tab").forEach(x=>x.classList.toggle("active",x===b));renderCatalog();}));
 $("#catalog-search").addEventListener("input",renderCatalog);
 renderCatalog();
+
+
+document.querySelectorAll("[data-copy-prompt]").forEach(button=>button.addEventListener("click",async()=>{
+ const target=document.getElementById(button.dataset.copyPrompt);
+ if(!target)return;
+ const original=button.innerHTML;
+ try{await navigator.clipboard.writeText(target.textContent);button.textContent="COPIED ✓";}
+ catch(e){button.textContent="COPY FAILED — SELECT TEXT";}
+ setTimeout(()=>button.innerHTML=original,1800);
+}));
