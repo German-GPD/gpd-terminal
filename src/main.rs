@@ -1,5 +1,5 @@
-mod cli;
-mod collectors;
+pub mod cli;
+pub mod collectors;
 mod output;
 
 use anyhow::Result;
