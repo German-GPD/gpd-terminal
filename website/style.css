@@ -29,3 +29,31 @@ html{background:var(--bg)}body{background:var(--bg);color:var(--text)}body:befor
 .command-line{border-color:#414548}.command-line button{border-color:#4b9bf5;color:#8fc2f5}.quick-commands button{background:#272a2c;border-color:#45494c;color:#b2b8bb}.quick-commands button:hover{border-color:#4b9bf5;color:#8fc2f5}.window-footer{border-color:#414548}.window-footer a{color:#77b7f7}.guide-list a:hover{background:#242729}.guide-list a>span{background:#292d30;border-color:#4b5155;color:#78b9f5}.guide-list strong{color:#77b7f7}.last-line{border-color:#414548}.last-line b{color:#4b9bf5}
 @media(max-width:850px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.catalog-grid{grid-template-columns:1fr}.catalog{padding:32px 4%}.catalog-head{align-items:flex-start}.catalog-summary{display:none}.welcome{grid-template-columns:1fr}.logo{font-size:13px}}
+
+
+/* Two-line GPD prompt snippets */
+.prompt-style{padding:38px 4.5%;border-bottom:1px solid #414548}
+.prompt-style-head{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:22px}
+.prompt-style-head h2{font:600 clamp(25px,3vw,34px)/1.1 var(--sans);letter-spacing:-.04em;margin:12px 0 7px}
+.prompt-style-head h2 b{color:#4b9bf5}
+.prompt-style-head p{max-width:650px;color:#a1a7aa;font-size:13px;line-height:1.6;margin:0}
+.prompt-preview{flex:none;padding:14px 18px;background:#17191a;border:1px solid #4b5053;color:#b9c1c5;font:12px/1.9 var(--mono);min-width:260px}
+.prompt-preview .pr{color:#f06b73}.prompt-preview .py{color:#e6c84c}.prompt-preview .pg{color:#36c995}.prompt-preview .pc{color:#70b8ff}.prompt-preview .pm{color:#d18aff}
+.cursor-block{display:inline-block;width:7px;height:13px;background:#d18aff;vertical-align:-2px;animation:promptBlink 1s steps(2,start) infinite}
+@keyframes promptBlink{to{visibility:hidden}}
+.prompt-platforms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prompt-card{min-width:0;padding:17px;background:#222527;border:1px solid #45494c}
+.prompt-card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prompt-card-top h3{margin:0;font:600 16px var(--sans)}
+.platform-tag{padding:5px 7px;background:#315c83;color:#fff;font:9px var(--mono);letter-spacing:.08em}
+.platform-tag.linux-tag{background:#315f4c}
+.prompt-file{margin-left:auto;color:#8f999d;font:9px var(--mono)}
+.prompt-card>p{color:#a1a9ad;font-size:12px;line-height:1.55;min-height:38px}
+.prompt-card pre{margin:12px 0;padding:13px;background:#17191a;border:1px solid #3e4447;overflow:auto;white-space:pre;max-width:100%}
+.prompt-card pre code{color:#c7d0d4;font:10px/1.65 var(--mono)}
+.prompt-copy{width:100%;display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border:1px solid #4b9bf5;background:#2e6fa9;color:white;font:600 10px var(--mono);letter-spacing:.04em;cursor:pointer}
+.prompt-copy:hover{background:#397fb9}
+.prompt-card>small{display:block;margin-top:10px;color:#929b9f;font:10px/1.6 var(--mono)}
+.prompt-card>small code{color:#9dcaff}
+.prompt-note{margin-top:12px;padding:11px 13px;border-left:2px solid #4b9bf5;background:#222527;color:#a5adb1;font:10px/1.6 var(--mono)}
+@media(max-width:760px){.prompt-style-head{display:block}.prompt-preview{margin-top:18px}.prompt-platforms{grid-template-columns:1fr}.prompt-card>p{min-height:0}}
