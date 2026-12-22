@@ -39,6 +39,33 @@
    <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
    <div class="catalog-note"><span class="dot dot-none"></span> На сайте нельзя просканировать твой компьютер. Для реальных статусов открой GPD Terminal: он проверяет команды, версии, IDE и приложения непосредственно в Windows.</div>
   </section>
+
+  <section class="prompt-style" id="prompt-style">
+   <div class="prompt-style-head">
+    <div><div class="section-label"><span>03</span> PERSONAL SHELL PROMPT</div><h2>Сделай терминал <b>своим.</b></h2><p>Двухстрочный GPD prompt: цветная надпись GPD и путь сверху, стрелка ввода снизу. Скопируй команду для своей системы и вставь её в терминал.</p></div>
+    <div class="prompt-preview" aria-label="Пример оформления"><div>╭─ <span class="pr">G</span><span class="py">P</span><span class="pg">D</span> <span class="pc">C:\Users\German</span></div><div>╰─ <span class="pm">➜</span> <span class="cursor-block"></span></div></div>
+   </div>
+   <div class="prompt-platforms">
+    <article class="prompt-card">
+     <div class="prompt-card-top"><span class="platform-tag">WINDOWS</span><h3>PowerShell</h3><span class="prompt-file">Текущая сессия</span></div>
+     <p>Вставь команду в PowerShell. Оформление включится сразу в открытом окне.</p>
+     <pre><code id="prompt-powershell">function prompt { Write-Host "╭─ " -NoNewline -ForegroundColor DarkGray; Write-Host "G" -NoNewline -ForegroundColor Red; Write-Host "P" -NoNewline -ForegroundColor Yellow; Write-Host "D" -NoNewline -ForegroundColor Green; Write-Host "  $($PWD.Path)" -ForegroundColor Cyan; Write-Host "╰─ " -NoNewline -ForegroundColor DarkGray; Write-Host "➜ " -NoNewline -ForegroundColor Magenta; return "" }</code></pre>
+     <button class="prompt-copy" data-copy-prompt="prompt-powershell">COPY POWERSHELL COMMAND <span>⧉</span></button>
+     <small>Чтобы сохранить навсегда: добавь эту функцию в файл профиля <code>$PROFILE</code>.</small>
+    </article>
+    <article class="prompt-card">
+     <div class="prompt-card-top"><span class="platform-tag linux-tag">LINUX</span><h3>Bash</h3><span class="prompt-file">Текущая сессия</span></div>
+     <p>Вставь блок в Bash. Он задаёт такой же двухстрочный prompt с цветным GPD и стрелкой.</p>
+     <pre><code id="prompt-bash">gpd_prompt() {
+  PS1="╭─ \[\e[31m\]G\[\e[33m\]P\[\e[32m\]D\[\e[0m\]  \[\e[36m\]\w\[\e[0m\]\n╰─ \[\e[35m\]➜\[\e[0m\] "
+}
+PROMPT_COMMAND=gpd_prompt</code></pre>
+     <button class="prompt-copy" data-copy-prompt="prompt-bash">COPY BASH COMMAND <span>⧉</span></button>
+     <small>Чтобы сохранить навсегда: добавь блок в <code>~/.bashrc</code>, затем выполни <code>source ~/.bashrc</code>.</small>
+    </article>
+   </div>
+   <div class="prompt-note">Подсказка: это только оформление приглашения ввода. Команды, настройки и системное поведение оболочки не меняются.</div>
+  </section>
   <section class="setup">
    <div class="setup-info"><div class="section-label"><span>01</span> SELECTED ENVIRONMENT</div><h2 id="shell-title">Windows PowerShell</h2><p id="shell-desc">Подходит для Windows PowerShell 5.1 и PowerShell 7. Встроенная панель покажет информацию о системе и инструментах.</p><div class="actions"><button class="action primary" id="copy-config">COPY CONFIG <span>⧉</span></button><a class="action" id="guide-link" href="https://github.com/German-GPD/gpd-terminal/blob/main/powershell-gpd-terminal.mb" target="_blank">HOW TO INSTALL <span>↗</span></a></div><div class="hint" id="copy-hint">Нажми COPY CONFIG — готовый текст попадёт в буфер обмена.</div></div>
    <div class="code-preview"><div class="code-head"><span>CONFIG PREVIEW</span><span id="file-name">gpd-terminal.ps1</span></div><pre id="config-preview"># GERMAN-GPD TERMINAL
