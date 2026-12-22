@@ -12,7 +12,7 @@ path = "src/main.rs"
 
 [[bin]]
 name = "gpd"
-path = "src/bin/gpd.rs"
+path = "src/gpd.rs"
 
 [dependencies]
 anyhow = "1.0"
