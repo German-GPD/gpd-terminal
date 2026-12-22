@@ -1,11 +1,6 @@
-pub mod cli;
-pub mod collectors;
-mod output;
-
 use anyhow::Result;
 use clap::Parser;
-use cli::Cli;
-use collectors::{collect, CollectOptions};
+use gpd_terminal::{cli::Cli, collectors::{collect, CollectOptions}, output};
 
 fn main() {
     if let Err(error) = run() {
