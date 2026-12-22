@@ -1,44 +1,52 @@
-# GERMAN-GPD TERMINAL
+# GPD Terminal
 
-Единая системная панель для PowerShell, CMD, Bash, Zsh и Fish.
+A cross-platform system information CLI by German-GPD.
 
-PowerShell остаётся самой подробной версией для Windows. Bash и Zsh используют общий POSIX-движок для Linux и macOS; Fish вызывает тот же движок через Bash. CMD запускает полную Windows-панель PowerShell.
+GPD Terminal is being rebuilt as a standalone Rust application for Windows and Linux. It does not replace your shell, modify your prompt, install startup hooks, or run background services.
 
-## Установка
+## Current development status
 
-Открой сайт проекта: https://german-gpd.github.io/gpd-terminal/
+The Rust CLI foundation is under active development on the feature/rust-core branch. Existing PowerShell, Bash, Zsh, Fish and CMD scripts are retained as legacy implementations while the new application is built and validated.
 
-Выбери свою оболочку и следуй инструкции. Для Bash, Zsh, Fish и CMD скачивается полный репозиторий, поскольку им требуется общее ядро.
+## Build from source
 
-| Оболочка | Конфиг | Инструкция |
-|---|---|---|
-| PowerShell 5.1+ / 7 | [PowerShell](powershell/gpd-terminal.ps1) | [Установка](powershell-gpd-terminal.mb) |
-| Windows CMD | [CMD](cmd/gpd-terminal.cmd) | [Установка](cmd-gpd-terminal.mb) |
-| Bash | [Bash](bash/gpd-terminal.bash) | [Установка](bash-gpd-terminal.mb) |
-| Zsh | [Zsh](zsh/gpd-terminal.zsh) | [Установка](zsh-gpd-terminal.mb) |
-| Fish | [Fish](fish/gpd-terminal.fish) | [Установка](fish-gpd-terminal.mb) |
+Requirements: Rust stable toolchain.
 
-## Единый интерфейс
+~~~bash
+cargo build --release
+~~~
 
-Все варианты используют общий визуальный язык GPD: ASCII-логотип, цветные секции и тонкие разделители.
-- SYSTEM, PROCESSOR, MEMORY, GRAPHICS, STORAGE, NETWORK.
-- LANGUAGES & DEVELOPER TOOLS — отображаются только реально найденные команды.
-- GIT ENVIRONMENT — только внутри Git-репозитория.
-- fl и fetch повторно выводят полную панель.
-- cpu, ram, gpu, disk, net, dev, proc, gstatus, glog, gs, gl, gp, gpush.
+The executable is created at target/release/gpd-info (Linux) or target/release/gpd-info.exe (Windows).
 
-## Различия платформ
+## Usage
 
-Сведения зависят от ОС и доступных утилит. Linux использует /proc, sysfs, free, ip и lspci (если установлен). macOS использует sysctl, system_profiler и системные сетевые команды. Необязательные утилиты не вызывают длинный список ошибок — показываются только найденные инструменты.
+~~~bash
+gpd-info
+gpd-info --cpu
+gpd-info --gpu
+gpd-info --memory
+gpd-info --storage
+gpd-info --network
+gpd-info --software
+gpd-info --git
+gpd-info --processes
+gpd-info --json
+~~~
 
-CMD ограничен возможностями Windows Command Prompt и запускает PowerShell для полной системной панели. Fish использует Bash для общего системного ядра; Bash должен быть установлен.
+Run gpd-info --help for the complete command reference.
 
-## Приватность
+## Design principles
 
-Конфиги не отправляют телеметрию и не передают сведения о компьютере. Проект не устанавливает пакеты автоматически. Все конфиги доступны как обычный текст.
+- Windows and Linux support.
+- Collect information only after an explicit command.
+- No telemetry and no automatic network requests.
+- No shell profile or prompt modifications.
+- Optional JSON output for scripts and integrations.
 
-## Лицензия
+## Packaging
 
-MIT — см. [LICENSE](LICENSE).
+Native Windows and Linux packages are planned after the CLI core and platform collectors are validated. No package is published yet.
 
-GERMAN-GPD TERMINAL · Made by German-GPD
+## License
+
+MIT. See LICENSE.
