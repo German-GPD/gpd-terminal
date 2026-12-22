@@ -1,0 +1,65 @@
+name: Build and publish release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows x86_64
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        run: cargo build --release --bin gpd
+      - name: Prepare binary
+        shell: pwsh
+        run: Copy-Item target/release/gpd.exe gpd-windows-x86_64.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gpd-windows-x86_64
+          path: gpd-windows-x86_64.exe
+          if-no-files-found: error
+
+  build-linux:
+    name: Build Linux x86_64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        run: cargo build --release --bin gpd
+      - name: Prepare binary
+        run: cp target/release/gpd gpd-linux-x86_64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gpd-linux-x86_64
+          path: gpd-linux-x86_64
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [build-windows, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Generate checksums
+        working-directory: dist
+        run: sha256sum gpd-* > SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/gpd-windows-x86_64.exe
+            dist/gpd-linux-x86_64
+            dist/SHA256SUMS.txt
