@@ -60,9 +60,19 @@ GPD forwards package operations to the native manager. The native manager remain
 - Package-manager network access occurs only when the user explicitly runs a package command.
 - Package arguments are passed directly to the native executable, not through a shell.
 
+## Install on Windows
+
+Run this in PowerShell (the installer downloads the latest published Windows release and adds its install directory to the user PATH):
+
+~~~powershell
+irm https://raw.githubusercontent.com/German-GPD/gpd-terminal/feature/rust-core/install.ps1 | iex
+~~~
+
+Then open a new terminal and run `gpd --help`.
+
 ## Packaging
 
-Native Windows and Linux packages are planned after CLI and platform validation. No public installer is published yet.
+Tagged releases (`v*`) are built for Windows x86_64 and Linux x86_64 by GitHub Actions and published with SHA-256 checksums. Native `.msi`, `.deb` and `.rpm` packages are still planned.
 
 ## License
 
