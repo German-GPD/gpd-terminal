@@ -32,7 +32,13 @@ New-Item -ItemType Directory -Force -Path $tempDir | Out-Null
 try {
     Write-Host "Downloading build $($run.run_number)..." -ForegroundColor Cyan
     $downloadUrl = "https://api.github.com/repos/$Repo/actions/artifacts/$($artifact.id)/zip"
-    Invoke-WebRequest -Uri $downloadUrl -Headers $ApiHeaders -OutFile $zipPath
+    Invoke-WebRequest -UseBasicParsing -Uri $downloadUrl -Headers $ApiHeaders -OutFile $zipPath
+
+    if ($artifact.digest -and $artifact.digest.StartsWith("sha256:")) {
+        $expectedHash = $artifact.digest.Substring(7).ToUpperInvariant()
+        $actualHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToUpperInvariant()
+        if ($actualHash -ne $expectedHash) { throw "Artifact SHA-256 verification failed. Installation was cancelled." }
+    }
     Expand-Archive -LiteralPath $zipPath -DestinationPath $tempDir -Force
 
     $binary = Join-Path $tempDir "gpd.exe"
