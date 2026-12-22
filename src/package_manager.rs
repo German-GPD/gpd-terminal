@@ -45,13 +45,13 @@ fn detect() -> Vec<Manager> {
         let id=linux_id();
         let preferred: &[(&str,&str)] = match id.as_str() {
             "fedora" | "rhel" | "centos" | "rocky" | "almalinux" => &[("DNF","dnf"),("YUM","yum")],
-            "ubuntu" | "debian" | "linuxmint" | "pop" | "elementary" => &[("APT","apt-get")],
+            "ubuntu" | "debian" | "linuxmint" | "pop" | "elementary" => &[("APT","apt")],
             "arch" | "manjaro" | "endeavouros" => &[("Pacman","pacman")],
             "opensuse" | "opensuse-leap" | "opensuse-tumbleweed" | "sles" => &[("Zypper","zypper")],
             "alpine" => &[("APK","apk")],
             _ => &[],
         };
-        let fallback = [("DNF","dnf"),("APT","apt-get"),("Pacman","pacman"),
+        let fallback = [("DNF","dnf"),("APT","apt"),("Pacman","pacman"),
             ("Zypper","zypper"),("APK","apk"),("YUM","yum")];
         for &(name,exe) in preferred.iter().chain(fallback.iter()) {
             if executable_exists(exe) && !found.iter().any(|m: &Manager| m.executable==exe) {
@@ -65,7 +65,7 @@ fn detect() -> Vec<Manager> {
 fn arguments(manager: &Manager, action: PackageAction, packages: &[String]) -> Vec<String> {
     let mut args: Vec<String>=Vec::new();
     match manager.executable {
-        "apt-get" => match action {
+        "apt" => match action {
             PackageAction::Install => { args.push("install".into()); args.extend(packages.iter().cloned()); }
             PackageAction::Remove => { args.push("remove".into()); args.extend(packages.iter().cloned()); }
             PackageAction::Search => { args.push("search".into()); args.extend(packages.iter().cloned()); }
@@ -86,7 +86,7 @@ fn arguments(manager: &Manager, action: PackageAction, packages: &[String]) -> V
             PackageAction::Remove => { args.push("-R".into()); args.extend(packages.iter().cloned()); }
             PackageAction::Search => { args.push("-Ss".into()); args.extend(packages.iter().cloned()); }
             PackageAction::List => args.push("-Q".into()),
-            PackageAction::Update => args.push("-Sy".into()),
+            PackageAction::Update => args.push("-Syu".into()),
             PackageAction::Upgrade => args.push("-Syu".into()),
         },
         "zypper" => match action {
@@ -142,6 +142,14 @@ fn arguments(manager: &Manager, action: PackageAction, packages: &[String]) -> V
     args
 }
 
+fn action_name(action: PackageAction) -> &'static str {
+    match action {
+        PackageAction::Install=>"install", PackageAction::Remove=>"remove",
+        PackageAction::Search=>"search", PackageAction::List=>"list",
+        PackageAction::Update=>"update", PackageAction::Upgrade=>"upgrade",
+    }
+}
+
 pub fn show_detected() {
     let managers=detect();
     if managers.is_empty() {
@@ -162,9 +170,21 @@ pub fn run(action: PackageAction, packages: &[String]) -> Result<()> {
         .context("No supported package manager found. Run 'gpd packages' to inspect supported managers.")?;
     let args=arguments(&manager,action,packages);
     println!("GPD → {} {}",manager.executable,args.join(" "));
-    let status=Command::new(manager.executable).args(&args).status()
-        .with_context(||format!("Could not start {}",manager.executable))?;
-    report_status(status, &manager)?;
+    let executable = if manager.executable=="apt" && matches!(action,PackageAction::Search) { "apt-cache" } else { manager.executable };
+    let status=Command::new(executable).args(&args).status()
+        .with_context(||format!("Could not start {executable}"))?;
+    if !status.success() {
+        #[cfg(target_os="linux")]
+        if matches!(action,PackageAction::Install|PackageAction::Remove|PackageAction::Update|PackageAction::Upgrade) {
+            let package_text=packages.join(" ");
+            let suffix=if package_text.is_empty(){String::new()}else{format!(" {package_text}")};
+            eprintln!("If administrator privileges are required, retry: sudo gpd {}{}",
+                action_name(action),suffix);
+        }
+        #[cfg(target_os="windows")]
+        if manager.executable=="choco" { eprintln!("Chocolatey may require an elevated terminal."); }
+        bail!("{executable} exited with status {status}");
+    }
     Ok(())
 }
 
