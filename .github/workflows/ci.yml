@@ -27,6 +27,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gpd-windows-x86_64
+          path: target/release/gpd.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gpd-linux-x86_64
+          path: target/release/gpd
+          if-no-files-found: error
 
   build-windows:
     runs-on: windows-latest
